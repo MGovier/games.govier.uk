@@ -1,0 +1,82 @@
+name: Site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Runs code from pull requests, so it must never be given secrets.
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: tools/sitecheck/go.mod
+          cache: false
+      - run: make node
+      - run: make test
+      - run: make check
+      # Puzzles that have been played (and tomorrow's) must never change, nor
+      # may the launch date. Compare with the previous version: the base
+      # branch for a pull request, the commit before the push on main. This
+      # runs again on main, so a change checked days before merging cannot
+      # slip into a puzzle that went live in the meantime.
+      - name: Check played answers are unchanged
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          PREVIOUS: ${{ github.event_name == 'pull_request' && github.base_ref || github.event.before }}
+        run: |
+          if [ -z "$PREVIOUS" ] || [ "$PREVIOUS" = "0000000000000000000000000000000000000000" ]; then
+            echo "Nothing to compare with."
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "$PREVIOUS"
+          if git cat-file -e FETCH_HEAD:site/five-letters/words/answers.js 2>/dev/null; then
+            git show FETCH_HEAD:site/five-letters/words/answers.js > "$RUNNER_TEMP/old-answers.js"
+            git show FETCH_HEAD:site/shared/day.js > "$RUNNER_TEMP/old-day.js"
+            make guard OLD="$RUNNER_TEMP/old-answers.js" OLD_DAY="$RUNNER_TEMP/old-day.js"
+          else
+            echo "No answer list in $PREVIOUS yet."
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: site/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    environment: production
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make node
+      - run: PATH="$PWD/.bin:$PATH" .bin/npm ci --ignore-scripts --prefix deploy
+      - run: rm -rf site
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: site/
+      # The only step that can see the Cloudflare token.
+      - run: PATH="$PWD/.bin:$PATH" deploy/node_modules/.bin/wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
