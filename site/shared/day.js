@@ -4,7 +4,7 @@
 
 // Puzzle #1. Set to the UK date of the first deploy in the change that goes
 // live, then never change it: it would renumber every puzzle.
-export const LAUNCH_DATE = '2027-01-04';
+export const LAUNCH_DATE = '2026-12-21';
 
 const DAY_MS = 86400000;
 

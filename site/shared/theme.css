@@ -1,0 +1,182 @@
+/* The two themes. html.light is Sketchbook: hand-drawn ink outlines, offset
+   shadows and tilted paper on a dotted page. html.dark is Starlight: a night
+   sky, glassy cards and glowing tiles. The tile colours differ in lightness,
+   not just hue, so they can be told apart without colour vision. */
+
+html.light {
+  color-scheme: light;
+  --ink: #2b2b2b;
+  --muted: #5d574d;
+  --page: #fbf6ea;
+  --card: #fffdf7;
+  --card-alt: #fff5c9;
+  --accent: #ff8a65;
+  --focus: #ff6a3d;
+  --correct: #4a9e42;
+  --present: #ffdb5c;
+  --absent: #bab09d;
+  --on-correct: #1f1f1f;
+  --on-present: #1f1f1f;
+  --on-absent: #1f1f1f;
+  --wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --wobble-key: 12px 4px 10px 5px / 5px 10px 4px 12px;
+}
+
+html.dark {
+  color-scheme: dark;
+  --ink: #eef0ff;
+  --muted: #b9bde6;
+  --page: #0a0c24;
+  --card: rgba(255, 255, 255, 0.06);
+  --accent: #a6b4ff;
+  --focus: #ffd36e;
+  --correct: #2fbf83;
+  --present: #ffd36e;
+  --absent: #3d4270;
+  --on-correct: #04140d;
+  --on-present: #3a2700;
+  --on-absent: #d4d7f5;
+}
+
+/* ---------------- Sketchbook ---------------- */
+
+html.light body {
+  background-color: var(--page);
+  background-image: radial-gradient(#e3d9c4 1.1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+.light .sky { display: none; }
+
+.light .doodle path { fill: var(--present); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.light .doodle { animation: spin 10s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.light .wob,
+.light .card,
+.light .tile,
+.light .pill,
+.light .toast,
+.light .button,
+.light dialog.panel {
+  border: 2.5px solid var(--ink);
+  border-radius: var(--wobble);
+}
+
+.light .card { background: var(--card); box-shadow: 4px 4px 0 var(--ink); }
+.light .card:nth-child(odd) { transform: rotate(-1.6deg); }
+.light .card:nth-child(even) { transform: rotate(1.4deg); }
+.light .card.featured { background: var(--card-alt); }
+.light a.card:hover, .light a.card:focus-visible { transform: rotate(0) translateY(-4px) scale(1.03); box-shadow: 6px 9px 0 var(--ink); }
+
+.light .pill { background: #ffd0bf; box-shadow: 2px 2px 0 var(--ink); }
+
+.light .mini i { border: 1.5px solid var(--ink); background: var(--card); }
+
+.light .tile { background: var(--card); box-shadow: 3px 3px 0 var(--ink); }
+
+.light .key {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--wobble-key);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.light .key:active { transform: translate(2px, 2px); box-shadow: none; }
+
+.light .toast { background: var(--ink); color: var(--page); border-color: var(--ink); }
+
+.light .button { background: var(--accent); box-shadow: 3px 3px 0 var(--ink); }
+.light .button:active { transform: translate(3px, 3px); box-shadow: none; }
+.light .button.quiet { background: var(--card); }
+
+.light dialog.panel { background: var(--page); box-shadow: 6px 6px 0 var(--ink); }
+.light dialog.panel::backdrop { background: rgba(43, 43, 43, 0.35); }
+
+.light .title-squiggle { text-decoration: underline wavy var(--accent) 2px; text-underline-offset: 6px; }
+
+.light .bar { background: var(--absent); border: 2px solid var(--ink); border-radius: 4px 9px 5px 8px / 8px 4px 9px 5px; }
+.light .bar.today { background: var(--correct); }
+
+.light .badge-check circle { fill: var(--correct); stroke: var(--ink); stroke-width: 2.5; }
+.light .badge-check .check { stroke: var(--ink); }
+.light .badge-missed circle { fill: var(--absent); stroke: var(--ink); stroke-width: 2.5; }
+.light .badge-missed path { stroke: var(--ink); }
+.light .badge-star { display: none; }
+
+.light .icon-sun { display: none; }
+.light .icon-moon path { fill: var(--ink); }
+
+/* ---------------- Starlight ---------------- */
+
+html.dark body {
+  background: radial-gradient(120% 90% at 50% 0%, #2a2f6e 0%, #14173d 55%, #0a0c24 100%) fixed;
+}
+
+.dark .doodle { display: none; }
+
+.dark .twinkle { background: #fff; animation: twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; transform: scale(1.6); } }
+
+.dark .moon { box-shadow: inset -11px 4px 0 0 #ffe9b0; filter: drop-shadow(0 0 10px rgba(255, 233, 176, 0.6)); animation: bob 5s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(-8deg); } }
+
+.dark h1 { text-shadow: 0 0 22px rgba(170, 180, 255, 0.7); }
+
+.dark .card {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.dark a.card:hover, .dark a.card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px rgba(160, 200, 255, 0.5), 0 0 28px rgba(140, 170, 255, 0.45);
+}
+
+.dark .pill { background: rgba(255, 211, 110, 0.12); color: var(--present); border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255, 211, 110, 0.4); }
+
+.dark .mini i { background: rgba(255, 255, 255, 0.14); }
+
+.dark .tile { border: 1.5px solid rgba(255, 255, 255, 0.22); border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
+.dark .tile.filled { border-color: rgba(200, 210, 255, 0.7); box-shadow: 0 0 12px rgba(160, 180, 255, 0.35); }
+
+.dark .key { background: rgba(255, 255, 255, 0.12); border: 0; border-radius: 9px; }
+.dark .key:hover { background: rgba(255, 255, 255, 0.2); }
+.dark .key:active { transform: scale(0.92); }
+
+.dark .toast { background: rgba(238, 240, 255, 0.95); color: #14173d; border-radius: 999px; box-shadow: 0 0 24px rgba(170, 180, 255, 0.5); }
+
+.dark .button { background: linear-gradient(90deg, #a6b4ff, #e3c6ff); color: #14173d; border: 0; border-radius: 999px; box-shadow: 0 0 22px rgba(170, 180, 255, 0.5); }
+.dark .button.quiet { background: rgba(255, 255, 255, 0.12); color: var(--ink); box-shadow: none; }
+
+.dark dialog.panel {
+  background: rgba(20, 23, 61, 0.96);
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  box-shadow: 0 0 60px rgba(120, 140, 255, 0.35);
+}
+.dark dialog.panel::backdrop { background: rgba(5, 6, 20, 0.6); }
+
+.dark .bar { background: var(--absent); border-radius: 6px; }
+.dark .bar.today { background: var(--correct); color: var(--on-correct); box-shadow: 0 0 14px rgba(47, 191, 131, 0.6); }
+
+.dark .badge-check { display: none; }
+.dark .badge-star path { fill: var(--present); filter: drop-shadow(0 0 8px #ffd36e); }
+.dark .badge-missed circle { fill: var(--absent); stroke: rgba(255, 255, 255, 0.4); stroke-width: 1.5; }
+.dark .badge-missed path { stroke: var(--on-absent); }
+
+.dark .icon-moon { display: none; }
+.dark .icon-sun circle { fill: #ffe9b0; }
+.dark .icon-sun line { stroke: #ffe9b0; stroke-width: 2.2; stroke-linecap: round; }
+
+/* ---------------- marks, both themes ---------------- */
+
+.correct { background: var(--correct) !important; color: var(--on-correct) !important; }
+.present { background: var(--present) !important; color: var(--on-present) !important; }
+.absent { background: var(--absent) !important; color: var(--on-absent) !important; }
+
+.dark .tile.correct { border-color: var(--correct); box-shadow: 0 0 18px rgba(47, 191, 131, 0.7); }
+.dark .tile.present { border-color: var(--present); box-shadow: 0 0 18px rgba(255, 211, 110, 0.6); }
+.dark .tile.absent { border-color: var(--absent); box-shadow: none; }
