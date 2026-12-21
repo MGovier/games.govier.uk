@@ -98,3 +98,12 @@ test('the guard covers One Line and names it', () => {
   assert.match(checkPuzzles(line, next, launch, today, ONE_LINE)[0], /^One Line puzzle #3/);
   assert.match(checkFirstLaunch('2026-12-21', '2026-12-23', ONE_LINE)[0], /^One Line: ONE_LINE_LAUNCH is/);
 });
+
+import { CROSSWORD } from '../tools/answers-guard.mjs';
+
+test('the guard covers Mini Crossword: a played clue cannot change', () => {
+  const list = ['a', 'b', 'c', 'd', 'e'].map(clue => ({ grid: ['ABC'], across: [['ABC', clue]], down: [] }));
+  const next = list.map((p, i) => (i === 2 ? { ...p, across: [['ABC', 'new clue']] } : p));
+  assert.match(checkPuzzles(list, next, launch, today, CROSSWORD)[0], /^Mini Crossword puzzle #3/);
+  assert.deepEqual(checkFirstLaunch('2026-12-14', '2026-12-23', CROSSWORD), []);
+});

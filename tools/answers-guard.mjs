@@ -1,5 +1,5 @@
-// Fails if a change would alter a Five Letters, Sorted or One Line puzzle that
-// has been played, or is about to be (today and tomorrow are protected, so a change checked
+// Fails if a change would alter a puzzle in any game that has
+// been played, or is about to be (today and tomorrow are protected, so a change checked
 // today cannot slip into a puzzle that is live by the time it merges). CI
 // runs it on pull requests and on pushes to main, against the previous
 // version:
@@ -8,7 +8,7 @@
 //   node tools/answers-guard.mjs --sorted <old puzzles.js> <new puzzles.js>
 //   node tools/answers-guard.mjs --sorted-first <new puzzles.js>   (no old version yet)
 //
-// and the same with --one-line and --one-line-first.
+// and the same with --one-line, --crossword and their -first forms.
 //
 // The launch date is read from the old version (day.js, or the launch
 // date in the old puzzles.js), so moving it cannot reopen the list. Before launch the
@@ -23,6 +23,7 @@ const PROTECTED_AHEAD = 1; // also protect tomorrow's puzzle
 // The games whose schedule and launch date are together in a puzzles.js.
 export const SORTED = { flag: '--sorted', name: 'Sorted', launch: 'SORTED_LAUNCH' };
 export const ONE_LINE = { flag: '--one-line', name: 'One Line', launch: 'ONE_LINE_LAUNCH' };
+export const CROSSWORD = { flag: '--crossword', name: 'Mini Crossword', launch: 'CROSSWORD_LAUNCH' };
 
 /** Problems with replacing `oldList` by `newList` on `today`; empty if none. */
 export function checkAnswers(oldList, newList, launch, today) {
@@ -85,7 +86,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     console.error(`Usage: node tools/answers-guard.mjs ${text}`);
     process.exit(2);
   };
-  const game = [SORTED, ONE_LINE].find(g => [g.flag, `${g.flag}-first`].includes(args[0]));
+  const game = [SORTED, ONE_LINE, CROSSWORD].find(g => [g.flag, `${g.flag}-first`].includes(args[0]));
   let problems;
   if (game && args[0] !== game.flag) {
     if (!args[1]) usage(`${args[0]} <new puzzles.js>`);

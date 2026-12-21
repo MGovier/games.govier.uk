@@ -43,6 +43,9 @@
 /* One Line's preview squares, filled as the line grows. */
 .mini .track { background: var(--accent) !important; }
 
+/* Mini Crossword's preview has a black square at each end. */
+.mini .black { background: var(--ink) !important; }
+
 .badge {
   position: absolute;
   top: -12px;

@@ -1,8 +1,9 @@
 // One Line progress: each day's line, time, rewinds and hints, the player's
 // stats, and the status the homepage shows.
 
-import { puzzleFor, validPath, isDone, clock, CELLS, LEVEL_NAMES } from './logic.js';
+import { puzzleFor, validPath, isDone, CELLS, LEVEL_NAMES } from './logic.js';
 import { ONE_LINE_LAUNCH } from './puzzles.js';
+import { clock } from '../shared/clock.js';
 import { saveGame, finishDate, summarise } from '../shared/game-stats.js';
 import { addDays, puzzleNumber, longDate } from '../shared/day.js';
 

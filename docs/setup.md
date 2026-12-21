@@ -118,6 +118,20 @@ The rules for [Sorted puzzles](#sorted-puzzles) apply here too: the list is
 append-only, and `ONE_LINE_LAUNCH` never changes. A new game may first merge on
 any day if it starts on `LAUNCH_DATE`; any other start date must not be past.
 
+## Crosswords
+
+`site/mini-crossword/puzzles.js` is Mini Crossword's schedule: puzzle *n* is
+entry *n*, counted from `CROSSWORD_LAUNCH` (2026-12-14, the same first day as
+the other games) in the same file. The clues are written by hand;
+[Writing crosswords](crossword-puzzle-guide.md) says how.
+
+The first batch holds 97 puzzles, and the last is played on 2027-03-20, the
+same day as Sorted's. After that the game says "Back soon", so add the next
+batch before then.
+
+The rules for [Sorted puzzles](#sorted-puzzles) apply here too: the list is
+append-only, clues included, and `CROSSWORD_LAUNCH` never changes.
+
 ## Updates
 
 Dependabot proposes updates to the GitHub Actions, Wrangler and the checker's

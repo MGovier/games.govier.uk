@@ -134,7 +134,7 @@ test('Sorted shows a puzzle number only when there is a puzzle', () => {
 
 // ---- calendar and past puzzles ----
 
-for (const game of ['five-letters', 'sorted', 'one-line']) {
+for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword']) {
   test(`${game}: the page has the calendar and the parts for past puzzles`, () => {
     const html = read(`${game}/index.html`);
     assert.match(html, /<link rel="stylesheet" href="\/shared\/calendar\.css">/);
@@ -185,5 +185,24 @@ test('One Line reloads when out of date, without saving over the other tab', () 
 test('One Line borrows no other game\'s name', () => {
   for (const f of ['one-line/game.js', 'one-line/index.html', 'one-line/game.css']) {
     assert.doesNotMatch(read(f), /\bZip\b|Flow Free|Numberlink/i, f);
+  }
+});
+
+// ---- Mini Crossword ----
+
+test('Mini Crossword reloads when out of date, without saving over the other tab', () => {
+  const js = read('mini-crossword/game.js');
+  const stale = js.indexOf('watchForChanges(dayKey(n), () => { stale = true; location.reload(); });');
+  assert.ok(stale > 0);
+  assert.ok(stale < js.indexOf('if (day === today) watchForNewDay('));
+  assert.match(js, /if \(!stale\) saveDay\(/);
+});
+
+test('Mini Crossword squares and keys cannot be selected or long-pressed on iOS', () => {
+  const css = read('mini-crossword/game.css');
+  for (const sel of ['.cell', '.key']) {
+    const block = new RegExp(`\\n\\${sel} \\{([^}]*)\\}`).exec(css)[1];
+    assert.match(block, /-webkit-user-select: none/, sel);
+    assert.match(block, /-webkit-touch-callout: none/, sel);
   }
 });

@@ -2,6 +2,7 @@
 // numbers in order. A path is the list of squares visited, starting at 1.
 // Everything here is pure, and no function changes the path it is given.
 
+import { clock, count } from '../shared/clock.js';
 import { PUZZLES } from './puzzles.js';
 
 export const SIZE = 6;
@@ -130,14 +131,6 @@ export function validPath(puzzle, saved) {
   }
   return path;
 }
-
-/** '1:05' for 65000 ms. */
-export function clock(ms) {
-  const s = Math.floor(ms / 1000);
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-}
-
-export const count = (k, word) => `${k || 'no'} ${word}${k === 1 ? '' : 's'}`;
 
 /** The text that "Copy result" puts on the clipboard. */
 export function shareText(n, { puzzle, ms, rewinds, hints }) {

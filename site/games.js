@@ -5,6 +5,7 @@
 import { homeStatus } from './five-letters/state.js';
 import { homeStatus as sortedStatus } from './sorted/state.js';
 import { homeStatus as oneLineStatus } from './one-line/state.js';
+import { homeStatus as crosswordStatus } from './mini-crossword/state.js';
 
 export const GAMES = [
   {
@@ -30,5 +31,13 @@ export const GAMES = [
     path: '/one-line/',
     sample: ['track', 'track', 'track', '', ''],
     status: oneLineStatus,
+  },
+  {
+    id: 'mini-crossword',
+    name: 'Mini Crossword',
+    blurb: 'Fill a five-by-five grid',
+    path: '/mini-crossword/',
+    sample: ['black', '', '', '', 'black'],
+    status: crosswordStatus,
   },
 ];
