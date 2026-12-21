@@ -1,0 +1,138 @@
+# Words removed from the Five Letters answer candidates by hand.
+# They can still be played as guesses. One word per line; '#' starts a comment.
+# Reasons: inflected forms the automatic filter missed, informal spellings,
+# proper nouns, obscure or US-only words, and anything crude, offensive or grim.
+
+acing  # -ing form
+aping  # -ing form
+awing  # -ing form
+axing  # -ing form
+being  # -ing form
+cuing  # -ing form
+doing  # -ing form
+dying  # -ing form
+eking  # -ing form
+going  # -ing form
+lying  # -ing form
+owing  # -ing form
+ruing  # -ing form
+suing  # -ing form
+tying  # -ing form
+using  # -ing form
+vying  # -ing form
+abler  # comparative
+apter  # comparative
+barer  # comparative
+baser  # comparative
+bluer  # comparative
+coyer  # comparative
+cuter  # comparative
+direr  # comparative
+finer  # comparative
+freer  # comparative
+gayer  # comparative
+huger  # comparative
+icier  # comparative
+lamer  # comparative
+laxer  # comparative
+liker  # comparative
+muter  # comparative
+newer  # comparative
+nicer  # comparative
+nuder  # comparative
+odder  # comparative
+paler  # comparative
+purer  # comparative
+rarer  # comparative
+rawer  # comparative
+rifer  # comparative
+riper  # comparative
+ruder  # comparative
+safer  # comparative
+sager  # comparative
+saner  # comparative
+shyer  # comparative
+sorer  # comparative
+surer  # comparative
+tamer  # comparative
+truer  # comparative
+viler  # comparative
+wider  # comparative
+wiser  # comparative
+wryer  # comparative
+dunno  # informal spelling
+gimme  # informal spelling
+gonna  # informal spelling
+gotta  # informal spelling
+kinda  # informal spelling
+lemme  # informal spelling
+sorta  # informal spelling
+wanna  # informal spelling
+bible  # proper noun
+china  # proper noun
+harry  # proper noun
+homer  # proper noun
+maria  # proper noun
+mecca  # proper noun
+peter  # proper noun
+roman  # proper noun
+welsh  # proper noun
+trump  # proper noun
+butte  # obscure or technical
+dimer  # obscure or technical
+edger  # obscure or technical
+fiche  # obscure or technical
+genii  # obscure or technical
+haler  # obscure or technical
+halon  # obscure or technical
+infix  # obscure or technical
+inter  # obscure or technical
+octal  # obscure or technical
+radii  # obscure or technical
+sizer  # obscure or technical
+smote  # obscure or technical
+tromp  # obscure or technical
+unman  # obscure or technical
+unsay  # obscure or technical
+unset  # obscure or technical
+uteri  # obscure or technical
+weest  # obscure or technical
+multi  # obscure or technical
+snafu  # obscure or technical
+filet  # US-only
+karat  # US-only
+mommy  # US-only
+mamma  # US-only
+bimbo  # crude or sexual
+bitch  # crude or sexual
+booby  # crude or sexual
+booty  # crude or sexual
+buxom  # crude or sexual
+fanny  # crude or sexual
+horny  # crude or sexual
+kinky  # crude or sexual
+pubic  # crude or sexual
+pussy  # crude or sexual
+semen  # crude or sexual
+sperm  # crude or sexual
+whore  # crude or sexual
+harem  # crude or sexual
+chink  # offensive or a slur
+gypsy  # offensive or a slur
+pansy  # offensive or a slur
+pygmy  # offensive or a slur
+queer  # offensive or a slur
+sissy  # offensive or a slur
+lynch  # offensive or a slur
+slave  # offensive or a slur
+leper  # offensive or a slur
+idiot  # insult
+loony  # insult
+moron  # insult
+abort  # grim or unpleasant
+death  # grim or unpleasant
+enema  # grim or unpleasant
+obese  # grim or unpleasant
+polio  # grim or unpleasant
+urine  # grim or unpleasant
+vomit  # grim or unpleasant
