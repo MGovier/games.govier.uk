@@ -186,6 +186,8 @@ function choose(tile) {
 
 async function onSubmit() {
   if (busy || selection.length !== 4) return;
+  // Submit is disabled while the guess plays out, which drops its focus.
+  const hadFocus = document.activeElement === $('submit');
   const { game: next, event } = submit(game, selection);
   if (!event) return;
   const theme = currentTheme();
@@ -232,6 +234,7 @@ async function onSubmit() {
   busy = false;
   if (game.status === 'playing') drawGrid();
   drawControls();
+  if (hadFocus && game.status === 'playing' && $('submit').disabled) grid.firstElementChild?.focus();
 }
 
 /** After a loss, lock in the groups not found, mildest first. */
@@ -389,4 +392,9 @@ if (!game) {
   }
 }
 
-window.addEventListener('resize', () => { if (game) for (const b of grid.children) fit(b); });
+// Fit again once the web font has loaded (the first fit may have measured the
+// fallback) and when the theme changes the tile border.
+const refit = () => { if (game) for (const b of grid.children) fit(b); };
+window.addEventListener('resize', refit);
+document.addEventListener('themechange', refit);
+document.fonts?.ready.then(refit);

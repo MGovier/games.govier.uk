@@ -120,9 +120,14 @@ Remember the 30-puzzle reuse rule before using one again.
 
 ## Mistakes the first batch made
 
-The tests caught the first four kinds; a re-solve by hand caught the rest.
+The tests caught the length, reuse and balance problems; a re-solve by hand
+and a final review caught the rest.
 
 - **A second solution.**
+  - #18: Bath has a racecourse and Epsom was a spa town, so the racecourses
+    and spa towns could swap tiles.
+  - #81: "omega male" is internet slang too, so OMEGA fitted the
+    internet types as well as the Greek letters.
   - #58: Minecraft has granite and basalt blocks, so those rocks fitted both
     groups.
   - #60: CLUB could be a playing card as well as a biscuit.
@@ -131,12 +136,18 @@ The tests caught the first four kinds; a re-solve by hand caught the rest.
   - "African animals" let PELICAN in, so the theme became "African mammals".
   - "Foxes" let TAILS in, so it became "Kinds of fox".
   - "Panel shows" didn't fit Taskmaster, so it became "Comedy game shows".
+- **Towns that are cities.** Truro, Bangor, Wakefield, Preston, Chelmsford
+  (2012) and Colchester (2022) are all cities. Check city status before a
+  "towns" theme, or call the theme "Places in …".
 - **Facts that were wrong or had changed.**
   - Wapping is on the Overground, not the Tube.
   - Wigan is in Greater Manchester now, not Lancashire.
   - BritBox UK closed in 2024.
   - Star Fox 64 was released in the UK as Lylat Wars.
   - Spectre is a Bond film, but its theme song is "Writing's on the Wall".
+  - A satsuma is a mandarin, not an orange; a lynx isn't a big cat; a monsoon
+    is a season, not a storm.
+  - Use the official spelling: BJÖRK, MOUSE TRAP, DOTA 2.
   - Range Rover Evoque and Velar are sold as Range Rovers, so the theme became
     "Land Rovers".
 - **Words over 10 letters:** WENSLEYDALE, WESTMINSTER and FIRESTARTER.
@@ -209,7 +220,7 @@ Bluey (82), Ted Lasso (84), Current affairs shows (87), Famous bears (90)
 YouTubers (47), Dating app slang (50), Viral challenges (53), Wordle spin-offs
 (56), Twitter terms (58), Cryptocurrencies (60), Old social networks (65), Elon
 Musk companies (68), Emoji (69), 2000s online games (71), Email (77), Text
-abbreviations (80), Internet "male" types (81), Online verbs (83), Video call
+abbreviations (80), Twitch terms (81), Online verbs (83), Video call
 apps (85), Streaming services (86), Reddit (87)
 
 **Music (36):** Beatles albums (3), Britpop bands (7), Spice Girls (8), Dance

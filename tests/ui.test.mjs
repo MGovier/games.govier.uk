@@ -107,3 +107,15 @@ test('Sorted borrows no other game\'s name', () => {
     assert.doesNotMatch(read(f), /Connections|Connecting Wall|Only Connect/i, f);
   }
 });
+
+test('Sorted refits tile text once the web font loads and after a theme change', () => {
+  const js = read('sorted/game.js');
+  assert.match(js, /document\.fonts\?\.ready\.then\(refit\)/);
+  assert.match(js, /addEventListener\('themechange', refit\)/);
+});
+
+test('Sorted puts keyboard focus back on the grid after a guess', () => {
+  const js = read('sorted/game.js');
+  const end = js.slice(js.indexOf('  busy = false;'));
+  assert.match(end.slice(0, 300), /grid\.firstElementChild\?\.focus\(\)/);
+});

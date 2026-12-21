@@ -118,7 +118,7 @@ export const PUZZLES = [
   {
     groups: [
       { level: 1, field: 'other', theme: 'Fireworks', tiles: ['SPARKLER', 'ROMAN CANDLE', 'CATHERINE WHEEL', 'ROCKET'] },
-      { level: 2, field: 'nature', theme: 'Storms', tiles: ['TORNADO', 'CYCLONE', 'TYPHOON', 'MONSOON'] },
+      { level: 2, field: 'nature', theme: 'Storms', tiles: ['TORNADO', 'CYCLONE', 'TYPHOON', 'BLIZZARD'] },
       { level: 3, field: 'food', theme: 'Sausages', tiles: ['BANGER', 'CHIPOLATA', 'SAVELOY', 'CUMBERLAND'] },
       { level: 4, field: 'sport', theme: 'Snooker nicknames', tiles: ['NUGGET', 'MAGICIAN', 'WHIRLWIND', 'HURRICANE'] },
     ],
@@ -138,7 +138,7 @@ export const PUZZLES = [
   {
     groups: [
       { level: 1, field: 'tech', theme: 'Web browsers', tiles: ['CHROME', 'EDGE', 'OPERA', 'FIREFOX'] },
-      { level: 2, field: 'food', theme: 'Oranges', tiles: ['NAVEL', 'BLOOD', 'JAFFA', 'SATSUMA'] },
+      { level: 2, field: 'food', theme: 'Oranges', tiles: ['NAVEL', 'BLOOD', 'JAFFA', 'BITTER'] },
       { level: 3, field: 'other', theme: 'Cleaning products', tiles: ['CIF', 'DETTOL', 'HARPIC', 'FLASH'] },
       { level: 4, field: 'sport', theme: 'European football clubs', tiles: ['PORTO', 'LAZIO', 'VALENCIA', 'AJAX'] },
     ],
@@ -188,11 +188,11 @@ export const PUZZLES = [
   {
     groups: [
       { level: 1, field: 'food', theme: 'Biscuits', tiles: ['HOBNOB', 'BOURBON', 'GARIBALDI', 'NICE'] },
-      { level: 2, field: 'sport', theme: 'Racecourses', tiles: ['AINTREE', 'EPSOM', 'ASCOT', 'CHELTENHAM'] },
-      { level: 3, field: 'places', theme: 'Spa towns', tiles: ['HARROGATE', 'BUXTON', 'LEAMINGTON', 'BATH'] },
-      { level: 4, field: 'wordplay', theme: '___ time', tiles: ['BED', 'HALF', 'OVER', 'PRIME'] },
+      { level: 2, field: 'sport', theme: 'Racecourses', tiles: ['AINTREE', 'GOODWOOD', 'ASCOT', 'CHELTENHAM'] },
+      { level: 3, field: 'places', theme: 'Spa towns', tiles: ['HARROGATE', 'BUXTON', 'LEAMINGTON', 'DROITWICH'] },
+      { level: 4, field: 'wordplay', theme: '___ time', tiles: ['BED', 'HALF', 'PRIME', 'BATH'] },
     ],
-    notes: 'CHELTENHAM is a spa town too (five on the board), but the racecourses need it. BATH makes bath time, but ___ time already has four. NICE is a city; BOURBON a whiskey.',
+    notes: 'BATH is a spa town and has a racecourse, and CHELTENHAM is a spa town too, but ___ time has only four and needs BATH, so the racecourses need CHELTENHAM. NICE is a city; BOURBON a whiskey.',
   },
   // #19
   {
@@ -207,12 +207,12 @@ export const PUZZLES = [
   // #20
   {
     groups: [
-      { level: 1, field: 'nature', theme: 'Big cats', tiles: ['CHEETAH', 'LEOPARD', 'LYNX', 'PUMA'] },
+      { level: 1, field: 'nature', theme: 'Big cats', tiles: ['CHEETAH', 'LEOPARD', 'JAGUAR', 'PUMA'] },
       { level: 2, field: 'music', theme: 'Music genres', tiles: ['BLUES', 'SOUL', 'FOLK', 'JAZZ'] },
       { level: 3, field: 'food', theme: 'Mints', tiles: ['TIC TAC', 'TREBOR', 'SMINTS', 'POLO'] },
       { level: 4, field: 'other', theme: 'Car models', tiles: ['CORSA', 'QASHQAI', 'CIVIC', 'JUKE'] },
     ],
-    notes: 'PUMA, JAZZ and POLO (and SOUL) are all car models too, but the cats, genres and mints each need theirs, which leaves CORSA, QASHQAI, CIVIC and JUKE. LYNX is a deodorant.',
+    notes: 'PUMA, JAZZ and POLO (and SOUL) are all car models too, but the cats, genres and mints each need theirs, which leaves CORSA, QASHQAI, CIVIC and JUKE. JAGUAR is a car maker, not a model.',
   },
   // #21
   {
@@ -368,7 +368,7 @@ export const PUZZLES = [
   {
     groups: [
       { level: 1, field: 'tv', theme: 'Stranger Things', tiles: ['DUSTIN', 'HOPPER', 'DEMOGORGON', 'UPSIDE DOWN'] },
-      { level: 2, field: 'games', theme: 'Valve games', tiles: ['PORTAL', 'HALF-LIFE', 'DOTA', 'DEADLOCK'] },
+      { level: 2, field: 'games', theme: 'Valve games', tiles: ['PORTAL', 'HALF-LIFE', 'DOTA 2', 'DEADLOCK'] },
       { level: 3, field: 'wordplay', theme: 'Ocean\'s ___', tiles: ['EIGHT', 'TWELVE', 'THIRTEEN', 'ELEVEN'] },
       { level: 4, field: 'tech', theme: 'Bugs', tiles: ['MEMORY LEAK', 'RACE CONDITION', 'SEGFAULT', 'OFF BY ONE'] },
     ],
@@ -407,7 +407,7 @@ export const PUZZLES = [
   // #40
   {
     groups: [
-      { level: 1, field: 'places', theme: 'Cornish towns', tiles: ['ST IVES', 'PADSTOW', 'NEWQUAY', 'TRURO'] },
+      { level: 1, field: 'places', theme: 'Cornish towns', tiles: ['ST IVES', 'PADSTOW', 'NEWQUAY', 'FALMOUTH'] },
       { level: 2, field: 'food', theme: 'Mushrooms', tiles: ['PORTOBELLO', 'OYSTER', 'SHIITAKE', 'ENOKI'] },
       { level: 3, field: 'music', theme: 'Musicals', tiles: ['WICKED', 'CATS', 'MATILDA', 'HAMILTON'] },
       { level: 4, field: 'sport', theme: 'F1 world champions', tiles: ['SENNA', 'PROST', 'MANSELL', 'BUTTON'] },
@@ -498,7 +498,7 @@ export const PUZZLES = [
   {
     groups: [
       { level: 1, field: 'food', theme: 'Ice lollies', tiles: ['FAB', 'CALIPPO', 'SOLERO', 'FEAST'] },
-      { level: 2, field: 'games', theme: 'Kids\' action games', tiles: ['OPERATION', 'MOUSETRAP', 'BUCKAROO', 'TWISTER'] },
+      { level: 2, field: 'games', theme: 'Kids\' action games', tiles: ['OPERATION', 'MOUSE TRAP', 'BUCKAROO', 'TWISTER'] },
       { level: 3, field: 'nature', theme: 'Birds of prey', tiles: ['KESTREL', 'HARRIER', 'OSPREY', 'BUZZARD'] },
       { level: 4, field: 'other', theme: 'Champagne bottle sizes', tiles: ['JEROBOAM', 'METHUSELAH', 'BALTHAZAR', 'MAGNUM'] },
     ],
@@ -557,7 +557,7 @@ export const PUZZLES = [
   // #55
   {
     groups: [
-      { level: 1, field: 'music', theme: 'One-name singers', tiles: ['ADELE', 'DIDO', 'BJORK', 'MOBY'] },
+      { level: 1, field: 'music', theme: 'One-name singers', tiles: ['ADELE', 'DIDO', 'BJÖRK', 'MOBY'] },
       { level: 2, field: 'nature', theme: 'Marine mammals', tiles: ['WALRUS', 'DOLPHIN', 'MANATEE', 'SEAL'] },
       { level: 3, field: 'places', theme: 'Lake District lakes', tiles: ['WINDERMERE', 'ULLSWATER', 'CONISTON', 'GRASMERE'] },
       { level: 4, field: 'games', theme: 'D&D classes', tiles: ['BARD', 'CLERIC', 'RANGER', 'BARBARIAN'] },
@@ -589,7 +589,7 @@ export const PUZZLES = [
     groups: [
       { level: 1, field: 'nature', theme: 'Rocks', tiles: ['PUMICE', 'SLATE', 'MARBLE', 'SHALE'] },
       { level: 2, field: 'internet', theme: 'Twitter terms', tiles: ['FAIL WHALE', 'BLUE TICK', 'HASHTAG', 'RETWEET'] },
-      { level: 3, field: 'places', theme: 'Welsh towns', tiles: ['BANGOR', 'TENBY', 'CONWY', 'FLINT'] },
+      { level: 3, field: 'places', theme: 'Welsh towns', tiles: ['BALA', 'TENBY', 'CONWY', 'FLINT'] },
       { level: 4, field: 'games', theme: 'Minecraft blocks', tiles: ['REDSTONE', 'GLOWSTONE', 'OBSIDIAN', 'BEDROCK'] },
     ],
     notes: 'OBSIDIAN, BEDROCK and FLINT are all rocks too (seven on the board), but the rocks have four, so Minecraft and the Welsh towns take theirs.',
@@ -760,7 +760,7 @@ export const PUZZLES = [
       { level: 1, field: 'nature', theme: 'Birds', tiles: ['JAY', 'ROOK', 'FINCH', 'WREN'] },
       { level: 2, field: 'wordplay', theme: 'Yorkshire ___', tiles: ['PUDDING', 'TERRIER', 'TEA', 'DALES'] },
       { level: 3, field: 'tech', theme: 'App banks', tiles: ['MONZO', 'REVOLUT', 'CHASE', 'STARLING'] },
-      { level: 4, field: 'places', theme: 'Yorkshire towns', tiles: ['SKIPTON', 'BARNSLEY', 'WAKEFIELD', 'HALIFAX'] },
+      { level: 4, field: 'places', theme: 'Yorkshire towns', tiles: ['SKIPTON', 'BARNSLEY', 'SELBY', 'HALIFAX'] },
     ],
     notes: 'STARLING is a bird too (five on the board), but the app banks need it. HALIFAX is a bank, but the app banks have four. ROOK is a chess piece.',
   },
@@ -788,7 +788,7 @@ export const PUZZLES = [
   {
     groups: [
       { level: 1, field: 'food', theme: 'Full English', tiles: ['EGGS', 'TOAST', 'HASH BROWN', 'BACON'] },
-      { level: 2, field: 'places', theme: 'Lancashire towns', tiles: ['BURNLEY', 'BLACKBURN', 'PRESTON', 'CHORLEY'] },
+      { level: 2, field: 'places', theme: 'Lancashire towns', tiles: ['BURNLEY', 'BLACKBURN', 'CLITHEROE', 'CHORLEY'] },
       { level: 3, field: 'other', theme: 'British painters', tiles: ['HOCKNEY', 'TURNER', 'CONSTABLE', 'FREUD'] },
       { level: 4, field: 'tech', theme: 'Computing pioneers', tiles: ['TURING', 'LOVELACE', 'BABBAGE', 'HOPPER'] },
     ],
@@ -818,17 +818,17 @@ export const PUZZLES = [
   {
     groups: [
       { level: 1, field: 'other', theme: 'Greek letters', tiles: ['GAMMA', 'OMEGA', 'EPSILON', 'DELTA'] },
-      { level: 2, field: 'tech', theme: 'Software release channels', tiles: ['NIGHTLY', 'CANARY', 'STABLE', 'LTS'] },
+      { level: 2, field: 'internet', theme: 'Twitch terms', tiles: ['EMOTE', 'RAID', 'CLIP', 'VOD'] },
       { level: 3, field: 'games', theme: 'Half-Life', tiles: ['CROWBAR', 'HEADCRAB', 'BLACK MESA', 'LAMBDA'] },
-      { level: 4, field: 'internet', theme: 'Internet "male" types', tiles: ['CHAD', 'ALPHA', 'BETA', 'SIGMA'] },
+      { level: 4, field: 'tech', theme: 'Software release channels', tiles: ['NIGHTLY', 'CANARY', 'STABLE', 'BETA'] },
     ],
-    notes: 'ALPHA, BETA, SIGMA and LAMBDA are Greek letters too (eight on the board), and BETA is a release channel, but Half-Life needs LAMBDA and the internet types need the other three. CANARY is a bird; STABLE a horse\'s home.',
+    notes: 'BETA and LAMBDA are Greek letters too (six on the board), but the release channels have only four and need BETA, and Half-Life needs LAMBDA. CANARY is a bird; RAID is an MMO term.',
   },
   // #82
   {
     groups: [
       { level: 1, field: 'food', theme: 'Teatime bakes', tiles: ['CRUMPET', 'CROISSANT', 'SCONE', 'MUFFIN'] },
-      { level: 2, field: 'places', theme: 'Essex towns', tiles: ['BASILDON', 'CHELMSFORD', 'COLCHESTER', 'HARLOW'] },
+      { level: 2, field: 'places', theme: 'Essex towns', tiles: ['BASILDON', 'BRAINTREE', 'CLACTON', 'HARLOW'] },
       { level: 3, field: 'wordplay', theme: 'Bingo calls', tiles: ['LEGS ELEVEN', 'KELLY\'S EYE', 'TWO LITTLE DUCKS', 'CLICKETY CLICK'] },
       { level: 4, field: 'tv', theme: 'Bluey', tiles: ['BLUEY', 'BANDIT', 'CHILLI', 'BINGO'] },
     ],
