@@ -29,3 +29,23 @@ test('msUntilNextUkMidnight handles GMT, BST and both changeovers', () => {
 test('longDate', () => {
   assert.equal(longDate('2026-12-21'), 'Monday 21 December');
 });
+
+import { spawnSync } from 'node:child_process';
+
+test('ukDate does not depend on how en-CA formats dates', () => {
+  // Simulate a locale-data change that formats en-CA as M/D/YYYY.
+  const code = `
+    const Real = Intl.DateTimeFormat;
+    Intl.DateTimeFormat = class extends Real {
+      format(d) {
+        const p = Object.fromEntries(super.formatToParts(d).map(x => [x.type, x.value]));
+        return this.resolvedOptions().locale.startsWith('en-CA') ? p.month + '/' + p.day + '/' + p.year : super.format(d);
+      }
+    };
+    const { ukDate, puzzleNumber } = await import(${JSON.stringify(new URL('../site/shared/day.js', import.meta.url).href)});
+    const d = ukDate(new Date('2026-06-30T23:30:00Z'));
+    console.log(d, puzzleNumber(d, '2026-06-30'));
+  `;
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8' });
+  assert.equal(r.stdout.trim(), '2026-07-01 2');
+});

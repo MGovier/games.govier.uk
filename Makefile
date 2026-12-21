@@ -17,4 +17,4 @@ words:
 	.bin/node tools/wordlists/build.mjs
 
 guard:
-	.bin/node tools/answers-guard.mjs "$(OLD)" site/five-letters/words/answers.js
+	.bin/node tools/answers-guard.mjs "$(OLD)" site/five-letters/words/answers.js "$(OLD_DAY)"

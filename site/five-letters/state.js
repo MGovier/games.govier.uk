@@ -29,6 +29,7 @@ export function saveDay(store, n, game) {
 export function loadStats(store) {
   const s = store.get(STATS_KEY, null);
   const ok = s && typeof s === 'object' && Array.isArray(s.dist) && s.dist.length === MAX_GUESSES
+    && s.dist.every(Number.isFinite)
     && ['played', 'wins', 'current', 'best', 'lastPuzzle'].every(k => Number.isFinite(s[k]));
   return ok ? s : EMPTY_STATS;
 }
@@ -56,6 +57,21 @@ export function finish(store, n, game, today) {
   store.set(STATS_KEY, stats);
   markCompleted(store, today);
   return stats;
+}
+
+/**
+ * Load puzzle `n` and, if it is finished but its result was never recorded
+ * (the page was left during the reveal), record it now. Safe to repeat.
+ */
+export function settle(store, n, today) {
+  const game = loadDay(store, n);
+  if (game.status !== 'playing') finish(store, n, game, today);
+  return game;
+}
+
+/** The win streak to show on puzzle `n`: 0 once a day has been missed. */
+export function currentStreak(stats, n) {
+  return stats.lastPuzzle >= n - 1 ? stats.current : 0;
 }
 
 /** What the homepage card shows for today. */

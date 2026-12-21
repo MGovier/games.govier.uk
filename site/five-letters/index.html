@@ -42,8 +42,8 @@
       <p class="meta" id="meta"></p>
     </header>
 
-    <div class="board" id="board" role="grid" aria-label="Your guesses"></div>
-    <div class="keyboard" id="keyboard" aria-label="Keyboard"></div>
+    <div class="board" id="board" role="group" aria-label="Your guesses"></div>
+    <div class="keyboard" id="keyboard" role="group" aria-label="Keyboard"></div>
     <noscript><p>Five Letters needs JavaScript to run.</p></noscript>
   </main>
 
@@ -55,15 +55,15 @@
     <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
     <h2 id="help-title">How to play</h2>
     <p>Find the hidden five-letter word in six tries. Type a word and press <strong>Enter</strong>, and the tiles change colour to show how close you are.</p>
-    <div class="example" aria-label="S is in the word and in the right place">
+    <div class="example" role="img" aria-label="S is in the word and in the right place">
       <span class="tile correct">s</span><span class="tile">p</span><span class="tile">a</span><span class="tile">r</span><span class="tile">k</span>
     </div>
     <p><strong>S</strong> is in the word and in the right place.</p>
-    <div class="example" aria-label="L is in the word but in the wrong place">
+    <div class="example" role="img" aria-label="L is in the word but in the wrong place">
       <span class="tile">c</span><span class="tile present">l</span><span class="tile">o</span><span class="tile">u</span><span class="tile">d</span>
     </div>
     <p><strong>L</strong> is in the word, but somewhere else.</p>
-    <div class="example" aria-label="G is not in the word">
+    <div class="example" role="img" aria-label="G is not in the word">
       <span class="tile">m</span><span class="tile">i</span><span class="tile absent">g</span><span class="tile">h</span><span class="tile">t</span>
     </div>
     <p><strong>G</strong> isn't in the word at all.</p>

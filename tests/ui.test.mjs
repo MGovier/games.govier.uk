@@ -1,0 +1,61 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = p => readFileSync(new URL(`../site/${p}`, import.meta.url), 'utf8');
+const theme = read('shared/theme.css');
+
+function vars(selector) {
+  const block = new RegExp(`html\\.${selector} \\{([^}]*)\\}`).exec(theme)[1];
+  return Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/gi)].map(m => [m[1], m[2]]));
+}
+
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+const contrast = (a, b) => {
+  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+};
+
+for (const name of ['light', 'dark']) {
+  test(`${name} theme: text on tiles meets WCAG AA`, () => {
+    const v = vars(name);
+    for (const m of ['correct', 'present', 'absent']) {
+      assert.ok(contrast(v[`on-${m}`], v[m]) >= 4.5, `${m}: ${contrast(v[`on-${m}`], v[m]).toFixed(2)}`);
+    }
+  });
+}
+
+test('light theme: the focus ring stands out from the page and cards (3:1)', () => {
+  const v = vars('light');
+  for (const bg of ['page', 'card', 'card-alt']) {
+    assert.ok(contrast(v.focus, v[bg]) >= 3, `${bg}: ${contrast(v.focus, v[bg]).toFixed(2)}`);
+  }
+});
+
+test("today's bar uses the text colour meant for green", () => {
+  assert.match(theme, /\.bar\.today \{[^}]*color: var\(--on-correct\)/);
+  assert.match(theme, /\.light \.bar\.today \{[^}]*color: var\(--on-correct\)/);
+});
+
+test('tiles and keys cannot be selected or long-pressed on iOS', () => {
+  const css = read('five-letters/game.css');
+  for (const sel of ['.tile', '.key']) {
+    const block = new RegExp(`\\n\\${sel} \\{([^}]*)\\}`).exec(css)[1];
+    assert.match(block, /-webkit-user-select: none/, sel);
+    assert.match(block, /-webkit-touch-callout: none/, sel);
+  }
+});
+
+test('labelled containers have roles screen readers honour', () => {
+  const html = read('five-letters/index.html');
+  assert.match(html, /id="keyboard" role="group"/);
+  assert.doesNotMatch(html, /role="grid"/);
+  for (const m of html.matchAll(/<div class="example"([^>]*)>/g)) assert.match(m[1], /role="img"/);
+  const js = read('five-letters/game.js');
+  assert.doesNotMatch(js, /setAttribute\('role', '(gridcell|row)'\)/);
+});

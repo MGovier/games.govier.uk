@@ -137,3 +137,13 @@ test('shareText for a loss shows X/6', () => {
 test('there is a win message for every guess count', () => {
   assert.equal(WIN_MESSAGES.length, 6);
 });
+
+test('Enter on a focused link or button is left to the browser', () => {
+  const focused = { closest: () => ({ matches: sel => sel === ':focus-visible' }) };
+  const clicked = { closest: () => ({ matches: () => false }) };
+  const page = { closest: () => null };
+  assert.equal(keyFromEvent({ key: 'Enter', target: focused }), null);
+  assert.equal(keyFromEvent({ key: 'Enter', target: clicked }), 'Enter');
+  assert.equal(keyFromEvent({ key: 'Enter', target: page }), 'Enter');
+  assert.equal(keyFromEvent({ key: 'a', target: focused }), 'a');
+});

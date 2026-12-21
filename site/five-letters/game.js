@@ -4,7 +4,7 @@
 import {
   press, keyFromEvent, scoreGuess, keyStates, shareText, WIN_MESSAGES, LENGTH, MAX_GUESSES,
 } from './logic.js';
-import { loadDay, saveDay, finish, loadStats } from './state.js';
+import { saveDay, finish, loadStats, settle, currentStreak } from './state.js';
 import { createStore } from '../shared/storage.js';
 import { ukDate, puzzleNumber, msUntilNextUkMidnight } from '../shared/day.js';
 import { currentTheme, initThemeToggle } from '../shared/theme.js';
@@ -13,7 +13,7 @@ import { play, celebrate, initSky, motionOK } from '../shared/effects.js';
 const store = createStore();
 const day = ukDate(new Date());
 const n = puzzleNumber(day);
-let game = loadDay(store, n);
+let game = settle(store, n, day);
 let revealing = false;
 
 const $ = id => document.getElementById(id);
@@ -36,11 +36,12 @@ function el(tag, className, text) {
 const rows = [];
 for (let r = 0; r < MAX_GUESSES; r++) {
   const row = el('div', 'row');
-  row.setAttribute('role', 'row');
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', `Guess ${r + 1}`);
   const tiles = [];
   for (let i = 0; i < LENGTH; i++) {
     const t = el('div', 'tile');
-    t.setAttribute('role', 'gridcell');
+    t.setAttribute('role', 'img');
     row.append(t);
     tiles.push(t);
   }
@@ -158,6 +159,8 @@ async function handle(key) {
     toast(event === 'too-short' ? 'Not enough letters' : 'Not in our word list');
   } else {
     saveDay(store, n, game);
+    // Record a finished game now, so leaving during the reveal loses nothing.
+    if (event !== 'guessed') finish(store, n, game, day);
     await reveal(r);
     if (event === 'won') {
       const theme = currentTheme();
@@ -165,12 +168,10 @@ async function handle(key) {
       celebrate(document.querySelector('.fx'), theme, board);
       toast(WIN_MESSAGES[game.guesses.length - 1], 2200);
       announce(`Solved in ${game.guesses.length}.`);
-      finish(store, n, game, day);
       setTimeout(() => openResults(), motionOK() ? 1700 : 600);
     } else if (event === 'lost') {
       toast(game.answer.toUpperCase(), 3500);
       announce(`Out of guesses. The word was ${game.answer.toUpperCase()}.`);
-      finish(store, n, game, day);
       setTimeout(() => openResults(), 1300);
     }
   }
@@ -200,7 +201,13 @@ function openDialog(d) {
 
 for (const d of document.querySelectorAll('dialog')) {
   d.addEventListener('click', e => {
-    if (e.target === d || e.target.closest('.panel-close, [data-close]')) d.close();
+    if (e.target.closest('.panel-close, [data-close]')) return d.close();
+    // Clicks on the dialog element itself land either on its padding or on
+    // the backdrop; only the backdrop (outside its box) should close it.
+    if (e.target !== d) return;
+    const b = d.getBoundingClientRect();
+    const outside = e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom;
+    if (outside) d.close();
   });
 }
 
@@ -220,7 +227,7 @@ function openResults() {
 
   $('stat-played').textContent = stats.played;
   $('stat-wins').textContent = stats.played ? Math.round((stats.wins / stats.played) * 100) : 0;
-  $('stat-current').textContent = stats.current;
+  $('stat-current').textContent = currentStreak(stats, n);
   $('stat-best').textContent = stats.best;
 
   const dist = $('dist');

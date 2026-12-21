@@ -11,7 +11,7 @@ html.light {
   --card: #fffdf7;
   --card-alt: #fff5c9;
   --accent: #ff8a65;
-  --focus: #ff6a3d;
+  --focus: #c2410c;
   --correct: #4a9e42;
   --present: #ffdb5c;
   --absent: #bab09d;
@@ -95,7 +95,7 @@ html.light body {
 .light .title-squiggle { text-decoration: underline wavy var(--accent) 2px; text-underline-offset: 6px; }
 
 .light .bar { background: var(--absent); border: 2px solid var(--ink); border-radius: 4px 9px 5px 8px / 8px 4px 9px 5px; }
-.light .bar.today { background: var(--correct); }
+.light .bar.today { background: var(--correct); color: var(--on-correct); }
 
 .light .badge-check circle { fill: var(--correct); stroke: var(--ink); stroke-width: 2.5; }
 .light .badge-check .check { stroke: var(--ink); }

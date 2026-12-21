@@ -25,19 +25,27 @@ jobs:
       - run: make node
       - run: make test
       - run: make check
-      # Puzzles that have been played must never change. Compare the answer
-      # list with the base branch's; before launch any change is allowed.
+      # Puzzles that have been played (and tomorrow's) must never change, nor
+      # may the launch date. Compare with the previous version: the base
+      # branch for a pull request, the commit before the push on main. This
+      # runs again on main, so a change checked days before merging cannot
+      # slip into a puzzle that went live in the meantime.
       - name: Check played answers are unchanged
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
         env:
-          BASE_REF: ${{ github.base_ref }}
+          PREVIOUS: ${{ github.event_name == 'pull_request' && github.base_ref || github.event.before }}
         run: |
-          git fetch --no-tags --depth=1 origin "$BASE_REF"
+          if [ -z "$PREVIOUS" ] || [ "$PREVIOUS" = "0000000000000000000000000000000000000000" ]; then
+            echo "Nothing to compare with."
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "$PREVIOUS"
           if git cat-file -e FETCH_HEAD:site/five-letters/words/answers.js 2>/dev/null; then
             git show FETCH_HEAD:site/five-letters/words/answers.js > "$RUNNER_TEMP/old-answers.js"
-            make guard OLD="$RUNNER_TEMP/old-answers.js"
+            git show FETCH_HEAD:site/shared/day.js > "$RUNNER_TEMP/old-day.js"
+            make guard OLD="$RUNNER_TEMP/old-answers.js" OLD_DAY="$RUNNER_TEMP/old-day.js"
           else
-            echo "No answer list on $BASE_REF yet."
+            echo "No answer list in $PREVIOUS yet."
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

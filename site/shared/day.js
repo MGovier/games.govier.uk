@@ -8,7 +8,7 @@ export const LAUNCH_DATE = '2026-12-21';
 
 const DAY_MS = 86400000;
 
-const ukFormat = new Intl.DateTimeFormat('en-CA', {
+const ukFormat = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/London',
   year: 'numeric',
   month: '2-digit',
@@ -17,7 +17,9 @@ const ukFormat = new Intl.DateTimeFormat('en-CA', {
 
 /** The UK calendar date at the instant `now`, as 'YYYY-MM-DD'. */
 export function ukDate(now) {
-  return ukFormat.format(now);
+  // Built from parts, so it does not depend on any locale's date pattern.
+  const p = Object.fromEntries(ukFormat.formatToParts(now).map(x => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}`;
 }
 
 function utcMidnight(day) {

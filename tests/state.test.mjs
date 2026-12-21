@@ -190,3 +190,39 @@ test('the registry lists Five Letters', () => {
   );
   assert.equal(GAMES[0].status, homeStatus);
 });
+
+// ---- review fixes ----
+
+import { settle, currentStreak, loadStats } from '../site/five-letters/state.js';
+
+test('settle records a finished game whose stats were never saved', () => {
+  const store = createStore(fakeBacking());
+  const answer = answerFor(7);
+  saveDay(store, 7, newGame(answer, ['crane', answer])); // page left during the reveal
+  const g = settle(store, 7, '2026-12-27');
+  assert.equal(g.status, 'won');
+  assert.equal(store.get('five-letters:stats', null).lastPuzzle, 7);
+  assert.equal(siteStreak(store, '2026-12-27'), 1);
+  settle(store, 7, '2026-12-27');
+  assert.equal(store.get('five-letters:stats', null).played, 1);
+});
+
+test('settle leaves a game in progress alone', () => {
+  const store = createStore(fakeBacking());
+  saveDay(store, 7, newGame(answerFor(7), ['crane']));
+  assert.equal(settle(store, 7, '2026-12-27').status, 'playing');
+  assert.equal(store.get('five-letters:stats', null), null);
+});
+
+test('currentStreak is 0 once a day has been missed', () => {
+  const stats = { ...empty, current: 5, best: 5, lastPuzzle: 5 };
+  assert.equal(currentStreak(stats, 5), 5);
+  assert.equal(currentStreak(stats, 6), 5);
+  assert.equal(currentStreak(stats, 9), 0);
+});
+
+test('loadStats rejects non-numeric distribution entries', () => {
+  const store = createStore(fakeBacking());
+  store.set('five-letters:stats', { played: 1, wins: 1, dist: ['x', 0, 0, 0, 0, 0], current: 1, best: 1, lastPuzzle: 1 });
+  assert.deepEqual(loadStats(store).dist, [0, 0, 0, 0, 0, 0]);
+});

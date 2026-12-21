@@ -85,6 +85,9 @@ export function press(game, key) {
 /** The game key for a keyboard event, or null if the game should ignore it. */
 export function keyFromEvent(e) {
   if (e.metaKey || e.ctrlKey || e.altKey) return null;
+  // Enter on a link or button reached with the keyboard should follow or
+  // press it, not submit the row.
+  if (e.key === 'Enter' && e.target?.closest?.('a[href], button')?.matches(':focus-visible')) return null;
   if (e.key === 'Enter' || e.key === 'Backspace') return e.key;
   return /^[a-zA-Z]$/.test(e.key) ? e.key.toLowerCase() : null;
 }

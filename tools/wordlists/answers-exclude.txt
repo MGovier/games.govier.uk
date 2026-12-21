@@ -136,3 +136,5 @@ obese  # grim or unpleasant
 polio  # grim or unpleasant
 urine  # grim or unpleasant
 vomit  # grim or unpleasant
+spunk  # crude in British English
+prick  # crude
