@@ -1,6 +1,6 @@
 # Sorted: a daily grouping puzzle — design
 
-Date: 2026-12-21 · Status: draft for review
+Date: 2026-12-21 · Status: approved
 
 ## Intent
 
