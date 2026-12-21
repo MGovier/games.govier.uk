@@ -67,6 +67,8 @@ counted from `SORTED_LAUNCH` (2026-12-21) in the same file. Every puzzle is
 written by hand to the content rules in
 `docs/superpowers/specs/2026-12-21-sorted-design.md`, with `notes` naming its
 red herrings and why each can only go where it is.
+[Writing Sorted puzzles](sorted-puzzle-guide.md) has the craft notes,
+the themes used so far and ideas for the next batch.
 
 The first batch holds 90 puzzles; the last is played on 2027-03-20. After
 that the game says "Back soon" until more are added, so add the next batch
