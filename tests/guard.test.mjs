@@ -43,3 +43,42 @@ test('the launch date cannot move once launched', () => {
   assert.deepEqual(checkLaunch('2027-01-04', '2027-01-04', '2027-01-06'), []);
   assert.deepEqual(checkLaunch('2027-01-04', '2027-02-01', '2027-01-03'), []);
 });
+
+// ---- Sorted ----
+
+import { checkPuzzles } from '../tools/answers-guard.mjs';
+
+const puzzle = t => ({ groups: [{ level: 1, field: 'other', theme: 'x', tiles: [t, 'B', 'C', 'D'] }], notes: 'n' });
+const oldP = ['A1', 'A2', 'A3', 'A4', 'A5'].map(puzzle);
+const changed = i => oldP.map((p, j) => (j === i ? puzzle('ZZ') : p));
+
+test('changing a played Sorted puzzle is a problem', () => {
+  assert.equal(checkPuzzles(oldP, changed(1), launch, today).length, 1);
+});
+
+test("changing today's or tomorrow's Sorted puzzle is a problem", () => {
+  assert.equal(checkPuzzles(oldP, changed(2), launch, today).length, 1);
+  assert.equal(checkPuzzles(oldP, changed(3), launch, today).length, 1);
+});
+
+test('changing a later Sorted puzzle is allowed', () => {
+  assert.deepEqual(checkPuzzles(oldP, changed(4), launch, today), []);
+});
+
+test('shortening the Sorted list is a problem, appending is not', () => {
+  assert.equal(checkPuzzles(oldP, oldP.slice(0, -1), launch, today).length, 1);
+  assert.deepEqual(checkPuzzles(oldP, [...oldP, puzzle('A6')], launch, today), []);
+});
+
+test('before Sorted launches anything goes', () => {
+  assert.deepEqual(checkPuzzles(oldP, [puzzle('ZZ')], launch, '2027-01-03'), []);
+});
+
+import { checkFirstLaunch } from '../tools/answers-guard.mjs';
+
+test('a first Sorted deploy cannot launch in the past', () => {
+  assert.deepEqual(checkFirstLaunch('2026-12-21', '2026-12-21'), []);
+  assert.deepEqual(checkFirstLaunch('2026-12-28', '2026-12-21'), []);
+  const [problem] = checkFirstLaunch('2026-12-21', '2026-12-23');
+  assert.match(problem, /SORTED_LAUNCH is 2026-12-21, before today \(2026-12-23\)/);
+});

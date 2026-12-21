@@ -65,3 +65,69 @@ test('the copy fallback selects all its text, including on iOS', () => {
   const fallback = js.slice(js.indexOf("$('copy-fallback').hidden = false"));
   assert.match(fallback.slice(0, 300), /setSelectionRange\(0, /);
 });
+
+// ---- Sorted ----
+
+for (const name of ['light', 'dark']) {
+  test(`${name} theme: text on the heat colours meets WCAG AA`, () => {
+    const v = vars(name);
+    for (const n of [1, 2, 3, 4]) {
+      assert.ok(v[`heat-${n}`] && v[`on-heat-${n}`], `heat-${n} defined`);
+      const c = contrast(v[`on-heat-${n}`], v[`heat-${n}`]);
+      assert.ok(c >= 4.5, `heat-${n}: ${c.toFixed(2)}`);
+    }
+  });
+}
+
+test('Sorted tiles cannot be selected or long-pressed on iOS', () => {
+  const css = read('sorted/game.css');
+  const block = /\n\.tile \{([^}]*)\}/.exec(css)[1];
+  assert.match(block, /-webkit-user-select: none/);
+  assert.match(block, /-webkit-touch-callout: none/);
+});
+
+test('Sorted containers have roles screen readers honour', () => {
+  const html = read('sorted/index.html');
+  assert.match(html, /id="grid" role="group"/);
+  assert.doesNotMatch(html, /role="grid"/);
+  const examples = [...html.matchAll(/<div class="example"([^>]*)>/g)];
+  assert.ok(examples.length >= 1);
+  for (const m of examples) assert.match(m[1], /role="img"/);
+});
+
+test('Sorted tiles are toggle buttons and the copy fallback selects all', () => {
+  const js = read('sorted/game.js');
+  assert.match(js, /aria-pressed/);
+  const fallback = js.slice(js.indexOf("$('copy-fallback').hidden = false"));
+  assert.match(fallback.slice(0, 300), /setSelectionRange\(0, /);
+});
+
+test('Sorted borrows no other game\'s name', () => {
+  for (const f of ['sorted/game.js', 'sorted/index.html', 'sorted/game.css']) {
+    assert.doesNotMatch(read(f), /Connections|Connecting Wall|Only Connect/i, f);
+  }
+});
+
+test('Sorted refits tile text once the web font loads and after a theme change', () => {
+  const js = read('sorted/game.js');
+  assert.match(js, /document\.fonts\?\.ready\.then\(refit\)/);
+  assert.match(js, /addEventListener\('themechange', refit\)/);
+});
+
+test('Sorted keeps keyboard focus after a guess: on Submit if it is enabled, else on the grid', () => {
+  const js = read('sorted/game.js');
+  const end = js.slice(js.indexOf('  busy = false;'));
+  assert.match(end.slice(0, 300), /\(\$\('submit'\)\.disabled \? grid\.firstElementChild : \$\('submit'\)\)\?\.focus\(\)/);
+});
+
+test('Sorted clears the last wrong guess before revealing the groups after a loss', () => {
+  const js = read('sorted/game.js');
+  const lost = js.slice(js.indexOf("} else if (event === 'lost') {"));
+  const before = lost.slice(0, lost.indexOf('await revealRest()'));
+  assert.match(before, /aria-pressed', 'false'/);
+});
+
+test('Sorted shows a puzzle number only when there is a puzzle', () => {
+  const js = read('sorted/game.js');
+  assert.match(js, /\$\('meta'\)\.textContent = `\$\{game \? `#\$\{n\} · ` : ''\}/);
+});

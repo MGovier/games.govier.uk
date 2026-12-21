@@ -1,7 +1,9 @@
 // The games on the homepage. To add one, give it a folder under site/ and an
-// entry here; status(store, today) returns { state, label, marks }.
+// entry here. status(store, today) returns { state, label, marks }; `sample`
+// is what the card's mini preview shows when today has no marks yet.
 
 import { homeStatus } from './five-letters/state.js';
+import { homeStatus as sortedStatus } from './sorted/state.js';
 
 export const GAMES = [
   {
@@ -9,6 +11,15 @@ export const GAMES = [
     name: 'Five Letters',
     blurb: 'Guess the word in six tries',
     path: '/five-letters/',
+    sample: ['correct', 'present', 'absent', 'correct', 'correct'],
     status: homeStatus,
+  },
+  {
+    id: 'sorted',
+    name: 'Sorted',
+    blurb: 'Find the four hidden groups',
+    path: '/sorted/',
+    sample: ['heat-1', 'heat-2', 'heat-3', 'heat-4'],
+    status: sortedStatus,
   },
 ];

@@ -30,7 +30,7 @@ jobs:
       # branch for a pull request, the commit before the push on main. This
       # runs again on main, so a change checked days before merging cannot
       # slip into a puzzle that went live in the meantime.
-      - name: Check played answers are unchanged
+      - name: Check played puzzles are unchanged
         if: github.event_name == 'pull_request' || github.event_name == 'push'
         env:
           PREVIOUS: ${{ github.event_name == 'pull_request' && github.base_ref || github.event.before }}
@@ -46,6 +46,13 @@ jobs:
             make guard OLD="$RUNNER_TEMP/old-answers.js" OLD_DAY="$RUNNER_TEMP/old-day.js"
           else
             echo "No answer list in $PREVIOUS yet."
+          fi
+          if git cat-file -e FETCH_HEAD:site/sorted/puzzles.js 2>/dev/null; then
+            git show FETCH_HEAD:site/sorted/puzzles.js > "$RUNNER_TEMP/old-puzzles.js"
+            make guard-sorted OLD_PUZZLES="$RUNNER_TEMP/old-puzzles.js"
+          else
+            echo "No Sorted puzzles in $PREVIOUS yet, so checking the launch date."
+            make guard-sorted-first
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

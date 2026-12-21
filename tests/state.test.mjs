@@ -6,6 +6,7 @@ import { loadDay, saveDay, recordFinish, finish, homeStatus } from '../site/five
 import { newGame, answerFor } from '../site/five-letters/logic.js';
 import { LAUNCH_DATE, addDays } from '../site/shared/day.js';
 import { GAMES } from '../site/games.js';
+import { homeStatus as sortedHomeStatus } from '../site/sorted/state.js';
 
 function fakeBacking() {
   const data = new Map();
@@ -185,13 +186,17 @@ test('homeStatus covers the four states', () => {
   assert.equal(missed.label, `Missed: the word was ${answer.toUpperCase()}`);
 });
 
-test('the registry lists Five Letters', () => {
-  assert.equal(GAMES.length, 1);
+test('the registry lists Five Letters then Sorted', () => {
   assert.deepEqual(
-    { id: GAMES[0].id, name: GAMES[0].name, path: GAMES[0].path },
-    { id: 'five-letters', name: 'Five Letters', path: '/five-letters/' },
+    GAMES.map(g => ({ id: g.id, name: g.name, path: g.path })),
+    [
+      { id: 'five-letters', name: 'Five Letters', path: '/five-letters/' },
+      { id: 'sorted', name: 'Sorted', path: '/sorted/' },
+    ],
   );
   assert.equal(GAMES[0].status, homeStatus);
+  assert.equal(GAMES[1].status, sortedHomeStatus);
+  for (const g of GAMES) assert.ok(Array.isArray(g.sample) && g.sample.length > 0, g.id);
 });
 
 // ---- review fixes ----
