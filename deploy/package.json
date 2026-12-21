@@ -1,0 +1,8 @@
+{
+  "name": "games-govier-uk-deploy",
+  "private": true,
+  "description": "Pins Wrangler, which uploads the site. Not used to build or test it.",
+  "dependencies": {
+    "wrangler": "4.173.1"
+  }
+}

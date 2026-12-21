@@ -1,0 +1,88 @@
+# games.govier.uk
+
+The source of [Daily Puzzles](https://games.govier.uk): small brain games
+with a new puzzle every day. The first game is Five Letters, a five-letter
+word game. Progress is saved only in the visitor's browser.
+
+The site is hand-written HTML, CSS and JavaScript modules served as static
+files by Cloudflare Workers. There is no build step and no server-side code.
+
+## Quick start
+
+You need macOS (Apple silicon) or x86-64 Linux, `make`, `curl`, Python 3 and
+Go. Node is installed by `make node`, so you don't need it on your system.
+
+```sh
+make node    # install the pinned, checksum-verified Node to .bin/
+make serve   # preview at http://localhost:8000, with the real security headers
+make test    # test the game logic and the checker
+make check   # check the site against the rules below
+```
+
+Run `make test` and `make check` before opening a pull request.
+
+## Where things are
+
+| Path | Contents |
+|---|---|
+| `site/` | The whole site, served as it is |
+| `site/index.html`, `home.js`, `home.css` | The homepage |
+| `site/games.js` | The list of games shown on the homepage |
+| `site/shared/` | Dates, storage, streaks, themes, effects, styles and fonts |
+| `site/five-letters/` | The word game: `logic.js` (rules), `state.js` (progress), `game.js` (page) |
+| `site/five-letters/words/` | Generated word lists. `answers.js` is the play schedule |
+| `site/_headers` | Security headers, including the Content Security Policy |
+| `tests/` | Tests for the logic modules, run with Node's built-in test runner |
+| `tools/wordlists/` | The word-list generator, its exclusion list and the SCOWL licence |
+| `tools/answers-guard.mjs` | Stops a change to answers that have already been played |
+| `tools/sitecheck/` | Go program that checks the site, and its tests |
+| `tools/serve.py` | Local server that applies `_headers` |
+| `wrangler.jsonc`, `deploy/` | Cloudflare configuration and the pinned Wrangler |
+| `.github/workflows/site.yml` | Test, check and deploy pipeline |
+| `docs/setup.md` | Account setup, launch, the answer list, updates and recovery |
+
+## Adding a game
+
+1. Create a folder under `site/`, for example `site/number-grid/`, with its
+   `index.html`. Copy the head of `site/five-letters/index.html`: the
+   theme script, stylesheets, icon and theme toggle.
+2. Add an entry to `GAMES` in `site/games.js`. `status(store, today)`
+   returns `{ state, label, marks }` for the homepage card, where `state`
+   is `unplayed`, `playing`, `won` or `lost`.
+3. Keep the rules in pure modules with tests in `tests/`, as Five Letters
+   does. Call `markCompleted(store, day)` from `site/shared/streak.js` when
+   a game ends, so it counts towards the homepage streak.
+
+## How it is published
+
+Every pull request runs the `build` job, which tests and checks the site and
+compares the answer list with `main`'s. Merging to `main` runs it again, then
+the `deploy` job uploads that exact `site/` to Cloudflare. `main` accepts
+changes only through pull requests, so merging is publishing.
+
+## Rules to keep
+
+- **Nothing inline.** No inline scripts or styles, `style` attributes or `on*`
+  attributes. The Content Security Policy blocks them. Scripts can set
+  `element.style` and call `element.animate()`.
+- **Nothing from other sites.** Scripts, styles, fonts and images are served
+  from this site. There is no tracking. Ordinary links to other sites are fine.
+- **No npm in the site or its tests.** npm is used only in `deploy/`, for
+  Wrangler.
+- **Pin everything.** GitHub Actions use full commit hashes, and downloads are
+  checked against a checksum.
+- **Protect the Cloudflare token.** Only the final deploy step may see it.
+  Never give secrets to the `build` job, which runs code from pull requests.
+- **Played puzzles never change.** `LAUNCH_DATE` in `site/shared/day.js` is
+  fixed, and the answer list only grows. See
+  [the answer list](docs/setup.md#the-answer-list).
+- **Assume everything is public.** This repository is public, including every
+  pushed branch and the upcoming answers.
+
+If a check fails, fix the cause. Do not weaken the check or loosen the
+security headers to make it pass.
+
+The word lists come from [SCOWL](http://wordlist.aspell.net/) by Kevin
+Atkinson and others; see `tools/wordlists/SCOWL-Copyright.txt`. The fonts are
+Bricolage Grotesque and Atkinson Hyperlegible Next; their licences are in
+`site/shared/fonts/`.
