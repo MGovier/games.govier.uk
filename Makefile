@@ -1,10 +1,14 @@
-.PHONY: node test serve words guard
+.PHONY: node test check serve words guard
 
 node:
 	tools/install-node.sh
 
 test:
 	.bin/node --test 'tests/*.test.mjs'
+	go -C tools/sitecheck test -count=1 ./...
+
+check:
+	go -C tools/sitecheck run . -site ../../site
 
 serve:
 	python3 tools/serve.py

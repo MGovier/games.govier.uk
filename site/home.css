@@ -51,3 +51,9 @@
 .badge svg { width: 100%; height: 100%; overflow: visible; }
 .badge svg + svg { position: absolute; inset: 0; }
 .badge .check, .badge-missed path { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.not-found { padding-top: 96px; }
+.not-found .doodle { top: 40px; }
+.not-found .mini { margin-bottom: 18px; }
+.not-found h1 { margin-bottom: 4px; }
+.not-found .button { margin-top: 18px; }
