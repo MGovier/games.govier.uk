@@ -82,21 +82,3 @@ test('a first Sorted deploy cannot launch in the past', () => {
   const [problem] = checkFirstLaunch('2026-12-21', '2026-12-23');
   assert.match(problem, /SORTED_LAUNCH is 2026-12-21, before today \(2026-12-23\)/);
 });
-
-// ---- the early start (21 to 14 December 2026) ----
-
-import { checkEarlyStart } from '../tools/answers-guard.mjs';
-
-test('the launch date may move once, from 21 to 14 December 2026', () => {
-  assert.deepEqual(checkLaunch('2026-12-21', '2026-12-14', '2026-12-22'), []);
-  assert.equal(checkLaunch('2026-12-21', '2026-12-13', '2026-12-22').length, 1);
-  assert.equal(checkLaunch('2026-12-14', '2026-12-07', '2026-12-22').length, 1);
-  assert.equal(checkLaunch('2026-12-14', '2026-12-21', '2026-12-22').length, 1);
-});
-
-test('the early start only adds seven puzzles at the front', () => {
-  const early = ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7'].map(puzzle);
-  assert.deepEqual(checkEarlyStart(oldP, [...early, ...oldP]), []);
-  assert.equal(checkEarlyStart(oldP, [...early.slice(1), ...oldP]).length, 1);
-  assert.equal(checkEarlyStart(oldP, [...early, ...changed(4)]).length, 1);
-});

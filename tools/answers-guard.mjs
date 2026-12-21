@@ -60,25 +60,9 @@ export function checkFirstLaunch(launch, today) {
   return [`Sorted: SORTED_LAUNCH is ${launch}, before today (${today}), so players would start at puzzle #${puzzleNumber(today, launch)}. Set it to today or later.`];
 }
 
-// The one allowed move: before anybody had played, both games were started a
-// week earlier, with seven new Sorted puzzles in front. Once that is live the
-// previous launch date is EARLY_START.to, so this can never apply again.
-const EARLY_START = { from: '2026-12-21', to: '2026-12-14', added: 7 };
-
-/** Whether this is the one allowed move of the launch date. */
-export function isEarlyStart(oldLaunch, newLaunch) {
-  return oldLaunch === EARLY_START.from && newLaunch === EARLY_START.to;
-}
-
-/** Problems with Sorted's list in the early start: seven puzzles go in front, and nothing else changes. */
-export function checkEarlyStart(oldList, newList) {
-  if (JSON.stringify(newList.slice(EARLY_START.added)) === JSON.stringify(oldList)) return [];
-  return [`The early start must put exactly ${EARLY_START.added} new puzzles before the old list and leave the old ones unchanged.`];
-}
-
 /** Problems with moving the launch date from `oldLaunch` to `newLaunch`. */
 export function checkLaunch(oldLaunch, newLaunch, today) {
-  if (today < oldLaunch || oldLaunch === newLaunch || isEarlyStart(oldLaunch, newLaunch)) return [];
+  if (today < oldLaunch || oldLaunch === newLaunch) return [];
   return [`LAUNCH_DATE changed from ${oldLaunch} to ${newLaunch} after launch. It must never change.`];
 }
 
@@ -103,12 +87,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
       process.exit(2);
     }
     const oldLaunch = await load(oldPath, 'SORTED_LAUNCH');
-    const newLaunch = await load(newPath, 'SORTED_LAUNCH');
-    const oldList = await load(oldPath, 'PUZZLES');
-    const newList = await load(newPath, 'PUZZLES');
     problems = [
-      ...checkLaunch(oldLaunch, newLaunch, today).map(p => `Sorted: ${p.replace('LAUNCH_DATE', 'SORTED_LAUNCH')}`),
-      ...(isEarlyStart(oldLaunch, newLaunch) ? checkEarlyStart(oldList, newList) : checkPuzzles(oldList, newList, oldLaunch, today)),
+      ...checkLaunch(oldLaunch, await load(newPath, 'SORTED_LAUNCH'), today).map(p => `Sorted: ${p.replace('LAUNCH_DATE', 'SORTED_LAUNCH')}`),
+      ...checkPuzzles(await load(oldPath, 'PUZZLES'), await load(newPath, 'PUZZLES'), oldLaunch, today),
     ];
   } else {
     const [oldPath, newPath, oldDayPath] = args;
