@@ -60,6 +60,29 @@ From launch day on, the list is **append-only**:
 The list is public. Anyone can read upcoming answers in the source, and that
 is accepted.
 
+## Sorted puzzles
+
+`site/sorted/puzzles.js` is Sorted's schedule: puzzle *n* is entry *n*,
+counted from `SORTED_LAUNCH` (2026-12-21) in the same file. Every puzzle is
+written by hand to the content rules in
+`docs/superpowers/specs/2026-12-21-sorted-design.md`, with `notes` naming its
+red herrings and why each can only go where it is.
+
+The first batch holds 90 puzzles; the last is played on 2027-03-20. After
+that the game says "Back soon" until more are added, so add the next batch
+before then.
+
+From launch day on, the list is **append-only**, like the answer list:
+
+- Never remove, reorder or change a puzzle that has been played. The `build`
+  job runs `tools/answers-guard.mjs --sorted` on every pull request and fails
+  if one does (today's and tomorrow's puzzles are protected too).
+- Never change `SORTED_LAUNCH`: it would renumber every puzzle.
+- To add a batch, append to the end of `PUZZLES`, then run `make test`, which
+  checks each puzzle's shape, tile lengths, repeats and the balance of
+  topics, and `make puzzles FROM=<first> TO=<last>` to read the new puzzles
+  through with their dates.
+
 ## Updates
 
 Dependabot proposes updates to the GitHub Actions, Wrangler and the checker's

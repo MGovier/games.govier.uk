@@ -8,7 +8,6 @@ import { initThemeToggle, currentTheme } from './shared/theme.js';
 import { popBadge, initSky } from './shared/effects.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
-const SAMPLE = ['correct', 'present', 'absent', 'correct', 'correct'];
 
 function svg(markup) {
   const t = document.createElementNS(SVG, 'svg');
@@ -46,7 +45,7 @@ function card(game, status) {
   const a = el('a', 'card featured');
   a.href = game.path;
   const mini = el('div', 'mini');
-  const marks = status.marks.at(-1) ?? SAMPLE;
+  const marks = status.marks.at(-1) ?? game.sample;
   for (const m of marks) mini.append(el('i', m));
   a.append(mini, el('h2', '', game.name), el('p', 'blurb', game.blurb), el('p', 'status', status.label));
   if (status.state === 'won' || status.state === 'lost') a.append(badge(status.state));
