@@ -1,4 +1,4 @@
-.PHONY: node test check serve words guard guard-sorted guard-sorted-first guard-one-line guard-one-line-first guard-crossword guard-crossword-first puzzles crosswords one-line
+.PHONY: node test check serve words guard guard-sorted guard-sorted-first guard-one-line guard-one-line-first guard-crossword guard-crossword-first puzzles crosswords crossword-grids one-line
 
 node:
 	tools/install-node.sh
@@ -42,6 +42,9 @@ puzzles:
 
 crosswords:
 	.bin/node tools/puzzles/review-crosswords.mjs $(FROM) $(TO)
+
+crossword-grids:
+	.bin/node tools/crosswords/fill.mjs $(N) $(WORDS) $(if $(SECONDS),--seconds=$(SECONDS))
 
 one-line:
 	.bin/node tools/one-line/generate.mjs $(COUNT)

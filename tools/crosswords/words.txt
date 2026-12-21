@@ -1,0 +1,318 @@
+# Words for tools/crosswords/fill.mjs, of three to five letters. The Five Letters
+# answers are used as well. Move a word between lists to change how often it's
+# picked, and add any answer worth having.
+
+[lively]
+# Names, games, food and fun: picked first.
+ale emu gin pub rum
+abba acdc aldi asda asia asos avon bach bali bass bebo beer bing bino bono
+brew burj cher crab cuba dali data dell dior dodo drum duck duel ebay ella
+elsa enya eros etna eton etsy exmo fiat fifa ford goku hugo hulk ikea imax
+inca iona iowa ipad ipod iran java jazz jedi kent kobe lava leah lego leia
+levi lidl link lisa loki loot luke luna lyft mali maya mega meme mini moet
+mona monk moon mosh muse nasa nato neil nemo nerd nike nile noah noel noob
+oche odin ogre oink oman oreo oslo otto perl peru pisa poke prue quiz raid
+rave reno rhys risk rome rory ross saab sega sims siri skye smug solo styx
+sumo taco thor tina togo troy tyne uber ulna unix urdu vera vlog wasp wham
+wifi wine xbox yeti yoda yoga yolk york zara zeus zola zoom
+adele alexa alice alien amigo apple april ariel asian aston atari audio azure
+bacon bagel bambi banjo barge basil beano belle benny berry betty bilbo bingo
+bjork blitz bluey bluff bobby bongo bowie brent brian bronx broth bruce bruno
+bueno burns busby byron cairo candy canon cedar celeb cello chess chile chimp
+china chips chloe cider cilla cisco clare clown clyde cobra colin comet conga
+congo coral corfu corgi costa creed crete crisp cumin cupid curry daisy dalek
+danny darth dates david davro delhi della derby devon diana digit disco dizzy
+dobby dolly doris dover dubai duffy egypt ellie elton elvis emily emoji epsom
+ernie essex excel exist falco faldo fanta felix fergo fiona fonts forth freya
+frodo fudge funky genie ghana ghost ghoul giddy giles gimli gizmo gmail gnome
+goose gouda grant gravy greta grump gucci guess haiku haiti hanoi harry hippo
+homer honda hydra hyena ibiza igloo ikeas india indie intel irish italy jacob
+james japan jason jelly jenga jimmy joker jones judge juice julia karen karma
+kayak kazoo kebab kendo kenya kevin kirby koala korea krill kylie lager laser
+latte leeds leger lemur lewis lexus lilac lindt linux lions llama logan lotto
+lotus lucas luigi macau malta mamba manga mango maori march marge mario mecca
+medal medic messi miami micro milan milka milky moana moose moses motto mouse
+mummy nacho nadal naomi nepal nerds ninja nokia norse ocado ocean olive omega
+onion opera orbit oscar otter ouija panda panto paris pasta patty pearl pedro
+peggy penne penny pepsi perry perth peter piano pilau pinot pixar pixel pizza
+pluto polka pooch poppy posts prada prawn prime prius psalm pumba punch puppy
+pylon qatar quack quake queen quest quirk radar ralph rambo ramen ranch raven
+rebus retro rhine rhino rhyme robin robot rocky rodeo roger rogue rolex rolls
+romeo rover ruben rugby rumba salad salsa samba sauna savoy scamp scone scout
+scuba shard shrek simba simon skate skoda sloth snack snake snore sonic spain
+spice spike spock spook squid sting sudan suede sushi swamp swiss taboo tahoe
+tango taupe tesco tesla tevez texas tiara tibet tiger tikka timon toast tokyo
+tonga topaz totem tramp trent troll truro tudor tulip turbo turin twerk twist
+tyson umbro vegan vegas velma venom venus vimto vinyl virgo visor vixen vodka
+volga volvo wales waltz wario wasps weeks welsh wendy whale whisk wigan witch
+wombo woody worms yacht yahoo yodel yoshi yummy zebra zelda zippy zorro zumba
+
+[plain]
+# Familiar words.
+ace act add ado age aid aim air all amp and ant ape app arc ark arm art ash
+ask asp ate axe baa bad bag ban bar bat bay bbc bed bee beg bet bib bid big
+bin bit bmw boa bob bog boo bot bow box boy bra bud bug bun bus buy cab cam
+can cap car cat cod cop cow cry cub cue cup cut dab dad day dee den die dig
+dim dip dna dog don dot dry dub due duo dvd dye ear eat ebb eel egg ego elf
+elk elm elo emo end era eva eve ewe exe eye fab fan far fax fed fee few fez
+fig fin fit fix flu fly foe fog for fox fry fun fur gag gap gas gel gem gif
+gig gnu god gum gun guy gym hag ham hat hay hen hex hey hip hit hob hog hop
+hot how hub hue hug hum hut ice icy ilk ill imp ink inn ion ire itv ivy jab
+jam jar jaw jay jet jig job jog jot joy jug keg key kid kin kip kit lab lad
+lag lan lap law lay lbw led leg let lid lie lip lit log lol low mad man map
+mat may men mid mix mmo mob mod mop mow mud mug mum nab nap net new nhs nod
+not now npc nun nut oak oar oat odd off oil old one opt orb orc ore out owe
+owl own pad pal pan par pat paw pay pea peg pen pet pew php pie pig pin pip
+pit pod pop pot pro pug pun pup rag ram ran rap rat raw ray red ref rev rex
+rib rid rig rim rio rip rob rod roe rot row rpg rub rug run rut rye sad sag
+sat saw say sea set sew shy sip sir six ski sky sly sob son sow soy spa spy
+sql sub sue sum sun tab tag tap tar tax tea ted tee ten tie tin tip toe tom
+ton top tow toy try tub tug two uno urn usb use van vet vex vhs via vow wad
+wag war wax way web wee wet wig win wit wok won woo wow yak yam yap yew zap
+zen zip zoo
+able ache acid acre acts aged ages aide ajar akin alas ally aloe alps alto
+ammo andy ante apex apps aqua arch aria army arts ashy atom audi aunt aura
+auto avid avow away axis axle baby back bail bait bake bald ball balm band
+bane bang bank bare bark barn base bash bask bath bats bead beak beam bean
+bear beat beef beep bees beet bell belt bend bent best beta bike bill bind
+bird bite blab blip blob blog blot blue blur boar boat body boil bold bolt
+bomb bone book boom boot bore boss bout bowl brag bran brat brie brim brow
+buff bulb bull bump bunk burn bury bush bust busy butt buzz byte cafe cage
+cake calf call calm came camp cane cape card care carp cart case cash cast
+cave cell chap char chat chef chew chic chin chip chop chow chum cite city
+clad clam clan clap claw clay clip clog club clue coal coat coax coca cock
+code coil coin cola cold colt coma comb come cone cook cool cope copy cord
+core cork corn cost cosy coup cove cram crew crib croc crop crow cube cuff
+cult curb cure curl cute dame damp dare dark dart dash date dawn days deaf
+deal dear debt deck deed deep deer deli demo dent deny desk dial dice diet
+dill dime dine dirt disc dish dive dock does dome done doom door dope dote
+dots dove down doze drag draw drip drop dual duet duke dull dumb dump dune
+dusk dust duty earl earn east easy echo edam edge edgy edit eels eggs egos
+eire else ends envy epic etch ever evil exam exit expo eyes face fact fade
+fail fair fake fall fame fang fare farm fast fate fawn fear feat feed feel
+feet fell felt fern feta feud file fill film find fine fire firm fish fist
+five flag flan flap flat flaw flea flee flex flip flop flow foal foam fold
+folk fond font food fool foot fork form fort foul four fowl free fret frog
+fuel full fume fund fury fuse fuss gain gala gale game gang gape gash gasp
+gate gaze gear geek gene germ ghee gift gill girl gist give glad glam glee
+glow glue gnat gnaw goal goat goes gold golf gone gong good goth gown grab
+gram grey grid grim grin grip grit grow grub guru gust hack hail hair half
+hall halo halt hand hang hard hare harp hash hate haul hawk haze hazy head
+heal heap hear heat heel heir held helm help herb herd hero hide high hike
+hill hint hire hive hoax hold hole holy home hood hoof hook hoop hoot hope
+horn hose host hour huge hula hull hump hung hunt hurt hush hymn hype icon
+idea idle idly idol iffy inch info inky iota iris iron isle itch item jade
+jail jeep jest joey join joke jolt jump junk jury just kale keen keep kelp
+kept kick kiln kilo kilt kind king kiss kite kiwi knee knew knit knob knot
+know kohl lace lack lady laid lake lamb lame lamp land lane laps lard lark
+lash last late lawn lazy lead leaf leak lean leap leek left lens liar lice
+life lift like lily limb lime limp line lion list live load loaf loan loch
+lock loft logo lone long look loom loop lord lore lose loss lost loud lout
+love luck lump lung lure lush lute lynx made maid mail main make male malt
+mane many mars mash mask mass mate math maul maze meal mean meat meet melt
+memo mend menu meow mess mild mile milk mill mime mind mine mint miss mist
+moan moat mock mode mole mood moor mope moss most moth move mule mush must
+mute myth naan nail name nape navy near neat neck need neon nest news newt
+next nice nine node none noon nori norm nose note noun nova nude numb oars
+oath oats obey oboe odds ohms oily okay okra omen once ooze opal open orca
+ouch ours oust oval oven over owed owls owns oxen pace pack pact page paid
+pail pain pair pale palm pane pant park part pass past path pave pawn paws
+peak pear peas peat peck peel peep perk pest pier pike pile pill pine ping
+pink pint pipe pith pity plan play plea plod plop plot plug plum plus poem
+poet pole poll polo pond pony pool poor pope pork port pose posh post pour
+pram pray prey prod prop puff pull pulp puma pump pure push quay quid quit
+race rack raft rage rail rain rake ramp rank rant rash read real reap rear
+redo reed reef reel rein rely rent rest rhea rhyl ribs rice rich ride rift
+riga ring riot ripe rise rite road roam roar robe rock rode role roll roof
+rook room root rope rose rosy rota ruby ruck rude ruin rule rune rung runs
+rush rust sack safe saga sage said sail sake sale salt sand sang sari sash
+save scam scan scar seal seam seat seed seek seem seen self sell send sent
+sett sewn shed shin ship shoe shoo shop shot show shut sick side sift sigh
+sign silk sing sink site size skew skid skim skin skip skit slab slam slap
+sled slim slip slit slob slot slow slug smog snag snap snip snob snow snub
+snug soak soap soar sock soda sofa soft soil sold sole song soon sore sort
+soul soup sour sown spam span spar sped spew spin spit spot spud spun spur
+stab stag star stay stem step stew stir stop stow stub stud stun suds suit
+sulk sung surf swan swap sway swim swot tact tail take tale talk tall tame
+tank tape taps tart task taxi teal team tear teas tech teen tees tell tend
+tent term tess test text thaw thin thud thug tick tide tidy tied tier ties
+tile till tilt time tiny tips tire toad toes tofu toga toil toll tomb tone
+tool toot tops torn tosh toss tour town toys tram trap tray tree trek trim
+trio trip trod trot true tsar tuba tube tuck tuna tune turf turn tusk tutu
+twig twin twit tyke tyre ugly undo unit upon vain vale vane vary vase vast
+veal veil vein vent verb vest veto vibe view vile vine visa void volt vote
+wade wage wail wait wake walk wall wand wane want ward warm warn warp wart
+wary wash wave wavy waxy weak wear weed week weep weir weld well welt went
+wept west whey whim whip whoa wick wide wife wild wilt wimp wind wing wink
+wipe wire wise wish woke wolf womb wood wool word work worm worn wrap wren
+writ yard yarn yawn year yell yelp yuck zany zeal zero zest zinc zing zone
+abide acorn adapt adder adore agile agony aisle akira alarm alert algae alibi
+align alive alley allow aloha alpha alter amaze amend angel angle anime ankle
+apron arena argue aroma array arrow atone attic audit awake award awash badge
+balmy baron basic basin baton bayou beach beard beast bebop beech beige belie
+belly bench beret biker birch birth bison black blade blank blast blaze bleak
+blend bless blimp blind bliss block blond blood bloom blown blunt blurb blush
+board boast boost booth booze bossy bound brace braid brain brake brand brass
+brave bread break briar bribe brick bride brief bring brink brisk broad broil
+broke brood brook broom brown brunt brush brute buddy budge buggy build bulge
+bully bunch bunny burnt burst cabin cable cacao cache cadet camel canal canoe
+carat cargo carol carry carve caste catch cause chain chair chalk champ chant
+charm chart chase cheap cheat check cheek chest chick chief child chill chime
+chino chive choir choke chord chore chuck chunk cigar cinch civic civil claim
+clamp clash clasp class clean clear cleat clerk click cliff climb cling cloak
+clock clone close cloth cloud clove coach coast cocoa colon comic comma couch
+cough count court covet crack craft cramp crane crash crate crave crawl crazy
+creak cream creek creep crepe crest crime croak crook cross crowd crown crude
+cruel crumb crush crust crypt cubic curly curse curve cycle cynic daily dairy
+dance dealt debit debut decal decay decor decoy delay delta demon denim dense
+depot depth devil diary dingo dingy dirty ditch ditto dodge donor donut doubt
+dough dozen draft drain drama drank drape drawl drawn dread dream dress drier
+drift drill drink drive drone droop drown drunk dryad dunce dusty dwarf dylan
+eagle early earth easel ebony edict eerie eight elbow elect elite empty enemy
+enjoy entry equal equip error erupt essay evade event exact exalt expel extra
+fable facet faint fairy faith false fancy farce fargo fatal fault fauna feast
+fella fence ferry fetch fiery fifth fifty fight filth final finch first fizzy
+flair flake flame flank flare flash flask fleet flesh flick fling flint float
+flock flood floor flora floss flour flown fluff fluid fluke flush flute focal
+foggy folly force forge forgo forty forum found frail frame fraud freak fresh
+friar frill frisk front frost froze fruit fully funny furry fuzzy gamma gauge
+geese genre giant girth gland glare glass gleam glide globe gloom glory gloss
+glove gnash gorge gouge grace grade grain grand grape graph grasp grass grave
+great green greet grill grime grind groan groin groom gross group grove growl
+grown gruel gruff grunt guard guava guest guide guild guilt guise gummy gusto
+gutsy habit hairy handy happy hardy harsh haste hasty hatch haunt haven havoc
+hazel heard heart heavy hedge hefty hello heron hertz hiker hilly hinge hippy
+hitch hoard hobby hoist honey horde horse hotel hound house human humid humph
+hunch hurry husky hutch icing ideal image imply inbox index input intro irony
+issue itchy ivory jaunt jewel joint jolly joust juicy jumbo jumpy juror kiosk
+kneel knelt knife knock label lance larva latch laugh leach leaky learn ledge
+leech legal legit lemon level light limbo limit linen lipid lobby local lodge
+lofty logic lorry loyal lucid lucky lunar lunch lunge lyric macho macro madam
+magic magma maize major mania manic manor maple marsh mason match matte mayor
+meaty media melee melon mercy merge merit merry messy metal metre metro midge
+midst mimic mince minty mirth misty model modem moist money moody moral morph
+motel motif motor mound mouth movie mucky muddy mulch mural music musty naive
+nanny naval needy nerve newly niche niece night noble noisy nomad north notch
+novel nurse nutty nylon octet odour onset optic organ oxide ozone paint panel
+panic pansy papal parka parse party paste pasty patch patio pause peace peach
+pecan pedal perch peril pesky petal petty phase phone photo picky piece pilot
+pinch pinky pitch pivot plaid plait plane plank plant plate plaza plead pleat
+pluck plumb plume plump plunk plush poach poise polar porch posse pouch pound
+prank press price prick pride prima print prior prism prize probe prone prong
+proof prose proud prove prowl prune puffy pulse pupil puree purge pushy putty
+quail qualm quart query queue quick quiet quill quilt quite quota quote rabbi
+radio radon rainy raise rally range rapid raspy ratio rayon razor reach react
+realm rebel recap regal reign relax relay relic remit remix reply rerun reset
+revel ridge rifle right rigid rinse ripen risky rival roach roast roman roost
+rotor rough round route rowdy royal ruddy rural rusty saint salon salty salve
+sandy sauce saucy savvy scale scalp scaly scant scare scarf scary scene scoff
+scold scoop scope score scorn scowl scrap screw scrub sedan seize serve setup
+seven shack shade shady shaft shake shaky shame shape share shark sharp shave
+shawl sheep sheet shelf shell shift shine shiny shire shirt shock shone shoot
+shore short shout shove shrub shrug shunt siege sieve sight sigma silly singe
+siren sixth sixty skill skirt skulk skull skunk slack slake slang slate sleep
+sleet slept slice slick slide slime slimy sling slope slump slurp smack small
+smart smash smell smelt smile smirk smock smoke smoky snail sneak snout snowy
+soapy soggy solar solid solve sonar sorry sound south space spade spare spark
+spawn speak spear speck spell spend spent spicy spill spine spire spite splat
+split spoil spoke spoof spoon sport spout spray sprig squad squat stack staff
+stage stain stake stalk stall stamp stank stark start stash state steak steam
+steel steep stick stiff stilt stink stint stock stole stone stony stool store
+stork storm story stout stove straw stray strip strum stuck study stuff stump
+stung stunt style sugar suite sulky sunny surge swarm swear sweat sweep sweet
+swept swift swing swirl swish sword swung syrup table tacky taken talon tangy
+tapir tarot taste tasty tatty teach tease teddy teeth tempo tenor tenth tepee
+thank theme thick thief thigh third thorn three threw throb throw thumb tidal
+tight timid tipsy titan title today token tonic tooth topic torch torso total
+touch tough towel toxic toxin trace track trade train treat trend trial trick
+trill tripe trout truck trunk trust truth tunic tutor twang tweak tweet twice
+twirl ultra umbra uncle unfit union unite unity urban usage vague valet valid
+valve vault venue verge verse vicar video vigil villa viola viral visit vital
+vivid vocal vogue voice vouch vowel wacky wagon waist waste watch weary weave
+wedge weigh weird wharf wheat wheel whiff whirl white widow width windy wispy
+witty woken woman women world worry worth wreak wreck wrist write wrong yeast
+yield young youth yucky zesty
+
+[last resort]
+# Plurals, past tenses and the like.
+aced ales alga arcs awed bawl bays beds bets bibs bids bins bits bogs bows
+brrr buds bugs buns cabs cans caps cars cats cobs cogs cots cows cubs cues
+cups dabs dads digs dips dogs dyes elms eras ewes fans figs fins gems gets
+gins hats hens hogs hugs huts imps jabs jams jars jaws jets jobs kegs keys
+kids kits labs lids lips logs maps mats mobs mugs nags naps nets nods nuts
+oaks opts orbs pals pans pegs pens pets pies pigs pins pips pits pods pots
+pubs pugs puns pups rams raps rats rays rips rods rows rubs rugs saws seas
+sets sips skis sobs sons tabs tags tins tons tots tubs tugs urns vans vats
+vets vows wags ways webs wigs wins wits woks yaks yams zaps zips zoos
+acres amber atlas axles baker birds biter bonus bored boxer breed camps cards
+cater chaos cheer clubs clued codes coins cooed cooks cover crews curls dared
+decks deeds diced diets diner diver doors drips drops drums dryer eager edges
+edits elder elves ended famed fever finds fives flies focus foxes foyer freed
+fried gamer games gears genes goals greed hairs halls hangs heads heels herbs
+honks hoped hours hover humps icons idler idols irons jeans jokes knees knits
+knobs knots layer lever lined liner lines links lists liver lives loads logos
+loner lords loser loved lover maker males mates meals meter miner minus miser
+mixed mixer moans moped moths moved mowed mower naked nests nicer notes oasis
+odder oiled opens order paced pairs paper picks pines pints piper pipes plots
+plums poems poets poker poles ponds posed poser power pried props racer reads
+reeds refer rests rider river roads robes roots ropes roses rower ruins ruled
+ruler sands saved saver seams seats sheer skier sober songs speed spies stars
+steer stems steps stews super takes tales taper tasks tears teens tents tests
+tiles timer times tools tower trees trips tuber tuned tweed twigs twins typed
+urged views viper virus wafer wager wages wands waned water waves waxed weeds
+wider wings wiped wired woods words years zones
+
+[never]
+# Dull, obscure, American or grim. Overrides the other lists.
+abs any apt are awe but cog dew did dun fad get got gut had has her hew hid
+him his its lot met nag nil nit nor ode our pep per ply put sac sap see she
+sit tan the thy too tot una vat was wed who why woe wry yes yet you
+abed abet afar agog aida aids also amid amok anew anon anti aped area arid
+arms bade been bond both cato dead deem dens dire dose each ears eats eave
+elan emit eons ergo erin even fend from gmbh goad gray have here hers ills
+inns into iraq kiev lain lair lend less lewd meld more much nits odes odor
+olaf omar omit ones only onto onus oral otis owes peer plow pore rare rasp
+rate rout ruth same sane sate seep sees sere serf shah sirs some spas subs
+such sums sure tarn than that thee them then they this told tore urge ursa
+used user uses very were what when whom will wily with wore yeah yore your
+aback abase abash abate abhor abode about above abuse ached aches acted added
+adept adobe aegis after again agree ahead alike allay allen allot alloy aloft
+alone along aloof aloud amass amino amiss amity amply annex annoy annul antic
+anvil aorta aphid apply aptly arbor ardor areas arise armor arose arsed arson
+ashen aside asset audis augur aural avail avert await aware axial axiom badly
+becks beget begot being below beset blair blare borne brawn briny burly cacti
+cadre cavil chafe chaff chary chide clegg colic color cored could covey coyly
+crass croup daunt death defer deter diddy doing dowdy dowry dried droll dross
+dryly dwell eared earns eaten eater eaves edify eject elate elegy elide elmer
+elope elude enact endow ensue enter epoch erase erect erode ether ethic ethos
+evens every evict evoke exert exile extol exude exult fairs favor felon fetid
+fiber filly filmy flail flout foist foray fugue gaily gauze gayly given glean
+gloat godly gogol going goner gourd grate grief grope grout guile heady heave
+hence hokey honor humor idiot imbue impel inane inept inert infer inlet inner
+inter irate irene islet items jesus josie julie kanye keyed knave knell known
+kraut labor laced ladle lapel lapse large later latex lathe leafs leafy leant
+leapt lease leash least leave leery lefty leper levee libel lidos liked lilly
+limes liter lived loath loose lower lulus lurid lusty makes manly maria marie
+matey means meant might minor modal molar moldy month moron mount mourn mover
+mucus mufti musky nadir named nasal nasty natal navel neath needs neigh nerdy
+never newel newer nigel nikon nodes noise noted nymph oaken obama obese occur
+offal offed offer often olden older oozed opine opium opted other ought ounce
+outdo outer outgo ovate overt ovoid owing owned owner payee payer peele penal
+phony piety pious pique pithy place plain point polls pored privy prude pubic
+pudgy pulpy pupae purer purse quash quell quoth rarer ready recur recut refit
+reiki renal renew repay repel reran resew resin retch reuse revue risen riser
+ronan roxas ruder rumor saner sarah satin satyr savor scald scarp scent sedge
+seedy seems segue selma semen sense serum sever shall shirk shorn shown showy
+shyly silty since sinew skimp slain slant sleek slink slyly smite smote snare
+sneer snide snort spasm spate spiel splay spool spree spurn staid stair stale
+stand stare stays stead steal stein stern still stoic stoke stood stoop strap
+strew strut stunk suave surly susan suzie swash swell swine swore syria tacit
+taint taker tampa tardy taunt tawny tends tenet tense tepid terms terse testy
+thaws theft their there therm these thine thing think those throe tibia tilde
+tonal tract trail trait trawl tribe trice tries trite troop truce truer truly
+trump tryst tulle tumor twain twine tying udder ulcer under undid undue unify
+units untie until unwed upend upper upset urges urine users usher using usual
+usurp utter valor value vapid vapor vigor viler voila voter vying waive waken
+wares warty waver weedy wench where which while whine whole whorl whose widen
+wield wight wince wiser wives wooer worse worst would wound woven wrest wrote
+wrung wryly xerox yearn

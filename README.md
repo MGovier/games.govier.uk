@@ -38,6 +38,7 @@ Run `make test` and `make check` before opening a pull request.
 | `site/one-line/` | The path game: `puzzles.js` (the generated schedule), `logic.js`, `state.js`, `game.js` |
 | `site/mini-crossword/` | The crossword: `puzzles.js` (the hand-written schedule), `logic.js`, `state.js`, `game.js` |
 | `tools/puzzles/` | `make puzzles` and `make crosswords`, which print Sorted puzzles and crosswords for review |
+| `tools/crosswords/` | `make crossword-grids`, which fills grids around a theme, and its word list |
 | `tools/one-line/` | `make one-line`, which generates, checks and grades One Line's puzzles |
 | `site/_headers` | Security headers, including the Content Security Policy |
 | `tests/` | Tests for the logic modules, run with Node's built-in test runner |

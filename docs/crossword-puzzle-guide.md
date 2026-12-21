@@ -36,6 +36,24 @@ next to its answer. Clues are in number order.
 
 ## Filling a grid
 
+`make crossword-grids` does the fitting. Give it the puzzle's number and every
+word of three to five letters you can think of for the theme:
+
+```sh
+make crossword-grids N=98 WORDS="tulip lamb bunny egg chick bud nest april easter"
+```
+
+After 20 seconds (`SECONDS=60` for longer) it prints up to five grids, best
+first, as entries ready to paste with the clues left to write. It avoids
+answers from the 14 days either side, that day's Sorted tiles and nearby Five
+Letters answers, prefers words that haven't been used for a while, and never
+shares more than three answers with any other crossword. Add
+each puzzle to `puzzles.js` before filling the next, so it knows what's taken.
+
+It picks from `tools/crosswords/words.txt` and the Five Letters answers. When it
+offers a word you'd rather not clue, move that word to the `[never]` list there
+and run it again. You choose the grid; it can't tell a fun one from a dull one.
+
 1. **Start from two or more answers on one theme** (Mario characters, darts,
    herbs) or for the date. More than three rarely fit without hurting the rest
    of the grid. The theme isn't named to players; it gives the day a flavour.
@@ -96,7 +114,8 @@ Fools' Day (#109).
 Puzzle *n* is played on `CROSSWORD_LAUNCH` (2026-12-14) plus *n* − 1 days, so
 #98 is Sunday 21 March 2027.
 
-1. Append to the end of `PUZZLES` in `site/mini-crossword/puzzles.js`. Never
+1. Fill a grid and write its clues, then append it to the end of `PUZZLES` in
+   `site/mini-crossword/puzzles.js`. Never
    change a puzzle that has been played, or tomorrow's; CI blocks it.
 2. Run `make test`, then `make crosswords FROM=98 TO=187` to read every puzzle
    through with its date. It also lists the answers used most, so you can rest
