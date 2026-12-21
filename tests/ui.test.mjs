@@ -59,3 +59,9 @@ test('labelled containers have roles screen readers honour', () => {
   const js = read('five-letters/game.js');
   assert.doesNotMatch(js, /setAttribute\('role', '(gridcell|row)'\)/);
 });
+
+test('the copy fallback selects all its text, including on iOS', () => {
+  const js = read('five-letters/game.js');
+  const fallback = js.slice(js.indexOf("$('copy-fallback').hidden = false"));
+  assert.match(fallback.slice(0, 300), /setSelectionRange\(0, /);
+});

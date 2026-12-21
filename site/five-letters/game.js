@@ -7,6 +7,7 @@ import {
 import { saveDay, finish, loadStats, settle, currentStreak } from './state.js';
 import { createStore } from '../shared/storage.js';
 import { ukDate, puzzleNumber, msUntilNextUkMidnight } from '../shared/day.js';
+import { watchForNewDay } from '../shared/new-day.js';
 import { currentTheme, initThemeToggle } from '../shared/theme.js';
 import { play, celebrate, initSky, motionOK } from '../shared/effects.js';
 
@@ -277,20 +278,13 @@ $('copy').addEventListener('click', async () => {
     $('copy-fallback').hidden = false;
     box.focus();
     box.select();
+    box.setSelectionRange(0, text.length); // iOS Safari ignores select()
   }
 });
 
 // ---------- a new day ----------
 
-function checkDay() {
-  if (ukDate(new Date()) !== day) location.reload();
-}
-
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') checkDay();
-});
-window.addEventListener('focus', checkDay);
-setTimeout(checkDay, msUntilNextUkMidnight(new Date()) + 1000);
+watchForNewDay(day, () => location.reload());
 
 // ---------- start ----------
 
