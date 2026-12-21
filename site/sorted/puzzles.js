@@ -8,13 +8,83 @@
 //
 // It imports nothing, so CI can load an old copy of it on its own.
 
-// Puzzle #1. Set in the change that first goes live; never change it.
-export const SORTED_LAUNCH = '2026-12-21';
+// The UK date of puzzle #1. Never change it: it would renumber every puzzle.
+export const SORTED_LAUNCH = '2026-12-14';
 
 export const FIELDS = ['games', 'tech', 'tv', 'internet', 'music', 'sport', 'places', 'food', 'nature', 'wordplay', 'other'];
 
 export const PUZZLES = [
   // #1
+  {
+    groups: [
+      { level: 1, field: 'food', theme: 'Sunday roast trimmings', tiles: ['GRAVY', 'STUFFING', 'PARSNIPS', 'CRACKLING'] },
+      { level: 2, field: 'tech', theme: 'iPod models', tiles: ['NANO', 'SHUFFLE', 'CLASSIC', 'MINI'] },
+      { level: 3, field: 'sport', theme: 'Boxing weights', tiles: ['FLY', 'BANTAM', 'FEATHER', 'WELTER'] },
+      { level: 4, field: 'wordplay', theme: 'Tiny', tiles: ['WEE', 'PETITE', 'TEENY', 'MICRO'] },
+    ],
+    notes: 'NANO and MINI mean tiny too, and a BANTAM is a small chicken (seven on the board), but the iPods and the boxing weights have only four each and need them. MICRO sounds like tech. BANTAM and FEATHER hint at poultry for the roast.',
+  },
+  // #2
+  {
+    groups: [
+      { level: 1, field: 'nature', theme: 'Sharks', tiles: ['TIGER', 'NURSE', 'HAMMERHEAD', 'BASKING'] },
+      { level: 2, field: 'tv', theme: 'Thomas the Tank Engine\'s friends', tiles: ['PERCY', 'GORDON', 'JAMES', 'HENRY'] },
+      { level: 3, field: 'places', theme: 'Shipping forecast areas', tiles: ['DOGGER', 'VIKING', 'CROMARTY', 'LUNDY'] },
+      { level: 4, field: 'wordplay', theme: 'King ___', tiles: ['PRAWN', 'KONG', 'LEAR', 'FISHER'] },
+    ],
+    notes: 'King JAMES and King HENRY work too, but the engines have only four and need both. FISHER is a shipping forecast area (five on the board), but King needs it for KINGFISHER. TIGER pulls towards PRAWN, and a King Tiger is a tank, but the sharks have only four.',
+  },
+  // #3
+  {
+    groups: [
+      { level: 1, field: 'other', theme: 'Mr Men', tiles: ['BUMP', 'TICKLE', 'GREEDY', 'NOSEY'] },
+      { level: 2, field: 'internet', theme: 'On a web forum', tiles: ['THREAD', 'TROLL', 'LURKER', 'MODERATOR'] },
+      { level: 3, field: 'games', theme: 'D&D monsters', tiles: ['GOBLIN', 'OGRE', 'BEHOLDER', 'MIMIC'] },
+      { level: 4, field: 'wordplay', theme: 'Things with a needle', tiles: ['COMPASS', 'PINE TREE', 'TURNTABLE', 'SYRINGE'] },
+    ],
+    notes: 'You BUMP a forum thread and a TROLL is a D&D monster (five on the board for each), but the Mr Men need BUMP, so the forum needs TROLL. THREAD goes with a needle but doesn\'t have one. NOSEY sounds like a LURKER, and GREEDY like a GOBLIN.',
+  },
+  // #4
+  {
+    groups: [
+      { level: 1, field: 'music', theme: 'Musical instruments', tiles: ['PIANO', 'HARP', 'CELLO', 'BANJO'] },
+      { level: 2, field: 'sport', theme: 'Basketball terms', tiles: ['DUNK', 'LAY-UP', 'REBOUND', 'DRIBBLE'] },
+      { level: 3, field: 'games', theme: 'Lemmings skills', tiles: ['CLIMBER', 'DIGGER', 'FLOATER', 'BASHER'] },
+      { level: 4, field: 'wordplay', theme: 'Grand ___', tiles: ['SLAM', 'CANYON', 'DESIGNS', 'PRIX'] },
+    ],
+    notes: 'Grand PIANO works too (five on the board), but the instruments have only four. SLAM goes with DUNK and a FLOATER is a basketball shot (six on the board), but Grand needs SLAM and Lemmings needs FLOATER.',
+  },
+  // #5
+  {
+    groups: [
+      { level: 1, field: 'other', theme: 'Hospitality jobs', tiles: ['WAITER', 'HOST', 'BARISTA', 'SOMMELIER'] },
+      { level: 2, field: 'internet', theme: 'Discord terms', tiles: ['SERVER', 'CHANNEL', 'ROLE', 'NITRO'] },
+      { level: 3, field: 'nature', theme: 'Deer', tiles: ['ROE', 'FALLOW', 'MUNTJAC', 'SIKA'] },
+      { level: 4, field: 'wordplay', theme: 'Little ___', tiles: ['MIX', 'WOMEN', 'BRITAIN', 'CHEF'] },
+    ],
+    notes: 'CHEF and SERVER are hospitality jobs too (six on the board), but Discord has only four with SERVER, and Little needs CHEF for the roadside restaurant. ROE is also fish eggs, which pulls it towards the kitchen, and CHANNEL hints at television with Little BRITAIN.',
+  },
+  // #6
+  {
+    groups: [
+      { level: 1, field: 'food', theme: 'Beans', tiles: ['RUNNER', 'BROAD', 'KIDNEY', 'PINTO'] },
+      { level: 2, field: 'tv', theme: 'Crystal Maze zones', tiles: ['AZTEC', 'MEDIEVAL', 'FUTURISTIC', 'INDUSTRIAL'] },
+      { level: 3, field: 'music', theme: 'Famous Franks', tiles: ['OCEAN', 'SINATRA', 'BRUNO', 'LAMPARD'] },
+      { level: 4, field: 'wordplay', theme: 'Sound like body parts', tiles: ['MUSSEL', 'HARE', 'WASTE', 'HEAL'] },
+    ],
+    notes: 'OCEAN is a Crystal Maze zone too (five on the board), but the Franks have only four. The last group sounds like muscle, hair, waist and heel. KIDNEY is a body part, but it doesn\'t sound like another one and the beans need it. MUSSEL and HARE look like animals, a RUNNER sounds as fast as a HARE, and INDUSTRIAL pulls towards WASTE.',
+  },
+  // #7
+  {
+    groups: [
+      { level: 1, field: 'food', theme: 'Dairy', tiles: ['BUTTER', 'CREAM', 'YOGHURT', 'KEFIR'] },
+      { level: 2, field: 'tech', theme: 'UK mobile networks, past and present', tiles: ['O2', 'THREE', 'VODAFONE', 'GIFFGAFF'] },
+      { level: 3, field: 'nature', theme: 'Teeth', tiles: ['MILK', 'WISDOM', 'MOLAR', 'INCISOR'] },
+      { level: 4, field: 'wordplay', theme: 'Hidden numbers', tiles: ['KITTEN', 'CANINE', 'NETWORK', 'FREIGHT'] },
+    ],
+    notes: 'A chain: vodafONE hides a number, but the mobile networks need it, so the hidden numbers are kitTEN, caNINE, neTWOrk and frEIGHT. That takes CANINE from the teeth, so they need MILK, which leaves the dairy with four. THREE is a number but isn\'t hidden, NETWORK sounds like a phone company, and KITTEN goes with CANINE, CREAM and MILK.',
+  },
+  // #8
   {
     groups: [
       { level: 1, field: 'places', theme: 'Tube stations', tiles: ['TEMPLE', 'OVAL', 'MONUMENT', 'BANK'] },
@@ -24,7 +94,7 @@ export const PUZZLES = [
     ],
     notes: 'ANGEL is a Tube station too, but only ANGEL makes a fourth cake, so BANK goes to the Tube. BANK is also a pool shot. KISS is a band; PLANT is what you do with the bomb in Counter-Strike.',
   },
-  // #2
+  // #9
   {
     groups: [
       { level: 1, field: 'other', theme: 'Dog breeds', tiles: ['BOXER', 'POINTER', 'PUG', 'WHIPPET'] },
@@ -34,7 +104,7 @@ export const PUZZLES = [
     ],
     notes: 'SWIFT is a programming language too (five on the board), but the birds need it. POINTER sounds like programming. PYTHON and COBRA are both snakes; ROBIN is a sidekick.',
   },
-  // #3
+  // #10
   {
     groups: [
       { level: 1, field: 'food', theme: 'Cheeses', tiles: ['BRIE', 'STILTON', 'CHEDDAR', 'FETA'] },
@@ -44,7 +114,7 @@ export const PUZZLES = [
     ],
     notes: 'REVOLVER is a Cluedo weapon too (five on the board), but the Beatles need it. CHEDDAR is slang for money, which pulls it towards the slang group.',
   },
-  // #4
+  // #11
   {
     groups: [
       { level: 1, field: 'tv', theme: 'Strictly dances', tiles: ['WALTZ', 'SAMBA', 'JIVE', 'RUMBA'] },
@@ -54,7 +124,7 @@ export const PUZZLES = [
     ],
     notes: 'TANGO is a Strictly dance too, but the NATO alphabet has no other fourth. CHIP and DRIVER sound like tech; ECHO is an Amazon speaker.',
   },
-  // #5
+  // #12
   {
     groups: [
       { level: 1, field: 'food', theme: 'Chocolate bars', tiles: ['TWIRL', 'WISPA', 'BOOST', 'CRUNCHIE'] },
@@ -64,7 +134,7 @@ export const PUZZLES = [
     ],
     notes: 'HOLLY is the Red Dwarf computer, but the greenery needs her. STAR is a chocolate bar too; BOOST sounds like Mario Kart. Plays on Christmas Day.',
   },
-  // #6
+  // #13
   {
     groups: [
       { level: 1, field: 'games', theme: 'Pokémon', tiles: ['PIKACHU', 'SNORLAX', 'EEVEE', 'ONIX'] },
@@ -74,7 +144,7 @@ export const PUZZLES = [
     ],
     notes: 'DITTO is a Pokémon too (five on the board), but "me too" has only three others. SNAP is a card game; TRIGGER sounds like a gun; AVON is a cosmetics brand and WEAR a verb.',
   },
-  // #7
+  // #14
   {
     groups: [
       { level: 1, field: 'sport', theme: 'Football club nicknames', tiles: ['TOFFEES', 'HAMMERS', 'MAGPIES', 'CHERRIES'] },
@@ -84,7 +154,7 @@ export const PUZZLES = [
     ],
     notes: 'SUEDE is a Britpop band too (five on the board), but the fabrics need it, so CAST is the fourth band. VELVET (Underground) also sounds musical; TOFFEES and CHERRIES look like food.',
   },
-  // #8
+  // #15
   {
     groups: [
       { level: 1, field: 'music', theme: 'Spice Girls', tiles: ['SCARY', 'SPORTY', 'BABY', 'POSH'] },
@@ -94,7 +164,7 @@ export const PUZZLES = [
     ],
     notes: 'GINGER fits the Spice Girls, the spices and ___bread, but only ___bread lacks a fourth. NUTMEG is a football trick; CORN was a viral video.',
   },
-  // #9
+  // #16
   {
     groups: [
       { level: 1, field: 'sport', theme: 'Darts terms', tiles: ['OCHE', 'TREBLE', 'BULL', 'ARROWS'] },
@@ -104,7 +174,7 @@ export const PUZZLES = [
     ],
     notes: 'KILL is a Linux command too (five on the board), but ___ switch needs it. ARROWS are keyboard keys; NINTENDO pulls towards games.',
   },
-  // #10
+  // #17
   {
     groups: [
       { level: 1, field: 'places', theme: 'European capitals', tiles: ['OSLO', 'LISBON', 'VIENNA', 'SOFIA'] },
@@ -114,7 +184,7 @@ export const PUZZLES = [
     ],
     notes: 'JAIPUR is a city but not a European capital. The hidden capitals are fRIGAte, hiBERNate, comPARISon and pROMEnade. SOFIA could be a character name.',
   },
-  // #11
+  // #18
   {
     groups: [
       { level: 1, field: 'other', theme: 'Fireworks', tiles: ['SPARKLER', 'ROMAN CANDLE', 'CATHERINE WHEEL', 'ROCKET'] },
@@ -124,7 +194,7 @@ export const PUZZLES = [
     ],
     notes: 'ROCKET (O\'Sullivan) is a snooker nickname too, and BANGER a firework, but the sausages need BANGER, so the fireworks need ROCKET. WHIRLWIND and HURRICANE look like storms, but once ROCKET goes to the fireworks, the snooker nicknames need them both. Plays on New Year\'s Eve.',
   },
-  // #12
+  // #19
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Parts of a tree', tiles: ['TRUNK', 'BARK', 'TWIG', 'BRANCH'] },
@@ -134,7 +204,7 @@ export const PUZZLES = [
     ],
     notes: 'BRANCH is a Git command too (five on the board), but the tree needs it. FORK sounds like GitHub and PUSH like a pawn move; DOBBY is also a Harry Potter elf.',
   },
-  // #13
+  // #20
   {
     groups: [
       { level: 1, field: 'tech', theme: 'Web browsers', tiles: ['CHROME', 'EDGE', 'OPERA', 'FIREFOX'] },
@@ -144,7 +214,7 @@ export const PUZZLES = [
     ],
     notes: 'AJAX is a cleaner (and a web technique), and VALENCIA an orange, but the clubs need both. FLASH sounds like old web tech.',
   },
-  // #14
+  // #21
   {
     groups: [
       { level: 1, field: 'places', theme: 'Tube lines', tiles: ['CENTRAL', 'JUBILEE', 'BAKERLOO', 'PICCADILLY'] },
@@ -154,7 +224,7 @@ export const PUZZLES = [
     ],
     notes: 'VICTORIA is a Tube line too (five on the board), but the Beckhams need her. JUNGLE is also where I\'m a Celebrity happens; ROMEO is in the NATO alphabet.',
   },
-  // #15
+  // #22
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Planets', tiles: ['MARS', 'VENUS', 'NEPTUNE', 'MERCURY'] },
@@ -164,7 +234,7 @@ export const PUZZLES = [
     ],
     notes: 'SATURN is a planet too (five on the board), but the consoles need it. MARS is a chocolate bar and MERCURY a singer; ACORN looks like nature.',
   },
-  // #16
+  // #23
   {
     groups: [
       { level: 1, field: 'tv', theme: 'Soap pubs', tiles: ['QUEEN VIC', 'ROVERS RETURN', 'WOOLPACK', 'DOG IN THE POND'] },
@@ -174,7 +244,7 @@ export const PUZZLES = [
     ],
     notes: 'SUGAR LOAF looks as if it belongs with Sugar ___, but it is a Welsh mountain and the Sugar ___ group already has four. RUSH is a band; QUEEN VIC sounds royal.',
   },
-  // #17
+  // #24
   {
     groups: [
       { level: 1, field: 'games', theme: 'World of Warcraft classes', tiles: ['PALADIN', 'WARLOCK', 'MAGE', 'ROGUE'] },
@@ -184,7 +254,7 @@ export const PUZZLES = [
     ],
     notes: 'PRIEST is a WoW class too (five on the board), but the clergy need it. BISHOP is a chess piece; NOODLE looks like food.',
   },
-  // #18
+  // #25
   {
     groups: [
       { level: 1, field: 'food', theme: 'Biscuits', tiles: ['HOBNOB', 'BOURBON', 'GARIBALDI', 'NICE'] },
@@ -194,7 +264,7 @@ export const PUZZLES = [
     ],
     notes: 'BATH is a spa city and has a racecourse, and CHELTENHAM is a spa town too, but ___ time has only four and needs BATH, so the racecourses need CHELTENHAM. NICE is a city; BOURBON a whiskey.',
   },
-  // #19
+  // #26
   {
     groups: [
       { level: 1, field: 'tv', theme: 'The Traitors', tiles: ['FAITHFUL', 'BANISHED', 'ROUND TABLE', 'MURDER'] },
@@ -204,7 +274,7 @@ export const PUZZLES = [
     ],
     notes: 'The Traitors and Among Us blur: MURDER and IMPOSTOR fit both in spirit, but each group has exactly its four. Hidden fish: BASSoon, SOLEmn, sCARPer, sHAKE. COVER and SLIP sound like they could be anything.',
   },
-  // #20
+  // #27
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Big cats', tiles: ['CHEETAH', 'LEOPARD', 'JAGUAR', 'PUMA'] },
@@ -214,7 +284,7 @@ export const PUZZLES = [
     ],
     notes: 'PUMA, JAZZ and POLO (and SOUL) are all car models too, but the cats, genres and mints each need theirs, which leaves CORSA, QASHQAI, CIVIC and JUKE. JAGUAR is a car maker, not a model.',
   },
-  // #21
+  // #28
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Female animals', tiles: ['EWE', 'MARE', 'SOW', 'VIXEN'] },
@@ -224,7 +294,7 @@ export const PUZZLES = [
     ],
     notes: 'VIXEN is a chaser too (five on the board), but the female animals need her. SNAKEBITE is a drink; MINNIE is a mouse.',
   },
-  // #22
+  // #29
   {
     groups: [
       { level: 1, field: 'food', theme: 'Chippy fish', tiles: ['COD', 'HADDOCK', 'PLAICE', 'ROCK'] },
@@ -234,7 +304,7 @@ export const PUZZLES = [
     ],
     notes: 'NEMO fits Finding Nemo too (five on the board), but the 2024 Eurovision winner is needed there. MARLIN is a fish, ROCK a genre, GRIND an MMO verb.',
   },
-  // #23
+  // #30
   {
     groups: [
       { level: 1, field: 'tv', theme: 'The Office (UK) characters', tiles: ['TIM', 'GARETH', 'DAWN', 'KEITH'] },
@@ -244,7 +314,7 @@ export const PUZZLES = [
     ],
     notes: 'BRENT is the Office boss, but the boroughs need him; HARROW is a borough too, but the farm tools need it. NIBBLE and BYTE sound like food.',
   },
-  // #24
+  // #31
   {
     groups: [
       { level: 1, field: 'food', theme: 'Cocktails', tiles: ['MOJITO', 'NEGRONI', 'MARTINI', 'SIDECAR'] },
@@ -254,7 +324,7 @@ export const PUZZLES = [
     ],
     notes: 'IRON is a Monopoly token too (five on the board), but the golf clubs need it. BOOT is a shoe, but the shoes have four. SIDECAR sounds like a vehicle.',
   },
-  // #25
+  // #32
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Gemstones', tiles: ['OPAL', 'TOPAZ', 'AMETHYST', 'JADE'] },
@@ -264,7 +334,7 @@ export const PUZZLES = [
     ],
     notes: 'SAPPHIRE and PEARL look like gemstones and SCARLET is a Pokémon game too, but the reds need SCARLET, which leaves the Pokémon games needing SAPPHIRE and PEARL. MOON makes honeymoon, but Honey___ has four.',
   },
-  // #26
+  // #33
   {
     groups: [
       { level: 1, field: 'tv', theme: 'Muppets', tiles: ['KERMIT', 'GONZO', 'FOZZIE', 'ANIMAL'] },
@@ -274,7 +344,7 @@ export const PUZZLES = [
     ],
     notes: 'BEAKER and BUNSEN are Muppets too, and FLASK is lab kit, but Python needs FLASK, so the lab needs BEAKER and BUNSEN, which leaves four Muppets. PANDAS are animals; FLEET sounds naval.',
   },
-  // #27
+  // #34
   {
     groups: [
       { level: 1, field: 'music', theme: 'Oasis songs', tiles: ['WONDERWALL', 'SUPERSONIC', 'LIVE FOREVER', 'WHATEVER'] },
@@ -284,7 +354,7 @@ export const PUZZLES = [
     ],
     notes: 'BAGEL is bread, but in tennis it is a 6–0 set, and tennis has no other fourth. WHATEVER sounds like slang but is an Oasis song.',
   },
-  // #28
+  // #35
   {
     groups: [
       { level: 1, field: 'games', theme: 'Mario characters', tiles: ['LUIGI', 'YOSHI', 'WARIO', 'BOWSER'] },
@@ -294,7 +364,7 @@ export const PUZZLES = [
     ],
     notes: 'PERCY is in Blackadder too (five on the board), but ___ Pig needs him. DARLING sounds like an endearment; DEVA could be anything.',
   },
-  // #29
+  // #36
   {
     groups: [
       { level: 1, field: 'food', theme: 'Puddings', tiles: ['TRIFLE', 'PAVLOVA', 'ETON MESS', 'CRUMBLE'] },
@@ -304,7 +374,7 @@ export const PUZZLES = [
     ],
     notes: 'ECLAIR looks like a pudding, but Android needs it. DRONE sounds like tech; QUEEN is a band; KITKAT and OREO look like snacks.',
   },
-  // #30
+  // #37
   {
     groups: [
       { level: 1, field: 'internet', theme: 'Viral videos', tiles: ['GANGNAM STYLE', 'HARLEM SHAKE', 'KEYBOARD CAT', 'CHOCOLATE RAIN'] },
@@ -314,7 +384,7 @@ export const PUZZLES = [
     ],
     notes: 'SANDWICH is a town in Kent too, but the earls need it. CHOCOLATE RAIN sounds like PURPLE RAIN; DERBY is a horse race.',
   },
-  // #31
+  // #38
   {
     groups: [
       { level: 1, field: 'tv', theme: 'Doctor Who', tiles: ['TARDIS', 'DALEK', 'CYBERMAN', 'SONTARAN'] },
@@ -324,7 +394,7 @@ export const PUZZLES = [
     ],
     notes: 'LINK is the Zelda hero, but the web terms need him; MASTER is a Doctor Who villain, but ___chef needs it. COOKIE looks like food.',
   },
-  // #32
+  // #39
   {
     groups: [
       { level: 1, field: 'sport', theme: 'Football grounds', tiles: ['ANFIELD', 'OLD TRAFFORD', 'VILLA PARK', 'GOODISON'] },
@@ -334,7 +404,7 @@ export const PUZZLES = [
     ],
     notes: 'EMIRATES is a football ground too, but the grounds have four. VIRGIN is an airline, but the labels need it. JERSEY sounds like a football shirt.',
   },
-  // #33
+  // #40
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Snakes', tiles: ['ADDER', 'MAMBA', 'ANACONDA', 'VIPER'] },
@@ -344,7 +414,7 @@ export const PUZZLES = [
     ],
     notes: 'VIPER, COMET and APOLLO are all 2024 Gladiators too, but the snakes, reindeer and NASA each need theirs. GEMINI is also Google\'s AI.',
   },
-  // #34
+  // #41
   {
     groups: [
       { level: 1, field: 'food', theme: 'Crisps', tiles: ['SKIPS', 'QUAVERS', 'WOTSITS', 'FRAZZLES'] },
@@ -354,7 +424,7 @@ export const PUZZLES = [
     ],
     notes: 'MULL is a Scottish island too (five on the board), but "think it over" needs it. LLAMA is an animal and FLOSS a dental product.',
   },
-  // #35
+  // #42
   {
     groups: [
       { level: 1, field: 'music', theme: '90s and 00s pop groups', tiles: ['STEPS', 'WESTLIFE', 'BUSTED', 'SUGABABES'] },
@@ -364,7 +434,7 @@ export const PUZZLES = [
     ],
     notes: 'LOCK is a rugby position too (five on the board), but the door needs it. STEPS could lead up to a door.',
   },
-  // #36
+  // #43
   {
     groups: [
       { level: 1, field: 'tv', theme: 'Stranger Things', tiles: ['DUSTIN', 'HOPPER', 'DEMOGORGON', 'UPSIDE DOWN'] },
@@ -374,7 +444,7 @@ export const PUZZLES = [
     ],
     notes: 'ELEVEN is a Stranger Things character too (five on the board), but Ocean\'s needs her. DEADLOCK is a classic bug too, but the Valve games have only four candidates and need it.',
   },
-  // #37
+  // #44
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Joints', tiles: ['KNEE', 'WRIST', 'ANKLE', 'ELBOW'] },
@@ -384,7 +454,7 @@ export const PUZZLES = [
     ],
     notes: 'ELBOW is a Manchester band too, and HIP a joint, but ___ hop needs HIP, so the joints need ELBOW, which leaves JAMES as the band. AMAZON is a river.',
   },
-  // #38
+  // #45
   {
     groups: [
       { level: 1, field: 'games', theme: 'Card games', tiles: ['POKER', 'RUMMY', 'WHIST', 'CRIBBAGE'] },
@@ -394,7 +464,7 @@ export const PUZZLES = [
     ],
     notes: 'PATIENCE, PONTOON and NEWMARKET are all card games too (seven on the board), but the virtues, bridges and racecourses each need theirs.',
   },
-  // #39
+  // #46
   {
     groups: [
       { level: 1, field: 'tv', theme: 'Bake Off', tiles: ['SOGGY BOTTOM', 'SIGNATURE', 'STAR BAKER', 'TECHNICAL'] },
@@ -404,7 +474,7 @@ export const PUZZLES = [
     ],
     notes: 'HANDSHAKE is a Hollywood Bake Off moment, and PORT a networking word, but Bake Off has four and the wines need PORT. TECHNICAL sounds like tech.',
   },
-  // #40
+  // #47
   {
     groups: [
       { level: 1, field: 'places', theme: 'Cornish towns', tiles: ['ST IVES', 'PADSTOW', 'NEWQUAY', 'FALMOUTH'] },
@@ -414,7 +484,7 @@ export const PUZZLES = [
     ],
     notes: 'HAMILTON is an F1 champion too (five on the board), but the musicals need it. BUTTON is a mushroom, but the mushrooms have four. PORTOBELLO is a London road; OYSTER a Tube card.',
   },
-  // #41
+  // #48
   {
     groups: [
       { level: 1, field: 'tv', theme: 'Teletubbies', tiles: ['TINKY WINKY', 'DIPSY', 'LAA-LAA', 'PO'] },
@@ -424,7 +494,7 @@ export const PUZZLES = [
     ],
     notes: 'AZURE is a shade of blue too (five on the board), but Microsoft needs it. CLOUD sounds like a Microsoft service; PO is a river.',
   },
-  // #42
+  // #49
   {
     groups: [
       { level: 1, field: 'places', theme: 'English counties', tiles: ['ESSEX', 'DORSET', 'SUFFOLK', 'KENT'] },
@@ -434,7 +504,7 @@ export const PUZZLES = [
     ],
     notes: 'CHESHIRE and LANCASHIRE are counties too, and KENT is Superman\'s surname, but the cheeses need both counties, so the counties need KENT. WATERLOO is a station.',
   },
-  // #43
+  // #50
   {
     groups: [
       { level: 1, field: 'internet', theme: 'Apps', tiles: ['SNAPCHAT', 'TIKTOK', 'REDDIT', 'DISCORD'] },
@@ -444,7 +514,7 @@ export const PUZZLES = [
     ],
     notes: 'THREADS is an app and GRASS a Pokémon type, but the sewing kit and informers each need theirs. SNITCH is also from Quidditch; PIN sounds tech.',
   },
-  // #44
+  // #51
   {
     groups: [
       { level: 1, field: 'other', theme: 'UK phone numbers', tiles: ['999', '111', '112', '101'] },
@@ -454,7 +524,7 @@ export const PUZZLES = [
     ],
     notes: '101 is an HTTP status too (Switching Protocols), but the codes have four. 180 sits next to BLINK-182; 1966 could be a phone number.',
   },
-  // #45
+  // #52
   {
     groups: [
       { level: 1, field: 'food', theme: 'Breakfast cereals', tiles: ['WEETABIX', 'SHREDDIES', 'CHEERIOS', 'FROSTIES'] },
@@ -464,7 +534,7 @@ export const PUZZLES = [
     ],
     notes: 'ASH and HAZEL are trees too (six on the board), but the Pokémon and eye colours each need theirs. CHEERIOS is a goodbye; AMBER a traffic light.',
   },
-  // #46
+  // #53
   {
     groups: [
       { level: 1, field: 'tv', theme: 'The IT Crowd', tiles: ['ROY', 'JEN', 'DOUGLAS', 'DENHOLM'] },
@@ -474,7 +544,7 @@ export const PUZZLES = [
     ],
     notes: 'MOSS is in The IT Crowd too (five on the board), but the supermodels need her. BANKS (Tyra) is a supermodel, but they have four.',
   },
-  // #47
+  // #54
   {
     groups: [
       { level: 1, field: 'internet', theme: 'YouTubers', tiles: ['KSI', 'ZOELLA', 'PEWDIEPIE', 'MRBEAST'] },
@@ -484,7 +554,7 @@ export const PUZZLES = [
     ],
     notes: 'GIGGS is a UK rapper too (five on the board), but the Class of \'92 needs Ryan. KSI raps too, but the YouTubers need him. DAVE is also a TV channel; GUILE a word for cunning.',
   },
-  // #48
+  // #55
   {
     groups: [
       { level: 1, field: 'other', theme: 'Hats', tiles: ['TRILBY', 'BOWLER', 'STETSON', 'BEANIE'] },
@@ -494,7 +564,7 @@ export const PUZZLES = [
     ],
     notes: 'FEDORA and PANAMA are hats and GENTOO is a penguin, but the hats and penguins have four each, while Linux and the canals need them. MACARONI looks like pasta; BOWLER is a cricketer.',
   },
-  // #49
+  // #56
   {
     groups: [
       { level: 1, field: 'food', theme: 'Ice lollies', tiles: ['FAB', 'CALIPPO', 'SOLERO', 'FEAST'] },
@@ -504,7 +574,7 @@ export const PUZZLES = [
     ],
     notes: 'TWISTER and MAGNUM are ice lollies too (six on the board), but the games and the bottles each need theirs. HARRIER and OSPREY are military aircraft too.',
   },
-  // #50
+  // #57
   {
     groups: [
       { level: 1, field: 'sport', theme: 'Football terms', tiles: ['OFFSIDE', 'HAT-TRICK', 'VAR', 'PENALTY'] },
@@ -514,7 +584,7 @@ export const PUZZLES = [
     ],
     notes: 'MATCH sounds like football and dating apps, but ___stick needs it. CATFISH is a fish; BOROUGH sounds like a council.',
   },
-  // #51
+  // #58
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Male animals', tiles: ['BOAR', 'STAG', 'GANDER', 'COB'] },
@@ -524,7 +594,7 @@ export const PUZZLES = [
     ],
     notes: 'RAM and DRAKE are male animals too (six on the board), but the PC and the Canadians each need theirs. VINDALOO is also a football song.',
   },
-  // #52
+  // #59
   {
     groups: [
       { level: 1, field: 'games', theme: 'Arcade games', tiles: ['PAC-MAN', 'FROGGER', 'GALAGA', 'ASTEROIDS'] },
@@ -534,7 +604,7 @@ export const PUZZLES = [
     ],
     notes: 'DEFENDER is an arcade game and HAMLET a Shakespeare play, but those groups have four, so the Land Rovers and settlements need them. OTHELLO is a board game.',
   },
-  // #53
+  // #60
   {
     groups: [
       { level: 1, field: 'other', theme: 'Hairstyles', tiles: ['MULLET', 'QUIFF', 'BOB', 'FRINGE'] },
@@ -544,7 +614,7 @@ export const PUZZLES = [
     ],
     notes: 'FRINGE is a festival too (five on the board), but the hairstyles need it. CURLING sounds like hair; DOWNLOAD and WIRELESS sound like tech.',
   },
-  // #54
+  // #61
   {
     groups: [
       { level: 1, field: 'other', theme: 'Months', tiles: ['JUNE', 'AUGUST', 'APRIL', 'JULY'] },
@@ -554,7 +624,7 @@ export const PUZZLES = [
     ],
     notes: 'MAY and MARCH are months too (six on the board), but Top Gear and the drill commands each need theirs. HALT sounds like a programming word.',
   },
-  // #55
+  // #62
   {
     groups: [
       { level: 1, field: 'music', theme: 'One-name singers', tiles: ['ADELE', 'DIDO', 'BJÖRK', 'MOBY'] },
@@ -564,7 +634,7 @@ export const PUZZLES = [
     ],
     notes: 'SEAL is a one-name singer too (five on the board), but the marine mammals need him. MOBY sounds like a whale; RANGER like a football club.',
   },
-  // #56
+  // #63
   {
     groups: [
       { level: 1, field: 'tv', theme: 'Comedy game shows', tiles: ['QI', 'WILTY', 'TASKMASTER', '8 OUT OF 10 CATS'] },
@@ -574,7 +644,7 @@ export const PUZZLES = [
     ],
     notes: 'HOOK is a Peter Pan character too (five on the board), but the punches need it. CROSS also sounds like football.',
   },
-  // #57
+  // #64
   {
     groups: [
       { level: 1, field: 'food', theme: 'Cheeseboard', tiles: ['CHUTNEY', 'GRAPES', 'CELERY', 'CRACKERS'] },
@@ -584,7 +654,7 @@ export const PUZZLES = [
     ],
     notes: 'BARKING is a Tube station too (five on the board), but "mad" needs it. CRACKERS means mad too, but the cheeseboard needs it. Madness the band sits next to the mad words.',
   },
-  // #58
+  // #65
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Rocks', tiles: ['PUMICE', 'SLATE', 'MARBLE', 'SHALE'] },
@@ -594,7 +664,7 @@ export const PUZZLES = [
     ],
     notes: 'OBSIDIAN, BEDROCK and FLINT are all rocks too (seven on the board), but the rocks have four, so Minecraft and the Welsh towns take theirs.',
   },
-  // #59
+  // #66
   {
     groups: [
       { level: 1, field: 'other', theme: 'Bedding', tiles: ['DUVET', 'PILLOW', 'VALANCE', 'THROW'] },
@@ -604,7 +674,7 @@ export const PUZZLES = [
     ],
     notes: 'SHEETS is bedding too (five on the board), but Google needs it. NEST is a Google product too, but Google has four, so it makes a nest egg. SPECIALS sounds like a menu.',
   },
-  // #60
+  // #67
   {
     groups: [
       { level: 1, field: 'food', theme: 'Chocolate biscuits', tiles: ['BLUE RIBAND', 'BREAKAWAY', 'TAXI', 'PENGUIN'] },
@@ -614,7 +684,7 @@ export const PUZZLES = [
     ],
     notes: 'JOKER and PENGUIN are Batman villains too (six on the board), but the cards need JOKER and the biscuits need PENGUIN.',
   },
-  // #61
+  // #68
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Flowers', tiles: ['TULIP', 'DAFFODIL', 'BLUEBELL', 'POPPY'] },
@@ -624,7 +694,7 @@ export const PUZZLES = [
     ],
     notes: 'IRIS is a flower too (five on the board), but the eye needs it. YELLOW sounds like a daffodil and PARADISE like a seaside town.',
   },
-  // #62
+  // #69
   {
     groups: [
       { level: 1, field: 'tech', theme: 'Keyboard shortcuts', tiles: ['COPY', 'PASTE', 'UNDO', 'REDO'] },
@@ -634,7 +704,7 @@ export const PUZZLES = [
     ],
     notes: 'CUT, SAVE and PRINT are all keyboard shortcuts too (seven on the board), but the film set, goalkeeping and ___ screen each need theirs.',
   },
-  // #63
+  // #70
   {
     groups: [
       { level: 1, field: 'places', theme: 'Scottish cities', tiles: ['GLASGOW', 'STIRLING', 'INVERNESS', 'PERTH'] },
@@ -644,7 +714,7 @@ export const PUZZLES = [
     ],
     notes: 'DUNDEE is a Scottish city too (five on the board), but the cakes need it. PERTH is also in Australia; FLASH is a superhero.',
   },
-  // #64
+  // #71
   {
     groups: [
       { level: 1, field: 'nature', theme: 'African mammals', tiles: ['HIPPO', 'GIRAFFE', 'MEERKAT', 'ZEBRA'] },
@@ -654,7 +724,7 @@ export const PUZZLES = [
     ],
     notes: 'CORTANA is from Halo too, and WARTHOG and ZEBRA are African animals, but the assistants need CORTANA, Halo needs WARTHOG and the animals need ZEBRA, so the crossings are the other four.',
   },
-  // #65
+  // #72
   {
     groups: [
       { level: 1, field: 'tv', theme: 'Friends', tiles: ['RACHEL', 'MONICA', 'PHOEBE', 'CHANDLER'] },
@@ -664,7 +734,7 @@ export const PUZZLES = [
     ],
     notes: 'JOEY is in Friends too (five on the board), but the baby animals need him. FRIENDS REUNITED sounds like the show; VINE is a plant.',
   },
-  // #66
+  // #73
   {
     groups: [
       { level: 1, field: 'sport', theme: 'London football clubs', tiles: ['FULHAM', 'BRENTFORD', 'MILLWALL', 'CHELSEA'] },
@@ -674,7 +744,7 @@ export const PUZZLES = [
     ],
     notes: 'CHELSEA, VAUXHALL and ALBERT are all Thames bridges too (seven on the board), but the clubs, car makers and princes each need theirs.',
   },
-  // #67
+  // #74
   {
     groups: [
       { level: 1, field: 'games', theme: 'Sonic characters', tiles: ['SONIC', 'KNUCKLES', 'ROBOTNIK', 'TAILS'] },
@@ -684,7 +754,7 @@ export const PUZZLES = [
     ],
     notes: 'SHADOW is a Sonic character too (five on the board), but ___ boxing needs him. TAILS is a fox, but not a kind of fox, and Sonic needs him.',
   },
-  // #68
+  // #75
   {
     groups: [
       { level: 1, field: 'tech', theme: 'Units', tiles: ['WATT', 'VOLT', 'JOULE', 'KELVIN'] },
@@ -694,7 +764,7 @@ export const PUZZLES = [
     ],
     notes: 'HERTZ is a unit too and ENTERPRISE a car hire firm (five candidates each), but Star Trek has only four and needs ENTERPRISE, so car hire needs HERTZ.',
   },
-  // #69
+  // #76
   {
     groups: [
       { level: 1, field: 'places', theme: 'National parks', tiles: ['DARTMOOR', 'EXMOOR', 'NEW FOREST', 'CAIRNGORMS'] },
@@ -704,7 +774,7 @@ export const PUZZLES = [
     ],
     notes: 'GOAT, DEVIL and UNICORN are all emoji too (seven on the board), but the emoji group already has four. VIKING horns are a myth, but the look is the point.',
   },
-  // #70
+  // #77
   {
     groups: [
       { level: 1, field: 'sport', theme: 'F1 circuits', tiles: ['MONZA', 'SPA', 'IMOLA', 'SUZUKA'] },
@@ -714,7 +784,7 @@ export const PUZZLES = [
     ],
     notes: 'SEQUOIA and YOSEMITE are macOS versions too, and SEQUOIA and REDWOOD are national parks, but macOS has four, so the parks need YOSEMITE and the trees need SEQUOIA and REDWOOD. SONOMA has a racetrack too, but the circuits are F1 ones.',
   },
-  // #71
+  // #78
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Fingers', tiles: ['THUMB', 'INDEX', 'MIDDLE', 'LITTLE'] },
@@ -724,7 +794,7 @@ export const PUZZLES = [
     ],
     notes: 'PINKY is another name for the little finger and CLYDE a Scottish river, but the fingers and rivers have four each, and Pac-Man needs both.',
   },
-  // #72
+  // #79
   {
     groups: [
       { level: 1, field: 'food', theme: 'Sugars', tiles: ['CASTER', 'ICING', 'DEMERARA', 'MUSCOVADO'] },
@@ -734,7 +804,7 @@ export const PUZZLES = [
     ],
     notes: 'NOEL and MEL have both presented Bake Off too (six on the board), but Christmas needs NOEL and the Spice Girls need MEL.',
   },
-  // #73
+  // #80
   {
     groups: [
       { level: 1, field: 'games', theme: 'Classic board games', tiles: ['DRAUGHTS', 'BACKGAMMON', 'LUDO', 'GO'] },
@@ -744,7 +814,7 @@ export const PUZZLES = [
     ],
     notes: 'GO, JAVA and ELIXIR are all programming languages too (seven on the board), but the board games, islands and potions each need theirs.',
   },
-  // #74
+  // #81
   {
     groups: [
       { level: 1, field: 'music', theme: 'Bond themes', tiles: ['SKYFALL', 'GOLDFINGER', 'LIVE AND LET DIE', 'NO TIME TO DIE'] },
@@ -754,7 +824,7 @@ export const PUZZLES = [
     ],
     notes: 'SPECTRE is a Bond film and GOLDENEYE a Bond theme too, but the ghosts and N64 need them. SPOOKS sounds like ghosts, but the spy dramas need it.',
   },
-  // #75
+  // #82
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Birds', tiles: ['JAY', 'ROOK', 'FINCH', 'WREN'] },
@@ -764,7 +834,7 @@ export const PUZZLES = [
     ],
     notes: 'STARLING is a bird too (five on the board), but the app banks need it. HALIFAX is a bank, but the app banks have four. ROOK is a chess piece.',
   },
-  // #76
+  // #83
   {
     groups: [
       { level: 1, field: 'tv', theme: 'Peaky Blinders', tiles: ['TOMMY', 'ARTHUR', 'POLLY', 'GRACE'] },
@@ -774,7 +844,7 @@ export const PUZZLES = [
     ],
     notes: 'MERCY and REAPER are Overwatch heroes too (six on the board), but forgiveness and the farm need them. GRACE fits forgiveness, but Peaky Blinders needs her.',
   },
-  // #77
+  // #84
   {
     groups: [
       { level: 1, field: 'food', theme: 'Beers', tiles: ['LAGER', 'STOUT', 'PORTER', 'BITTER'] },
@@ -784,7 +854,7 @@ export const PUZZLES = [
     ],
     notes: 'SPAM belongs in an inbox and DRAFT is a beer, but the beers have four and Monty Python needs SPAM, so email needs DRAFT.',
   },
-  // #78
+  // #85
   {
     groups: [
       { level: 1, field: 'food', theme: 'Full English', tiles: ['EGGS', 'TOAST', 'HASH BROWN', 'BACON'] },
@@ -794,7 +864,7 @@ export const PUZZLES = [
     ],
     notes: 'BACON is a British painter too, and HOPPER a painter, but the breakfast needs BACON and the pioneers need Grace Hopper. CONSTABLE is a police rank; FREUD a psychologist.',
   },
-  // #79
+  // #86
   {
     groups: [
       { level: 1, field: 'wordplay', theme: '___ scheme', tiles: ['PONZI', 'COLOUR', 'RHYME', 'PYRAMID'] },
@@ -804,7 +874,7 @@ export const PUZZLES = [
     ],
     notes: 'PYRAMID, GAUNTLET and THE WALL were all Gladiators events too (seven on the board), but the schemes, armour and Pink Floyd each need theirs.',
   },
-  // #80
+  // #87
   {
     groups: [
       { level: 1, field: 'places', theme: 'Scottish lochs', tiles: ['NESS', 'LOMOND', 'KATRINE', 'AWE'] },
@@ -814,7 +884,7 @@ export const PUZZLES = [
     ],
     notes: 'COOKIE is a browser term too (five on the board), but it comes from the Dutch koekje and the Dutch group has only four. CACHE is borrowed too, but from French. YACHT and SKIPPER look like a sailing group on a loch.',
   },
-  // #81
+  // #88
   {
     groups: [
       { level: 1, field: 'other', theme: 'Greek letters', tiles: ['GAMMA', 'OMEGA', 'EPSILON', 'DELTA'] },
@@ -824,7 +894,7 @@ export const PUZZLES = [
     ],
     notes: 'BETA and LAMBDA are Greek letters too (six on the board), but the release channels have only four and need BETA, and Half-Life needs LAMBDA. CANARY is a bird; RAID is an MMO term.',
   },
-  // #82
+  // #89
   {
     groups: [
       { level: 1, field: 'food', theme: 'Teatime bakes', tiles: ['CRUMPET', 'CROISSANT', 'SCONE', 'MUFFIN'] },
@@ -834,7 +904,7 @@ export const PUZZLES = [
     ],
     notes: 'MUFFIN is in Bluey too (five on the board), but the bakes need her. BINGO looks as if it belongs with the bingo calls, but they have four. CHILLI looks like food.',
   },
-  // #83
+  // #90
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Natural disasters', tiles: ['FLOOD', 'TSUNAMI', 'AVALANCHE', 'QUAKE'] },
@@ -844,7 +914,7 @@ export const PUZZLES = [
     ],
     notes: 'QUAKE is a 90s PC game too (five on the board), but the disasters need it. DOOM sounds like a disaster; ANTHRAX like one too; TROLL is a creature.',
   },
-  // #84
+  // #91
   {
     groups: [
       { level: 1, field: 'food', theme: 'Pies', tiles: ['SHEPHERD\'S', 'COTTAGE', 'FISH', 'STEAK AND KIDNEY'] },
@@ -854,7 +924,7 @@ export const PUZZLES = [
     ],
     notes: 'BEARD (the coach) and RICHMOND (the club) are from Ted Lasso too, but Ted Lasso has four, so they are facial hair and a park. HOLLAND sounds like a country.',
   },
-  // #85
+  // #92
   {
     groups: [
       { level: 1, field: 'internet', theme: 'Video call apps', tiles: ['ZOOM', 'SKYPE', 'TEAMS', 'FACETIME'] },
@@ -864,7 +934,7 @@ export const PUZZLES = [
     ],
     notes: 'KINDLE is an Amazon device too (five on the board), but "set alight" needs it. FIRE STICK sounds like a way to light one.',
   },
-  // #86
+  // #93
   {
     groups: [
       { level: 1, field: 'internet', theme: 'Streaming services', tiles: ['NETFLIX', 'MUBI', 'ITVX', 'NOW'] },
@@ -874,7 +944,7 @@ export const PUZZLES = [
     ],
     notes: 'FUJI and COX are apples too (six on the board), but the mountains and the Brians need them. GALA sounds like an event.',
   },
-  // #87
+  // #94
   {
     groups: [
       { level: 1, field: 'tv', theme: 'Current affairs shows', tiles: ['NEWSNIGHT', 'QUESTION TIME', 'DISPATCHES', 'PANORAMA'] },
@@ -884,7 +954,7 @@ export const PUZZLES = [
     ],
     notes: 'PANORAMA is a view too and VISTA a Windows version, but the shows need PANORAMA, so the views need VISTA. OUTLOOK is Microsoft too.',
   },
-  // #88
+  // #95
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Seabirds', tiles: ['GANNET', 'CORMORANT', 'KITTIWAKE', 'FULMAR'] },
@@ -894,7 +964,7 @@ export const PUZZLES = [
     ],
     notes: 'ALBATROSS is a seabird and a Fleetwood Mac hit too, and EAGLE and CONDOR are birds, but the golf scores have only four candidates and need all of them.',
   },
-  // #89
+  // #96
   {
     groups: [
       { level: 1, field: 'food', theme: 'Spreads', tiles: ['MARMITE', 'NUTELLA', 'LEMON CURD', 'JAM'] },
@@ -904,7 +974,7 @@ export const PUZZLES = [
     ],
     notes: 'LAST OVER and THE LAST LEG work too (six candidates), but cricket has only four, so Last ___ takes the rest. APACHE is a helicopter; JAM a band.',
   },
-  // #90
+  // #97
   {
     groups: [
       { level: 1, field: 'tv', theme: 'Famous bears', tiles: ['RUPERT', 'BALOO', 'YOGI', 'POOH'] },

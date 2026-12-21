@@ -2,7 +2,8 @@
 
 The source of [Daily Puzzles](https://games.govier.uk): small brain games
 with a new puzzle every day: Five Letters, a five-letter word game, and
-Sorted, where you sort sixteen tiles into four hidden groups. Progress is
+Sorted, where you sort sixteen tiles into four hidden groups. A calendar in
+each game shows the days you've finished and opens any you missed. Progress is
 saved only in the visitor's browser.
 
 The site is hand-written HTML, CSS and JavaScript modules served as static
@@ -29,7 +30,7 @@ Run `make test` and `make check` before opening a pull request.
 | `site/` | The whole site, served as it is |
 | `site/index.html`, `home.js`, `home.css` | The homepage |
 | `site/games.js` | The list of games shown on the homepage |
-| `site/shared/` | Dates, storage, streaks, themes, effects, styles and fonts |
+| `site/shared/` | Dates, storage, streaks, statistics, the calendar, themes, effects, styles and fonts |
 | `site/five-letters/` | The word game: `logic.js` (rules), `state.js` (progress), `game.js` (page) |
 | `site/five-letters/words/` | Generated word lists. `answers.js` is the play schedule |
 | `site/sorted/` | The grouping game: `puzzles.js` (the hand-written schedule), `logic.js`, `state.js`, `game.js` |
@@ -53,8 +54,12 @@ Run `make test` and `make check` before opening a pull request.
    returns `{ state, label, marks }` for the homepage card, where `state`
    is `unplayed`, `playing`, `won` or `lost`.
 3. Keep the rules in pure modules with tests in `tests/`, as Five Letters
-   does. Call `markCompleted(store, day)` from `site/shared/streak.js` when
-   a game ends, so it counts towards the homepage streak.
+   does. Save games with `saveGame` from `site/shared/game-stats.js`, which
+   records the finish date and counts the homepage streak, and work out
+   statistics with its `summarise`.
+4. Choose the puzzle with `chosenDay` from `site/shared/day.js`, and add the
+   calendar: write a `dayState(store, n)` and call `initCalendar` from
+   `site/shared/calendar.js`.
 
 ## How it is published
 

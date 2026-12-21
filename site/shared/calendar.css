@@ -1,0 +1,41 @@
+/* The calendar panel (calendar.js) and the page parts for past puzzles.
+   Colours come from theme.css. */
+
+.calendar-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.cal-nav .icon-button:disabled { opacity: 0.3; cursor: default; }
+.cal-title { font-size: 18px; }
+
+.cal { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.cal th { padding: 4px 0; color: var(--muted); font-size: 14px; }
+.cal td { padding: 1px; }
+
+.cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1.5px solid var(--muted);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+a.cal-day:hover { text-decoration: underline; }
+.cal-day[aria-current] { box-shadow: 0 0 0 2px var(--page), 0 0 0 4px var(--focus); }
+.cal-day.shut { border-color: transparent; color: var(--muted); font-weight: 400; }
+.cal-mark { min-height: 14px; font-size: 13px; }
+
+.cal-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.cal-key li { display: flex; align-items: center; gap: 6px; }
+.cal-swatch { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; font-weight: 700; }
+
+.past { margin: 10px 2px 8px; font-size: 14px; }
+
+@media (max-width: 380px) {
+  dialog.panel#calendar { padding-inline: 6px; }
+}
