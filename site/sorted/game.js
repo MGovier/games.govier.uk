@@ -235,7 +235,7 @@ async function onSubmit() {
   busy = false;
   if (game.status === 'playing') drawGrid();
   drawControls();
-  if (hadFocus && game.status === 'playing' && $('submit').disabled) grid.firstElementChild?.focus();
+  if (hadFocus && game.status === 'playing') ($('submit').disabled ? grid.firstElementChild : $('submit'))?.focus();
 }
 
 /** After a loss, lock in the groups not found, mildest first. */

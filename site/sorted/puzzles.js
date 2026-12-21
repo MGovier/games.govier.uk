@@ -122,7 +122,7 @@ export const PUZZLES = [
       { level: 3, field: 'food', theme: 'Sausages', tiles: ['BANGER', 'CHIPOLATA', 'SAVELOY', 'CUMBERLAND'] },
       { level: 4, field: 'sport', theme: 'Snooker nicknames', tiles: ['NUGGET', 'MAGICIAN', 'WHIRLWIND', 'HURRICANE'] },
     ],
-    notes: 'ROCKET (O\'Sullivan) is a snooker nickname too, and BANGER a firework, but the sausages need BANGER, so the fireworks need ROCKET. WHIRLWIND and HURRICANE look like storms, but the storms have four. Plays on New Year\'s Eve.',
+    notes: 'ROCKET (O\'Sullivan) is a snooker nickname too, and BANGER a firework, but the sausages need BANGER, so the fireworks need ROCKET. WHIRLWIND and HURRICANE look like storms, but once ROCKET goes to the fireworks, the snooker nicknames need them both. Plays on New Year\'s Eve.',
   },
   // #12
   {
@@ -192,7 +192,7 @@ export const PUZZLES = [
       { level: 3, field: 'places', theme: 'Spa towns', tiles: ['HARROGATE', 'BUXTON', 'LEAMINGTON', 'DROITWICH'] },
       { level: 4, field: 'wordplay', theme: '___ time', tiles: ['BED', 'HALF', 'PRIME', 'BATH'] },
     ],
-    notes: 'BATH is a spa town and has a racecourse, and CHELTENHAM is a spa town too, but ___ time has only four and needs BATH, so the racecourses need CHELTENHAM. NICE is a city; BOURBON a whiskey.',
+    notes: 'BATH is a spa city and has a racecourse, and CHELTENHAM is a spa town too, but ___ time has only four and needs BATH, so the racecourses need CHELTENHAM. NICE is a city; BOURBON a whiskey.',
   },
   // #19
   {
@@ -372,7 +372,7 @@ export const PUZZLES = [
       { level: 3, field: 'wordplay', theme: 'Ocean\'s ___', tiles: ['EIGHT', 'TWELVE', 'THIRTEEN', 'ELEVEN'] },
       { level: 4, field: 'tech', theme: 'Bugs', tiles: ['MEMORY LEAK', 'RACE CONDITION', 'SEGFAULT', 'OFF BY ONE'] },
     ],
-    notes: 'ELEVEN is a Stranger Things character too (five on the board), but Ocean\'s needs her. DEADLOCK is a classic bug too, but the bugs have four, so it is the Valve game.',
+    notes: 'ELEVEN is a Stranger Things character too (five on the board), but Ocean\'s needs her. DEADLOCK is a classic bug too, but the Valve games have only four candidates and need it.',
   },
   // #37
   {
@@ -892,7 +892,7 @@ export const PUZZLES = [
       { level: 3, field: 'music', theme: 'Fleetwood Mac songs', tiles: ['DREAMS', 'RHIANNON', 'EVERYWHERE', 'THE CHAIN'] },
       { level: 4, field: 'sport', theme: 'Golf scores', tiles: ['BIRDIE', 'EAGLE', 'CONDOR', 'ALBATROSS'] },
     ],
-    notes: 'ALBATROSS is a seabird and a Fleetwood Mac hit too, but both of those groups have four, so it is a golf score.',
+    notes: 'ALBATROSS is a seabird and a Fleetwood Mac hit too, and EAGLE and CONDOR are birds, but the golf scores have only four candidates and need all of them.',
   },
   // #89
   {
@@ -912,6 +912,6 @@ export const PUZZLES = [
       { level: 3, field: 'music', theme: 'Eurovision winners', tiles: ['WATERLOO', 'ARCADE', 'EUPHORIA', 'TATTOO'] },
       { level: 4, field: 'places', theme: 'London termini', tiles: ['EUSTON', 'KING\'S CROSS', 'MARYLEBONE', 'PADDINGTON'] },
     ],
-    notes: 'PADDINGTON is a famous bear too and WATERLOO a London terminus, but the bears have four and the Eurovision winners need WATERLOO, so PADDINGTON is the station. ARCADE won for the Netherlands in 2019 and sounds like games.',
+    notes: 'PADDINGTON is a famous bear too and WATERLOO a London terminus, but the Eurovision winners have only four and need WATERLOO, so the termini need PADDINGTON. ARCADE won for the Netherlands in 2019 and sounds like games.',
   },
 ];

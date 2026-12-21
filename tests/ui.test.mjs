@@ -114,10 +114,10 @@ test('Sorted refits tile text once the web font loads and after a theme change',
   assert.match(js, /addEventListener\('themechange', refit\)/);
 });
 
-test('Sorted puts keyboard focus back on the grid after a guess', () => {
+test('Sorted keeps keyboard focus after a guess: on Submit if it is enabled, else on the grid', () => {
   const js = read('sorted/game.js');
   const end = js.slice(js.indexOf('  busy = false;'));
-  assert.match(end.slice(0, 300), /grid\.firstElementChild\?\.focus\(\)/);
+  assert.match(end.slice(0, 300), /\(\$\('submit'\)\.disabled \? grid\.firstElementChild : \$\('submit'\)\)\?\.focus\(\)/);
 });
 
 test('Sorted clears the last wrong guess before revealing the groups after a loss', () => {

@@ -77,7 +77,7 @@ from Dutch) is a welcome nod, as long as UK players can still get it.
 | Fields | From the list above; no field twice in one puzzle |
 | Theme | 1–40 characters; the same theme text not again within 14 puzzles |
 | Notes | Every puzzle has some |
-| Tile characters | Capitals and digits, plus space `' & . , ! ? : / -` (no `+`) |
+| Tile characters | Starts with a capital or digit; then capitals (accented ones such as Ö too), digits, spaces and `' & . , ! ? : / -` (no `+`) |
 | Tile length | At most 16 characters, and no word over 10 letters (words split on spaces only, so a hyphenated word counts whole) |
 | Distinct | 16 different tiles per puzzle, ignoring case, spaces and punctuation |
 | Tile reuse | The same tile not again within 30 puzzles |
@@ -163,8 +163,9 @@ and a final review caught the rest.
   groups were swapped for sport, nature, food and internet ones. Even so,
   five fields ended at the 36 limit. Plan the next batch so no field is in
   more than 30 of 90 puzzles, and lean on internet, sport, nature and food.
-- **Near-repeats.** #42 and #90 were both "ABBA songs" and shared tiles, and
-  #74 had SPOOK and SPOOKS on one board. The tests only catch exact repeats.
+- **Near-repeats.** #42 and #90 were both "ABBA songs" (#90 is now
+  Eurovision winners), and #74 had SPOOK and SPOOKS on one board. The
+  tests only catch exact repeats.
 
 ### Checking for a second solution
 
@@ -198,9 +199,8 @@ Fortnite (34), Valve games (36), Card games (38), Final Fantasy VII (41),
 Pokémon types (43), Pokémon anime characters (45), Street Fighter (47), Kids'
 action games (49), Arcade games (52), D&D classes (55), Minecraft blocks (58),
 Playing cards (60), Halo (64), Sonic characters (67), Animal Crossing (69),
-Pac-Man ghosts (71), Classic board games (73), N64 games (74), Overwatch
-heroes (76), RPG armour (79), Half-Life (81), 90s PC games (83), Nintendo
-series (90)
+Pac-Man ghosts (71), Classic board games (73), N64 games (74), Overwatch heroes
+(76), RPG armour (79), Half-Life (81), 90s PC games (83), Nintendo series (90)
 
 **Tech (36):** Programming languages (2, 73), Keyboard keys (4), Apple apps
 (7), Linux commands (9), Git commands (12), Web browsers (13), 80s home
@@ -214,32 +214,35 @@ makers (66), Units (68), macOS versions (70), App banks (75), Farm machinery
 and services (85), Windows versions (87), Software licences (89)
 
 **TV and film (35):** Original Gladiators (2), Strictly dances (4), Red Dwarf
-crew (5), Only Fools and Horses characters (6), Gavin & Stacey characters
-(10), Peep Show characters (12), Love Island (14), Soap pubs (16), The
-Traitors (19), The Chase chasers (21), The Office (UK) characters (23),
-Muppets (26), Blackadder characters (28), Doctor Who (31), Gladiators (2024)
-(33), Rainbow characters (35), Stranger Things (36), Bake Off (39),
-Teletubbies (41), The IT Crowd (46), Top Gear (54), Comedy game shows (56),
-Batman villains (60), On a film set (62), Friends (65), Star Trek (68), Bake
-Off presenters (72), BBC spy dramas (74), Peaky Blinders (76), Monty Python
-sketches (77), Original Gladiators events (79), Bluey (82), Ted Lasso (84), Current affairs shows (87), Famous bears (90)
+crew (5), Only Fools and Horses characters (6), Gavin & Stacey characters (10),
+Peep Show characters (12), Love Island (14), Soap pubs (16), The Traitors (19),
+The Chase chasers (21), The Office (UK) characters (23), Muppets (26),
+Blackadder characters (28), Doctor Who (31), Gladiators (2024) (33), Rainbow
+characters (35), Stranger Things (36), Bake Off (39), Teletubbies (41), The IT
+Crowd (46), Top Gear (54), Comedy game shows (56), Batman villains (60), On a
+film set (62), Friends (65), Star Trek (68), Bake Off presenters (72), BBC spy
+dramas (74), Peaky Blinders (76), Monty Python sketches (77), Original
+Gladiators events (79), Bluey (82), Ted Lasso (84), Current affairs shows (87),
+Famous bears (90)
 
 **Internet (24):** Memes (8, 63), Social media buttons (9), Internet acronyms
 (16), Gen Z slang (27), Viral videos (30), Online shops (37), Apps (43),
 YouTubers (47), Dating app slang (50), Viral challenges (53), Wordle spin-offs
-(56), Twitter terms (58), Cryptocurrencies (60), Old social networks (65), Emoji (69), 2000s online games (71), Email (77), Browser
-terms (80), Twitch terms (81), Online verbs (83), Video call apps (85), Streaming services (86), Reddit (87)
+(56), Twitter terms (58), Cryptocurrencies (60), Old social networks (65),
+Emoji (69), 2000s online games (71), Email (77), Browser terms (80), Twitch
+terms (81), Online verbs (83), Video call apps (85), Streaming services (86),
+Reddit (87)
 
 **Music (36):** Beatles albums (3), Britpop bands (7), Spice Girls (8), Dance
 music genres (14), Gorillaz members (17), Music genres (20), Eurovision winners
-(22, 90), Oasis songs (27), Prince songs (30), Record labels (32), 90s and 00s pop
-groups (35), Manchester bands (37), Ed Sheeran albums (39), Musicals (40), ABBA
-songs (42), Bands with numbers (44), Sheffield bands (46), UK rappers (47),
-Canadian singers (51), UK music festivals (53), One-name singers (55), Madness
-songs (57), The ___ (bands) (59), Coldplay songs (61), Queen songs (63), Motown
-acts (65), Amy Winehouse songs (67), Spice Girls' first names (72), Bond themes
-(74), Blur songs (77), Pink Floyd albums (79), Metal bands (83), Prodigy songs
-(85), Famous Brians (86), Fleetwood Mac songs (88)
+(22, 90), Oasis songs (27), Prince songs (30), Record labels (32), 90s and 00s
+pop groups (35), Manchester bands (37), Ed Sheeran albums (39), Musicals (40),
+ABBA songs (42), Bands with numbers (44), Sheffield bands (46), UK rappers
+(47), Canadian singers (51), UK music festivals (53), One-name singers (55),
+Madness songs (57), The ___ (bands) (59), Coldplay songs (61), Queen songs
+(63), Motown acts (65), Amy Winehouse songs (67), Spice Girls' first names
+(72), Bond themes (74), Blur songs (77), Pink Floyd albums (79), Metal bands
+(83), Prodigy songs (85), Famous Brians (86), Fleetwood Mac songs (88)
 
 **Sport (29):** Pool and snooker terms (1), Golf terms (4), Football club
 nicknames (7), Darts terms (9), Snooker nicknames (11), European football clubs
@@ -249,8 +252,7 @@ racehorses (29), Football grounds (32), Rugby positions (35), F1 world
 champions (40), Famous sporting numbers (44), England 1966 (46), Class of '92
 (47), Football terms (50), Winter Olympic sports (53), Boxing punches (56),
 Goalkeeping (62), London football clubs (66), Dutch footballers (68), F1
-circuits (70), Golf scores
-(88), Cricket terms (89)
+circuits (70), Golf scores (88), Cricket terms (89)
 
 **Places (35):** Tube stations (1, 57), English rivers (6), European capitals
 (10), Tube lines (14), Welsh mountains (16), Spa towns (18), London boroughs
@@ -259,17 +261,16 @@ village names (30), Channel Islands (32), Scottish islands (34), Cornish towns
 (40), English counties (42), Canals (48), London markets (50), Settlements
 (52), Lake District lakes (55), Welsh towns (58), Seaside towns (61), Scottish
 cities (63), Thames bridges (66), National parks (69), US national parks (70),
-Scottish rivers (71), Indonesian islands (73), Yorkshire towns (75),
-Lancashire towns (78), Scottish lochs (80), Essex towns (82), London parks
-(84), Mountains (86), Dutch cities (88), London termini (90)
+Scottish rivers (71), Indonesian islands (73), Yorkshire towns (75), Lancashire
+towns (78), Scottish lochs (80), Essex towns (82), London parks (84), Mountains
+(86), Dutch cities (88), London termini (90)
 
 **Food and drink (29):** Cheeses (3, 42), Chocolate bars (5), Spices (8),
-Sausages (11), Oranges (13), Pasta (15), Biscuits (18), Mints (20), Chippy
-fish (22), Cocktails (24), Bread (27), Puddings (29), Crisps (34), Fortified
-wines (39), Mushrooms (40), Breakfast cereals (45), Ice lollies (49), Curries
-(51), Cheeseboard (57), Chocolate biscuits (60), Cakes (63), Sugars (72), Beers
-(77), Full English (78), Teatime bakes (82), Pies (84), Apples (86), Spreads
-(89)
+Sausages (11), Oranges (13), Pasta (15), Biscuits (18), Mints (20), Chippy fish
+(22), Cocktails (24), Bread (27), Puddings (29), Crisps (34), Fortified wines
+(39), Mushrooms (40), Breakfast cereals (45), Ice lollies (49), Curries (51),
+Cheeseboard (57), Chocolate biscuits (60), Cakes (63), Sugars (72), Beers (77),
+Full English (78), Teatime bakes (82), Pies (84), Apples (86), Spreads (89)
 
 **Nature (28):** Birds (2, 75), Christmas greenery (5), Storms (11), Parts of a
 tree (12), Planets (15), Big cats (20), Female animals (21), Gemstones (25),
@@ -284,19 +285,20 @@ ___ time (18), Hidden fish (19), Honey___ (25), ___ Pig (28), ___chef (31),
 Think it over (34), Ocean's ___ (36), ___ hop (37), Informers (43), ___stick
 (50), Drill commands (54), Mad (57), ___ egg (59), ___ screen (62), Pedestrian
 crossings (64), Prince ___ (66), ___ boxing (67), Christmas (72), Potions (73),
-Ghosts (74), Yorkshire ___ (75), Forgiveness (76), ___ scheme (79), Borrowed from Dutch (80), Bingo calls
-(82), Facial hair (84), Set alight (85), Views (87), Last ___ (89)
+Ghosts (74), Yorkshire ___ (75), Forgiveness (76), ___ scheme (79), Borrowed
+from Dutch (80), Bingo calls (82), Facial hair (84), Set alight (85), Views
+(87), Last ___ (89)
 
-**Other (36):** Dog breeds (2), NATO alphabet (4), Fabrics (7), Fireworks
-(11), Cleaning products (13), Beckhams (14), Clergy (17), Car models (20),
-Beano characters (21), Finding Nemo characters (22), Farm tools (23), Shoes
-(24), Shades of red (25), Lab equipment (26), Named after earls (30), Airlines
-(32), Santa's reindeer (33), Parts of a door (35), Virtues (38), Shades of blue
-(41), Superhero surnames (42), Sewing kit (43), UK phone numbers (44), Eye
-colours (45), Supermodels (46), Hats (48), Champagne bottle sizes (49),
-Shakespeare plays (52), Hairstyles (53), Months (54), Peter Pan characters
-(56), Bedding (59), Parts of the eye (61), Car hire (68), British painters
-(78), Greek letters (81)
+**Other (36):** Dog breeds (2), NATO alphabet (4), Fabrics (7), Fireworks (11),
+Cleaning products (13), Beckhams (14), Clergy (17), Car models (20), Beano
+characters (21), Finding Nemo characters (22), Farm tools (23), Shoes (24),
+Shades of red (25), Lab equipment (26), Named after earls (30), Airlines (32),
+Santa's reindeer (33), Parts of a door (35), Virtues (38), Shades of blue (41),
+Superhero surnames (42), Sewing kit (43), UK phone numbers (44), Eye colours
+(45), Supermodels (46), Hats (48), Champagne bottle sizes (49), Shakespeare
+plays (52), Hairstyles (53), Months (54), Peter Pan characters (56), Bedding
+(59), Parts of the eye (61), Car hire (68), British painters (78), Greek
+letters (81)
 
 To print this list again after more batches:
 
@@ -334,13 +336,12 @@ Not used yet. Check every fact before use; some memberships change.
   - Saturday-morning shows (SMTV, LIVE & KICKING, GOING LIVE).
   - Father Ted, Black Mirror episodes, Dragons' Den and The Apprentice.
   - Lord of the Rings.
-  - UK theatre shows (WICKED, MATILDA, HAMILTON, THE MOUSETRAP).
+  - UK theatre shows (LES MIS, BLOOD BROTHERS, MAMMA MIA, THE MOUSETRAP).
 - **Internet:**
   - Rickroll and friends, famous copypasta, Twitch emotes.
   - "This is fine" and other one-image memes.
-  - Discord and Twitch terms, Steam sales.
+  - Discord terms, Steam sales.
   - Wikipedia terms, famous viral tweets.
-  - Emoji names.
 - **Music:**
   - Song lyrics, Now That's What I Call Music era hits.
   - UK Eurovision entries, Mercury Prize winners.
@@ -360,7 +361,6 @@ Not used yet. Check every fact before use; some memberships change.
   - Monopoly-board London (OLD KENT ROAD, MAYFAIR).
   - Welsh hills, funny UK place names, UK airports.
   - DLR and Elizabeth line stops, castles, Peak District villages.
-  - European football teams.
 - **Food and drink:**
   - Greggs menu, crisp flavours, Pot Noodle flavours.
   - Quality Street (GREEN TRIANGLE, PURPLE ONE, TOFFEE PENNY) and Celebrations.

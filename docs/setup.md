@@ -81,8 +81,19 @@ From launch day on, the list is **append-only**, like the answer list:
   if one does (today's and tomorrow's puzzles are protected too).
 - Never change `SORTED_LAUNCH`: it would renumber every puzzle. Until the
   first deploy, the same job runs `--sorted-first`, which fails if
-  `SORTED_LAUNCH` is before today. If the merge slips past the launch day,
-  move it to the day you merge.
+  `SORTED_LAUNCH` is before today (UK time), so a late merge can't skip
+  puzzles.
+- **Merge Sorted on its launch day.** If that slips, move `SORTED_LAUNCH` to
+  the new day *before* merging, and re-run the pull request's checks on that
+  day (they run once and don't re-run by themselves). Update what depends on
+  the date too: the calendar test in `tests/sorted-state.test.mjs`, the
+  dates in this file and `docs/sorted-puzzle-guide.md`, and notes that name a
+  day (#5 Christmas Day, #11 New Year's Eve).
+- If a late merge has already landed, the push run fails and nothing
+  deploys, but `SORTED_LAUNCH` can no longer change in a new commit. Revert
+  the merge on `main` instead (that revert's own run also fails, because
+  the puzzle file is gone; nothing deploys), then merge again with the new
+  date.
 - To add a batch, append to the end of `PUZZLES`, then run `make test`, which
   checks each puzzle's shape, tile lengths, repeats and the balance of
   topics, and `make puzzles FROM=<first> TO=<last>` to read the new puzzles
