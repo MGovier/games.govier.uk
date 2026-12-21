@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Puzzles: light and dark</title>
+<style>
+@font-face { font-family: "Bricolage"; src: url(bricolage-grotesque.woff2) format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Atkinson"; src: url(atkinson-hyperlegible-next.woff2) format("woff2"); font-weight: 200 800; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { font-family: "Atkinson", system-ui, sans-serif; transition: color .3s; }
+h1, h2, h3, h4 { font-family: "Bricolage"; margin: 0; }
+
+.top { display: flex; align-items: center; justify-content: space-between; max-width: 1060px; margin: 0 auto; padding: 22px 24px 0; }
+.top p { margin: 0; font-size: 14px; opacity: .75; max-width: 640px; }
+.toggle { width: 52px; height: 52px; display: grid; place-items: center; cursor: pointer; font-size: 24px; border: 0; background: none; color: inherit; }
+.toggle svg { width: 30px; height: 30px; transition: transform .6s cubic-bezier(.3,1.6,.5,1); }
+
+.screens { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1060px; margin: 0 auto; padding: 18px 24px 48px; }
+@media (max-width: 900px) { .screens { grid-template-columns: 1fr; max-width: 480px; } }
+.screen { position: relative; overflow: hidden; padding: 26px 22px; min-height: 690px; }
+.cap { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; opacity: .55; margin-bottom: 14px; }
+.screen > *:not(.fx):not(.sky) { position: relative; }
+
+/* homepage */
+.brand { font-size: 34px; font-weight: 800; line-height: 1; }
+.date { margin: 6px 0 4px; opacity: .7; }
+.streak { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; font-size: 14px; padding: 5px 12px; margin: 6px 0 22px; }
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card { position: relative; padding: 16px 14px 14px; cursor: pointer; min-height: 150px; transition: transform .3s cubic-bezier(.3,1.6,.5,1), box-shadow .3s; }
+.card h4 { font-size: 18px; margin: 10px 0 3px; }
+.card p { margin: 0; font-size: 13px; opacity: .75; }
+.card .status { font-size: 13px; font-weight: 700; margin-top: 10px; }
+.mini { display: flex; gap: 3px; }
+.mini i { width: 15px; height: 15px; display: block; border-radius: 3px; }
+.badge { position: absolute; top: -11px; right: -11px; width: 38px; height: 38px; }
+.badge svg { width: 100%; height: 100%; overflow: visible; }
+.soon { opacity: .5; pointer-events: none; }
+
+/* game */
+.ghead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.ghead h2 { font-size: 24px; }
+.ghead span { font-size: 14px; opacity: .7; }
+.board { display: grid; gap: 7px; justify-content: center; margin-bottom: 20px; perspective: 600px; }
+.row { display: grid; grid-template-columns: repeat(5, 54px); gap: 7px; }
+.tile { width: 54px; height: 54px; display: grid; place-items: center; font-family: "Bricolage"; font-size: 28px; font-weight: 800; transform-style: preserve-3d; }
+.kb { display: grid; gap: 6px; }
+.kr { display: flex; gap: 5px; justify-content: center; }
+.key { flex: 0 0 34px; height: 46px; display: grid; place-items: center; font-weight: 700; font-size: 14px; cursor: pointer; user-select: none; transition: transform .08s; }
+.key.wide { flex-basis: 56px; font-size: 12px; }
+.fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.fx span { position: absolute; display: block; }
+.sky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+/* ───── LIGHT: Sketchbook ───── */
+html.light body { background: #efe8d8; color: #2b2b2b; }
+.light .screen { background-color: #fbf6ea; background-image: radial-gradient(#e3d9c4 1.1px, transparent 1.2px); background-size: 18px 18px; border: 2.5px solid #2b2b2b; border-radius: 22px; box-shadow: 6px 6px 0 #2b2b2b; }
+.light .wob, .light .tile, .light .streak { border: 2.5px solid #2b2b2b; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; }
+.light .streak { background: #ffd0bf; box-shadow: 2px 2px 0 #2b2b2b; }
+.light .card { background: #fffdf7; box-shadow: 4px 4px 0 #2b2b2b; }
+.light .card:nth-child(1) { transform: rotate(-1.6deg); background: #fff5c9; }
+.light .card:nth-child(2) { transform: rotate(1.4deg); }
+.light .card:hover { transform: rotate(0) translateY(-4px) scale(1.03); box-shadow: 6px 9px 0 #2b2b2b; }
+.light .mini i { border: 1.5px solid #2b2b2b; background: #fffdf7; }
+.light .tile { background: #fffdf7; box-shadow: 3px 3px 0 #2b2b2b; color: #2b2b2b; }
+.light .key { background: #fffdf7; border: 2px solid #2b2b2b; border-radius: 12px 4px 10px 5px / 5px 10px 4px 12px; box-shadow: 2px 2px 0 #2b2b2b; color: #2b2b2b; }
+.light .key:active { transform: translate(2px, 2px); box-shadow: none; }
+.light .g { background: #8fd17f !important; }
+.light .y { background: #f7d154 !important; }
+.light .x { background: #cfc7b8 !important; }
+.light .ghead h2 { text-decoration: underline wavy #ff8a65 2px; text-underline-offset: 6px; }
+.light .sky, .dark .doodle { display: none; }
+.doodle { position: absolute; width: 44px; animation: spin 10s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ───── DARK: Starlight ───── */
+html.dark body { background: #070818; color: #eef0ff; }
+.dark .screen { background: radial-gradient(120% 90% at 50% 0%, #2a2f6e 0%, #14173d 55%, #0a0c24 100%); border-radius: 22px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 20px 60px rgba(0,0,0,.5); }
+.dark .brand { text-shadow: 0 0 22px rgba(170,180,255,.7); }
+.dark .streak { background: rgba(255,211,110,.12); color: #ffd36e; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,211,110,.4); }
+.dark .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 18px; }
+.dark .card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(160,200,255,.5), 0 0 28px rgba(140,170,255,.45); }
+.dark .mini i { background: rgba(255,255,255,.14); }
+.dark .tile { border: 1.5px solid rgba(255,255,255,.22); border-radius: 12px; background: rgba(255,255,255,.04); color: #fff; }
+.dark .tile.filled { border-color: rgba(200,210,255,.7); box-shadow: 0 0 12px rgba(160,180,255,.35); }
+.dark .key { background: rgba(255,255,255,.1); border-radius: 9px; color: #fff; }
+.dark .key:hover { background: rgba(255,255,255,.18); }
+.dark .key:active { transform: scale(.92); }
+.dark .g { background: #6ef0b4 !important; color: #0b2a1e !important; border-color: #6ef0b4 !important; box-shadow: 0 0 18px rgba(110,240,180,.7) !important; }
+.dark .y { background: #ffd36e !important; color: #3a2700 !important; border-color: #ffd36e !important; box-shadow: 0 0 18px rgba(255,211,110,.6) !important; }
+.dark .x { background: #3d4270 !important; border-color: #3d4270 !important; color: #b7bbe0 !important; box-shadow: none !important; }
+.twinkle { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: tw 3s ease-in-out infinite; }
+@keyframes tw { 0%,100% { opacity: .15; } 50% { opacity: 1; transform: scale(1.6); } }
+.moon { position: absolute; top: 22px; right: 24px; width: 40px; height: 40px; border-radius: 50%; box-shadow: inset -11px 4px 0 0 #ffe9b0; filter: drop-shadow(0 0 10px rgba(255,233,176,.6)); animation: bob 5s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(-8deg); } }
+
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <p>Follows your device's light or dark setting. Press the sun or moon to switch by hand and watch the change ripple out. Hover the cards, press the keys, and click the board to replay.</p>
+  <button class="toggle" aria-label="Switch theme"><svg viewBox="0 0 32 32"></svg></button>
+</div>
+
+<div class="screens">
+  <section class="screen" id="home">
+    <div class="sky"><div class="moon"></div></div>
+    <svg class="doodle" style="top:20px;right:22px" viewBox="0 0 50 50"><path d="M25 3 L30 19 L47 19 L33 29 L38 46 L25 36 L12 46 L17 29 L3 19 L20 19 Z" fill="#f7d154" stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <div class="cap">Homepage</div>
+    <h1 class="brand">Daily Puzzles</h1>
+    <div class="date">Monday 21 December</div>
+    <div class="streak wob">🔥 4-day streak</div>
+    <div class="games">
+      <div class="card wob" id="wcard"><div class="mini"><i class="g"></i><i class="y"></i><i class="x"></i><i class="g"></i><i class="g"></i></div><h4>Five Letters</h4><p>Guess the word in six tries</p><div class="status">Play today →</div><div class="badge"></div></div>
+      <div class="card wob soon"><div class="mini"><i></i><i></i><i></i><i></i><i></i></div><h4>Coming soon</h4><p>Another brain game</p></div>
+      <div class="card wob soon"><div class="mini"><i></i><i></i><i></i><i></i><i></i></div><h4>Coming soon</h4><p>Another brain game</p></div>
+    </div>
+  </section>
+
+  <section class="screen" id="game">
+    <div class="sky"></div>
+    <div class="cap">Five Letters</div>
+    <div class="ghead"><h2>Five Letters</h2><span>#1 · 21 Dec</span></div>
+    <div class="board"></div>
+    <div class="kb"></div>
+    <div class="fx"></div>
+  </section>
+</div>
+
+<script>
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rand = (a, b) => a + Math.random() * (b - a);
+const root = document.documentElement;
+const mq = matchMedia('(prefers-color-scheme: dark)');
+let mode = mq.matches ? 'dark' : 'light', solved = false;
+const SUN = '<circle cx="16" cy="16" r="6" fill="#f7d154" stroke="#2b2b2b" stroke-width="2.2"/>' + [0,45,90,135,180,225,270,315].map(a => `<line x1="16" y1="3" x2="16" y2="7" stroke="#2b2b2b" stroke-width="2.2" stroke-linecap="round" transform="rotate(${a} 16 16)"/>`).join('');
+const MOON = '<path d="M21 4a12 12 0 1 0 7 17A10 10 0 0 1 21 4z" fill="#ffe9b0" style="filter:drop-shadow(0 0 6px #ffe9b0)"/>';
+const toggleSvg = document.querySelector('.toggle svg');
+
+function applyMode() {
+  root.className = mode;
+  toggleSvg.innerHTML = mode === 'light' ? MOON.replace('#ffe9b0', '#2b2b2b').replace('#ffe9b0', '#2b2b2b') : SUN.replaceAll('#2b2b2b', '#ffe9b0');
+  drawBadge(solved);
+}
+document.querySelector('.toggle').addEventListener('click', e => {
+  const flip = () => { mode = mode === 'light' ? 'dark' : 'light'; applyMode(); };
+  toggleSvg.style.transform = `rotate(${(parseFloat(toggleSvg.dataset.r || 0) + 360)}deg)`; toggleSvg.dataset.r = parseFloat(toggleSvg.dataset.r || 0) + 360;
+  if (!document.startViewTransition) return flip();
+  const x = e.clientX, y = e.clientY, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(flip).ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 700, easing: 'cubic-bezier(.6,0,.3,1)', pseudoElement: '::view-transition-new(root)' }));
+});
+mq.addEventListener('change', () => { mode = mq.matches ? 'dark' : 'light'; applyMode(); });
+
+// stars for both screens
+document.querySelectorAll('.sky').forEach(sky => { for (let i = 0; i < 55; i++) { const d = document.createElement('div'); d.className = 'twinkle'; Object.assign(d.style, { left: rand(0, 100) + '%', top: rand(0, 100) + '%', animationDelay: rand(0, 3) + 's', animationDuration: rand(2, 5) + 's' }); sky.appendChild(d); } });
+
+// keyboard
+const kb = document.querySelector('.kb');
+kb.innerHTML = ['QWERTYUIOP', 'ASDFGHJKL', '⏎ZXCVBNM⌫'].map(r => `<div class="kr">${[...r].map(k => `<div class="key${'⏎⌫'.includes(k) ? ' wide' : ''}" data-k="${k}">${k === '⏎' ? 'ENTER' : k}</div>`).join('')}</div>`).join('');
+const key = k => kb.querySelector(`[data-k="${k}"]`);
+
+const A = {
+  light: {
+    type: [{ transform: 'scale(1.45) rotate(-10deg)', opacity: 0 }, { transform: 'scale(1) rotate(0)', opacity: 1 }], typeOpt: { duration: 240, easing: 'cubic-bezier(.2,1.7,.4,1)' },
+    flipA: i => [{ transform: 'rotateX(0)' }, { transform: `rotateX(90deg) rotate(${i % 2 ? 4 : -4}deg)` }],
+    flipB: i => [{ transform: `rotateX(-90deg) rotate(${i % 2 ? -4 : 4}deg)` }, { transform: 'rotateX(0)' }],
+    win: i => [{ transform: 'translateY(0) rotate(0)' }, { transform: `translateY(-18px) rotate(${i % 2 ? 8 : -8}deg)`, offset: .4 }, { transform: 'translateY(0) rotate(0)' }], winOpt: { duration: 520, easing: 'ease-in-out' },
+  },
+  dark: {
+    type: [{ opacity: 0, filter: 'blur(6px) brightness(2)', transform: 'scale(.85)' }, { opacity: 1, filter: 'blur(0) brightness(1)', transform: 'scale(1)' }], typeOpt: { duration: 380, easing: 'ease-out' },
+    flipA: () => [{ transform: 'rotateY(0)', filter: 'brightness(1)' }, { transform: 'rotateY(90deg)', filter: 'brightness(2.2)' }],
+    flipB: () => [{ transform: 'rotateY(-90deg)', filter: 'brightness(2.2)' }, { transform: 'rotateY(0)', filter: 'brightness(1)' }],
+    win: () => [{ transform: 'scale(1)', filter: 'brightness(1)' }, { transform: 'scale(1.14) translateY(-6px)', filter: 'brightness(1.5)', offset: .5 }, { transform: 'scale(1)', filter: 'brightness(1)' }], winOpt: { duration: 900, easing: 'ease-in-out' },
+  },
+};
+kb.querySelectorAll('.key').forEach(k => k.addEventListener('click', () => k.animate(A[mode].type, A[mode].typeOpt)));
+
+function drawBadge(on) {
+  const b = document.querySelector('#wcard .badge');
+  b.innerHTML = mode === 'light'
+    ? '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#8fd17f" stroke="#2b2b2b" stroke-width="2.5"/><path class="chk" d="M11 21 L18 27 L30 13" fill="none" stroke="#2b2b2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="' + (on ? 0 : 40) + '"/></svg>'
+    : '<svg viewBox="0 0 40 40"><path d="M20 3 L24.5 15 L37 15.5 L27 23.5 L30.5 36 L20 28.5 L9.5 36 L13 23.5 L3 15.5 L15.5 15 Z" fill="#ffd36e" style="filter:drop-shadow(0 0 8px #ffd36e)"/></svg>';
+  b.style.opacity = on ? 1 : 0;
+}
+
+function confetti() {
+  const panel = document.querySelector('#game'), fx = panel.querySelector('.fx');
+  const W = panel.clientWidth, H = panel.clientHeight;
+  const br = panel.querySelector('.board').getBoundingClientRect(), pr = panel.getBoundingClientRect();
+  const cx = br.left - pr.left + br.width / 2, cy = br.top - pr.top + br.height / 2;
+  if (mode === 'light') {
+    const cols = ['#ff8a65', '#f7d154', '#8fd17f', '#7cc4f2', '#c79bf2', '#fffdf7'];
+    for (let i = 0; i < 50; i++) {
+      const s = document.createElement('span');
+      Object.assign(s.style, { left: rand(0, W) + 'px', top: '-20px', width: rand(8, 16) + 'px', height: rand(6, 12) + 'px', background: cols[i % cols.length], border: '1.8px solid #2b2b2b', borderRadius: i % 3 ? '2px' : '50%' });
+      if (i % 5 === 0) Object.assign(s.style, { width: 0, height: 0, background: 'none', border: 'none', borderLeft: '7px solid transparent', borderRight: '7px solid transparent', borderBottom: `12px solid ${cols[i % cols.length]}` });
+      fx.appendChild(s);
+      const sway = rand(-60, 60);
+      s.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: `translate(${sway}px, ${H * .5}px) rotate(${rand(200, 500)}deg)`, offset: .5 }, { transform: `translate(${-sway}px, ${H + 40}px) rotate(${rand(500, 900)}deg)` }], { duration: rand(2200, 3400), delay: rand(0, 500), easing: 'cubic-bezier(.3,.2,.6,1)', fill: 'forwards' }).finished.then(() => s.remove());
+    }
+  } else {
+    const cols = ['#fff', '#ffd36e', '#a6b4ff', '#6ef0b4', '#e3c6ff'];
+    for (let i = 0; i < 36; i++) {
+      const s = document.createElement('span'); s.textContent = i % 4 ? '✦' : '·';
+      Object.assign(s.style, { left: cx + rand(-160, 160) + 'px', top: cy + rand(-20, 80) + 'px', color: cols[i % cols.length], fontSize: rand(10, 24) + 'px', textShadow: '0 0 10px currentColor' });
+      fx.appendChild(s);
+      s.animate([{ transform: 'translateY(0) scale(0)', opacity: 0 }, { transform: 'translateY(-40px) scale(1.2)', opacity: 1, offset: .2 }, { transform: 'translateY(-110px) scale(.6)', opacity: .9, offset: .7 }, { transform: 'translateY(-180px) scale(0)', opacity: 0 }], { duration: rand(1600, 2600), delay: rand(0, 600), easing: 'ease-out', fill: 'forwards' }).finished.then(() => s.remove());
+    }
+    const sh = document.createElement('span');
+    Object.assign(sh.style, { left: '-120px', top: '70px', width: '120px', height: '2px', background: 'linear-gradient(90deg, transparent, #fff)', boxShadow: '0 0 8px #fff' });
+    fx.appendChild(sh);
+    sh.animate([{ transform: 'rotate(18deg) translateX(0)', opacity: 1 }, { transform: `rotate(18deg) translateX(${W + 260}px)`, opacity: 0 }], { duration: 1100, delay: 300, easing: 'ease-in', fill: 'forwards' }).finished.then(() => sh.remove());
+  }
+}
+
+const board = document.querySelector('.board');
+board.innerHTML = Array(6).fill(`<div class="row">${'<div class="tile"></div>'.repeat(5)}</div>`).join('');
+const rows = board.querySelectorAll('.row');
+const GUESSES = [['CRANE', 'xyyxx'], ['SPARK', 'ggggg']];
+let run = 0;
+
+async function play() {
+  const id = ++run, ok = () => id === run;
+  const card = document.querySelector('#wcard'), status = card.querySelector('.status');
+  solved = false; status.textContent = 'Play today →'; drawBadge(false);
+  board.querySelectorAll('.tile').forEach(t => { t.className = 'tile'; t.textContent = ''; });
+  kb.querySelectorAll('.key').forEach(k => k.classList.remove('g', 'y', 'x'));
+  await sleep(500);
+  for (const [word, st] of GUESSES) {
+    const tiles = rows[GUESSES.findIndex(g => g[0] === word)].querySelectorAll('.tile');
+    for (let i = 0; i < 5; i++) {
+      if (!ok()) return;
+      const a = A[mode];
+      tiles[i].textContent = word[i]; tiles[i].classList.add('filled');
+      tiles[i].animate(a.type, a.typeOpt);
+      key(word[i]).animate(a.type, a.typeOpt);
+      await sleep(220);
+    }
+    await sleep(320);
+    for (let i = 0; i < 5; i++) {
+      if (!ok()) return;
+      const el = tiles[i], a = A[mode];
+      (async () => {
+        await el.animate(a.flipA(i), { duration: 240, easing: 'ease-in' }).finished;
+        el.classList.add(st[i]);
+        const k = key(word[i]); if (!k.classList.contains('g')) { k.classList.remove('y', 'x'); k.classList.add(st[i]); }
+        el.animate(a.flipB(i), { duration: 260, easing: 'ease-out' });
+      })();
+      await sleep(260);
+    }
+    await sleep(700);
+  }
+  if (!ok()) return;
+  const tiles = rows[1].querySelectorAll('.tile'), a = A[mode];
+  tiles.forEach((el, i) => el.animate(a.win(i), { ...a.winOpt, delay: i * 100 }));
+  confetti();
+  await sleep(500);
+  status.textContent = 'Solved in 2 🎉';
+  solved = true; drawBadge(true);
+  const b = card.querySelector('.badge');
+  b.animate([{ transform: 'scale(0) rotate(-40deg)' }, { transform: 'scale(1.3) rotate(10deg)' }, { transform: 'scale(1) rotate(0)' }], { duration: 550, easing: 'ease-out' });
+  const chk = b.querySelector('.chk');
+  if (chk) chk.animate([{ strokeDashoffset: 40 }, { strokeDashoffset: 0 }], { duration: 400, delay: 250, fill: 'backwards' });
+  if (mode === 'dark') card.animate([{ boxShadow: '0 0 0 rgba(255,211,110,0)' }, { boxShadow: '0 0 34px rgba(255,211,110,.7)' }, { boxShadow: '0 0 0 rgba(255,211,110,0)' }], { duration: 1400 });
+}
+board.addEventListener('click', play);
+applyMode();
+play();
+</script>
+</body>
+</html>
