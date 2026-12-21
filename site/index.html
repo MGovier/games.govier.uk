@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Daily Puzzles</title>
+  <meta name="description" content="A few small brain games, a new puzzle every day.">
+  <meta property="og:title" content="Daily Puzzles">
+  <meta property="og:description" content="A few small brain games, a new puzzle every day.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://games.govier.uk/">
+  <meta property="og:image" content="https://games.govier.uk/og.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/shared/theme-init.js"></script>
+  <link rel="preload" href="/shared/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/home.css">
+  <script type="module" src="/home.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="fx" aria-hidden="true"></div>
+  <main class="page home">
+    <div class="topbar">
+      <span></span>
+      <button class="icon-button toggle" type="button" aria-label="Switch theme">
+        <span class="toggle-icons" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 32 32"><path d="M21 4a12 12 0 1 0 7 17A10 10 0 0 1 21 4z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><line x1="16" y1="25.5" x2="16" y2="29.5"/><line x1="2.5" y1="16" x2="6.5" y2="16"/><line x1="25.5" y1="16" x2="29.5" y2="16"/><line x1="6.5" y1="6.5" x2="9.3" y2="9.3"/><line x1="22.7" y1="22.7" x2="25.5" y2="25.5"/><line x1="6.5" y1="25.5" x2="9.3" y2="22.7"/><line x1="22.7" y1="9.3" x2="25.5" y2="6.5"/></svg>
+        </span>
+      </button>
+    </div>
+    <svg class="doodle" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 3 L30 19 L47 19 L33 29 L38 46 L25 36 L12 46 L17 29 L3 19 L20 19 Z"/></svg>
+    <h1>Daily Puzzles</h1>
+    <p class="date" id="date"></p>
+    <p class="pill" id="streak" hidden></p>
+    <div class="games" id="games"></div>
+    <noscript><p>Daily Puzzles needs JavaScript to run the games.</p></noscript>
+  </main>
+</body>
+</html>

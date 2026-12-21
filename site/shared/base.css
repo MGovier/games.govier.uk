@@ -19,6 +19,8 @@
 
 html { -webkit-text-size-adjust: 100%; }
 
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -106,7 +108,7 @@ button { font: inherit; color: inherit; }
 
 .twinkle { position: absolute; width: 2px; height: 2px; border-radius: 50%; }
 
-.moon { position: absolute; top: 26px; right: max(26px, calc(50% - 300px)); width: 40px; height: 40px; border-radius: 50%; }
+.moon { position: absolute; top: 92px; right: max(30px, calc(50% - 250px)); width: 40px; height: 40px; border-radius: 50%; }
 
 .doodle { position: absolute; width: 44px; height: 44px; pointer-events: none; }
 
