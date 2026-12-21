@@ -10,6 +10,10 @@ test('the launch date is a date', () => {
   assert.match(SORTED_LAUNCH, /^\d{4}-\d{2}-\d{2}$/);
 });
 
+test('the first batch has at least 90 puzzles', () => {
+  assert.ok(PUZZLES.length >= 90, `only ${PUZZLES.length} puzzles`);
+});
+
 test('every puzzle has four groups of four, levels 1 to 4 in order', () => {
   PUZZLES.forEach((p, i) => {
     assert.equal(p.groups.length, 4, label(i));

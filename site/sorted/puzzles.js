@@ -482,7 +482,7 @@ export const PUZZLES = [
       { level: 3, field: 'games', theme: 'Street Fighter', tiles: ['RYU', 'BLANKA', 'ZANGIEF', 'GUILE'] },
       { level: 4, field: 'sport', theme: 'Class of \'92', tiles: ['SCHOLES', 'NEVILLE', 'BUTT', 'GIGGS'] },
     ],
-    notes: 'GIGGS is a UK rapper too (five on the board), but the Class of \'92 needs Ryan. DAVE is also a TV channel; GUILE a word for cunning.',
+    notes: 'GIGGS is a UK rapper too (five on the board), but the Class of \'92 needs Ryan. KSI raps too, but the YouTubers need him. DAVE is also a TV channel; GUILE a word for cunning.',
   },
   // #48
   {
@@ -499,10 +499,10 @@ export const PUZZLES = [
     groups: [
       { level: 1, field: 'food', theme: 'Ice lollies', tiles: ['FAB', 'CALIPPO', 'SOLERO', 'FEAST'] },
       { level: 2, field: 'games', theme: 'Kids\' action games', tiles: ['OPERATION', 'MOUSETRAP', 'BUCKAROO', 'TWISTER'] },
-      { level: 3, field: 'tv', theme: 'Thunderbirds', tiles: ['SCOTT', 'VIRGIL', 'BRAINS', 'LADY PENELOPE'] },
+      { level: 3, field: 'nature', theme: 'Birds of prey', tiles: ['KESTREL', 'HARRIER', 'OSPREY', 'BUZZARD'] },
       { level: 4, field: 'other', theme: 'Champagne bottle sizes', tiles: ['JEROBOAM', 'METHUSELAH', 'BALTHAZAR', 'MAGNUM'] },
     ],
-    notes: 'TWISTER and MAGNUM are ice lollies too (six on the board), but the games and the bottles each need theirs. BRAINS sounds like a quiz word.',
+    notes: 'TWISTER and MAGNUM are ice lollies too (six on the board), but the games and the bottles each need theirs. HARRIER and OSPREY are military aircraft too.',
   },
   // #50
   {
@@ -519,10 +519,10 @@ export const PUZZLES = [
     groups: [
       { level: 1, field: 'nature', theme: 'Male animals', tiles: ['BOAR', 'STAG', 'GANDER', 'COB'] },
       { level: 2, field: 'tech', theme: 'Inside a PC', tiles: ['CPU', 'GPU', 'SSD', 'RAM'] },
-      { level: 3, field: 'tv', theme: 'Line of Duty', tiles: ['AC-12', 'H', 'BENT COPPER', 'MOTHER OF GOD'] },
+      { level: 3, field: 'food', theme: 'Curries', tiles: ['KORMA', 'BALTI', 'JALFREZI', 'VINDALOO'] },
       { level: 4, field: 'music', theme: 'Canadian singers', tiles: ['BIEBER', 'SHANIA', 'ALANIS', 'DRAKE'] },
     ],
-    notes: 'RAM and DRAKE are male animals too (six on the board), but the PC and the Canadians each need theirs.',
+    notes: 'RAM and DRAKE are male animals too (six on the board), but the PC and the Canadians each need theirs. VINDALOO is also a football song.',
   },
   // #52
   {
@@ -530,7 +530,7 @@ export const PUZZLES = [
       { level: 1, field: 'games', theme: 'Arcade games', tiles: ['PAC-MAN', 'FROGGER', 'GALAGA', 'ASTEROIDS'] },
       { level: 2, field: 'other', theme: 'Shakespeare plays', tiles: ['MACBETH', 'OTHELLO', 'CORIOLANUS', 'KING LEAR'] },
       { level: 3, field: 'places', theme: 'Settlements', tiles: ['VILLAGE', 'TOWN', 'CITY', 'HAMLET'] },
-      { level: 4, field: 'tech', theme: 'Land Rover models', tiles: ['DISCOVERY', 'EVOQUE', 'VELAR', 'DEFENDER'] },
+      { level: 4, field: 'tech', theme: 'Land Rovers', tiles: ['DISCOVERY', 'EVOQUE', 'VELAR', 'DEFENDER'] },
     ],
     notes: 'DEFENDER is an arcade game and HAMLET a Shakespeare play, but those groups have four, so the Land Rovers and settlements need them. OTHELLO is a board game.',
   },
@@ -567,7 +567,7 @@ export const PUZZLES = [
   // #56
   {
     groups: [
-      { level: 1, field: 'tv', theme: 'Panel shows', tiles: ['QI', 'WILTY', 'TASKMASTER', '8 OUT OF 10 CATS'] },
+      { level: 1, field: 'tv', theme: 'Comedy game shows', tiles: ['QI', 'WILTY', 'TASKMASTER', '8 OUT OF 10 CATS'] },
       { level: 2, field: 'other', theme: 'Peter Pan characters', tiles: ['SMEE', 'WENDY', 'TINKER BELL', 'NANA'] },
       { level: 3, field: 'sport', theme: 'Boxing punches', tiles: ['JAB', 'UPPERCUT', 'CROSS', 'HOOK'] },
       { level: 4, field: 'internet', theme: 'Wordle spin-offs', tiles: ['QUORDLE', 'HEARDLE', 'NERDLE', 'WORLDLE'] },
@@ -578,7 +578,7 @@ export const PUZZLES = [
   {
     groups: [
       { level: 1, field: 'food', theme: 'Cheeseboard', tiles: ['CHUTNEY', 'GRAPES', 'CELERY', 'CRACKERS'] },
-      { level: 2, field: 'places', theme: 'Tube stations', tiles: ['CHALK FARM', 'MILE END', 'PIMLICO', 'WAPPING'] },
+      { level: 2, field: 'places', theme: 'Tube stations', tiles: ['CHALK FARM', 'MILE END', 'PIMLICO', 'MOORGATE'] },
       { level: 3, field: 'music', theme: 'Madness songs', tiles: ['OUR HOUSE', 'BAGGY TROUSERS', 'ONE STEP BEYOND', 'HOUSE OF FUN'] },
       { level: 4, field: 'wordplay', theme: 'Mad', tiles: ['BONKERS', 'LOOPY', 'POTTY', 'BARKING'] },
     ],
@@ -587,7 +587,7 @@ export const PUZZLES = [
   // #58
   {
     groups: [
-      { level: 1, field: 'nature', theme: 'Rocks', tiles: ['GRANITE', 'BASALT', 'SLATE', 'MARBLE'] },
+      { level: 1, field: 'nature', theme: 'Rocks', tiles: ['PUMICE', 'SLATE', 'MARBLE', 'SHALE'] },
       { level: 2, field: 'internet', theme: 'Twitter terms', tiles: ['FAIL WHALE', 'BLUE TICK', 'HASHTAG', 'RETWEET'] },
       { level: 3, field: 'places', theme: 'Welsh towns', tiles: ['BANGOR', 'TENBY', 'CONWY', 'FLINT'] },
       { level: 4, field: 'games', theme: 'Minecraft blocks', tiles: ['REDSTONE', 'GLOWSTONE', 'OBSIDIAN', 'BEDROCK'] },
@@ -607,12 +607,12 @@ export const PUZZLES = [
   // #60
   {
     groups: [
-      { level: 1, field: 'food', theme: 'Chocolate biscuits', tiles: ['BLUE RIBAND', 'BREAKAWAY', 'TAXI', 'CLUB'] },
+      { level: 1, field: 'food', theme: 'Chocolate biscuits', tiles: ['BLUE RIBAND', 'BREAKAWAY', 'TAXI', 'PENGUIN'] },
       { level: 2, field: 'games', theme: 'Playing cards', tiles: ['ACE', 'JACK', 'KING', 'JOKER'] },
       { level: 3, field: 'internet', theme: 'Cryptocurrencies', tiles: ['BITCOIN', 'ETHEREUM', 'DOGECOIN', 'SOLANA'] },
-      { level: 4, field: 'tv', theme: 'Batman villains', tiles: ['RIDDLER', 'BANE', 'CATWOMAN', 'PENGUIN'] },
+      { level: 4, field: 'tv', theme: 'Batman villains', tiles: ['RIDDLER', 'BANE', 'CATWOMAN', 'SCARECROW'] },
     ],
-    notes: 'JOKER is a Batman villain and PENGUIN a chocolate biscuit, but the cards need JOKER, so Batman needs PENGUIN, so the biscuits need CLUB (also a card suit).',
+    notes: 'JOKER and PENGUIN are Batman villains too (six on the board), but the cards need JOKER and the biscuits need PENGUIN.',
   },
   // #61
   {
@@ -647,7 +647,7 @@ export const PUZZLES = [
   // #64
   {
     groups: [
-      { level: 1, field: 'nature', theme: 'African animals', tiles: ['HIPPO', 'GIRAFFE', 'MEERKAT', 'ZEBRA'] },
+      { level: 1, field: 'nature', theme: 'African mammals', tiles: ['HIPPO', 'GIRAFFE', 'MEERKAT', 'ZEBRA'] },
       { level: 2, field: 'tech', theme: 'Voice assistants', tiles: ['SIRI', 'ALEXA', 'BIXBY', 'CORTANA'] },
       { level: 3, field: 'games', theme: 'Halo', tiles: ['MASTER CHIEF', 'ARBITER', 'SPARTAN', 'WARTHOG'] },
       { level: 4, field: 'wordplay', theme: 'Pedestrian crossings', tiles: ['PELICAN', 'PUFFIN', 'TOUCAN', 'PEGASUS'] },
@@ -660,7 +660,7 @@ export const PUZZLES = [
       { level: 1, field: 'tv', theme: 'Friends', tiles: ['RACHEL', 'MONICA', 'PHOEBE', 'CHANDLER'] },
       { level: 2, field: 'nature', theme: 'Baby animals', tiles: ['CUB', 'FOAL', 'CYGNET', 'JOEY'] },
       { level: 3, field: 'music', theme: 'Motown acts', tiles: ['SUPREMES', 'FOUR TOPS', 'COMMODORES', 'MIRACLES'] },
-      { level: 4, field: 'internet', theme: 'Dead social networks', tiles: ['VINE', 'BEBO', 'MYSPACE', 'FRIENDS REUNITED'] },
+      { level: 4, field: 'internet', theme: 'Old social networks', tiles: ['VINE', 'BEBO', 'MYSPACE', 'FRIENDS REUNITED'] },
     ],
     notes: 'JOEY is in Friends too (five on the board), but the baby animals need him. FRIENDS REUNITED sounds like the show; VINE is a plant.',
   },
@@ -678,11 +678,11 @@ export const PUZZLES = [
   {
     groups: [
       { level: 1, field: 'games', theme: 'Sonic characters', tiles: ['SONIC', 'KNUCKLES', 'ROBOTNIK', 'TAILS'] },
-      { level: 2, field: 'nature', theme: 'Foxes', tiles: ['ARCTIC', 'FENNEC', 'RED', 'SILVER'] },
+      { level: 2, field: 'nature', theme: 'Kinds of fox', tiles: ['ARCTIC', 'FENNEC', 'RED', 'GREY'] },
       { level: 3, field: 'music', theme: 'Amy Winehouse songs', tiles: ['REHAB', 'VALERIE', 'BACK TO BLACK', 'STRONGER THAN ME'] },
       { level: 4, field: 'wordplay', theme: '___ boxing', tiles: ['KICK', 'THAI', 'CHESS', 'SHADOW'] },
     ],
-    notes: 'SHADOW is a Sonic character too (five on the board), but ___ boxing needs him. TAILS is a fox, but the foxes have four.',
+    notes: 'SHADOW is a Sonic character too (five on the board), but ___ boxing needs him. TAILS is a fox, but not a kind of fox, and Sonic needs him.',
   },
   // #68
   {
@@ -693,5 +693,225 @@ export const PUZZLES = [
       { level: 4, field: 'internet', theme: 'Elon Musk companies', tiles: ['SPACEX', 'NEURALINK', 'X', 'TESLA'] },
     ],
     notes: 'TESLA and HERTZ are units too (six on the board), but Musk and car hire need them. ENTERPRISE is a car hire firm too, but car hire has four.',
+  },
+  // #69
+  {
+    groups: [
+      { level: 1, field: 'places', theme: 'National parks', tiles: ['DARTMOOR', 'EXMOOR', 'NEW FOREST', 'CAIRNGORMS'] },
+      { level: 2, field: 'internet', theme: 'Emoji', tiles: ['FACEPALM', 'SHRUG', 'SKULL', 'EGGPLANT'] },
+      { level: 3, field: 'games', theme: 'Animal Crossing', tiles: ['TOM NOOK', 'ISABELLE', 'BLATHERS', 'CELESTE'] },
+      { level: 4, field: 'nature', theme: 'Has horns', tiles: ['VIKING', 'GOAT', 'DEVIL', 'UNICORN'] },
+    ],
+    notes: 'GOAT, DEVIL and UNICORN are all emoji too (seven on the board), but the emoji group already has four. VIKING horns are a myth, but the look is the point.',
+  },
+  // #70
+  {
+    groups: [
+      { level: 1, field: 'sport', theme: 'F1 circuits', tiles: ['MONZA', 'SPA', 'IMOLA', 'SUZUKA'] },
+      { level: 2, field: 'nature', theme: 'Trees', tiles: ['REDWOOD', 'BAOBAB', 'MONKEY PUZZLE', 'SEQUOIA'] },
+      { level: 3, field: 'places', theme: 'US national parks', tiles: ['ZION', 'DENALI', 'EVERGLADES', 'YOSEMITE'] },
+      { level: 4, field: 'tech', theme: 'macOS versions', tiles: ['MOJAVE', 'CATALINA', 'VENTURA', 'SONOMA'] },
+    ],
+    notes: 'SEQUOIA and YOSEMITE are macOS versions too, and SEQUOIA and REDWOOD are national parks, but macOS has four, so the parks need YOSEMITE and the trees need SEQUOIA and REDWOOD. SONOMA has a racetrack too, but the circuits are F1 ones.',
+  },
+  // #71
+  {
+    groups: [
+      { level: 1, field: 'nature', theme: 'Fingers', tiles: ['THUMB', 'INDEX', 'MIDDLE', 'LITTLE'] },
+      { level: 2, field: 'places', theme: 'Scottish rivers', tiles: ['TAY', 'SPEY', 'FORTH', 'TWEED'] },
+      { level: 3, field: 'internet', theme: '2000s online games', tiles: ['RUNESCAPE', 'HABBO', 'NEOPETS', 'CLUB PENGUIN'] },
+      { level: 4, field: 'games', theme: 'Pac-Man ghosts', tiles: ['BLINKY', 'INKY', 'PINKY', 'CLYDE'] },
+    ],
+    notes: 'PINKY is another name for the little finger and CLYDE a Scottish river, but the fingers and rivers have four each, and Pac-Man needs both.',
+  },
+  // #72
+  {
+    groups: [
+      { level: 1, field: 'food', theme: 'Sugars', tiles: ['CASTER', 'ICING', 'DEMERARA', 'MUSCOVADO'] },
+      { level: 2, field: 'wordplay', theme: 'Christmas', tiles: ['YULE', 'XMAS', 'YULETIDE', 'NOEL'] },
+      { level: 3, field: 'music', theme: 'Spice Girls\' first names', tiles: ['GERI', 'EMMA', 'VICTORIA', 'MEL'] },
+      { level: 4, field: 'tv', theme: 'Bake Off presenters', tiles: ['SANDI', 'MATT', 'ALISON', 'SUE'] },
+    ],
+    notes: 'NOEL and MEL have both presented Bake Off too (six on the board), but Christmas needs NOEL and the Spice Girls need MEL.',
+  },
+  // #73
+  {
+    groups: [
+      { level: 1, field: 'games', theme: 'Classic board games', tiles: ['DRAUGHTS', 'BACKGAMMON', 'LUDO', 'GO'] },
+      { level: 2, field: 'places', theme: 'Indonesian islands', tiles: ['BALI', 'SUMATRA', 'LOMBOK', 'JAVA'] },
+      { level: 3, field: 'wordplay', theme: 'Potions', tiles: ['TONIC', 'PHILTRE', 'BREW', 'ELIXIR'] },
+      { level: 4, field: 'tech', theme: 'Programming languages', tiles: ['KOTLIN', 'HASKELL', 'LUA', 'DART'] },
+    ],
+    notes: 'GO, JAVA and ELIXIR are all programming languages too (seven on the board), but the board games, islands and potions each need theirs.',
+  },
+  // #74
+  {
+    groups: [
+      { level: 1, field: 'music', theme: 'Bond themes', tiles: ['SKYFALL', 'GOLDFINGER', 'LIVE AND LET DIE', 'NO TIME TO DIE'] },
+      { level: 2, field: 'tv', theme: 'BBC spy dramas', tiles: ['SPOOKS', 'KILLING EVE', 'BODYGUARD', 'THE CAPTURE'] },
+      { level: 3, field: 'wordplay', theme: 'Ghosts', tiles: ['PHANTOM', 'WRAITH', 'SPOOK', 'SPECTRE'] },
+      { level: 4, field: 'games', theme: 'N64 games', tiles: ['BLAST CORPS', 'PILOTWINGS', 'WAVE RACE', 'GOLDENEYE'] },
+    ],
+    notes: 'SPECTRE is a Bond film and GOLDENEYE a Bond theme too, but the ghosts and N64 need them. SPOOK also means a spy, but the spy dramas have four.',
+  },
+  // #75
+  {
+    groups: [
+      { level: 1, field: 'nature', theme: 'Birds', tiles: ['JAY', 'ROOK', 'FINCH', 'WREN'] },
+      { level: 2, field: 'wordplay', theme: 'Yorkshire ___', tiles: ['PUDDING', 'TERRIER', 'TEA', 'DALES'] },
+      { level: 3, field: 'tech', theme: 'App banks', tiles: ['MONZO', 'REVOLUT', 'CHASE', 'STARLING'] },
+      { level: 4, field: 'places', theme: 'Yorkshire towns', tiles: ['SKIPTON', 'BARNSLEY', 'WAKEFIELD', 'HALIFAX'] },
+    ],
+    notes: 'STARLING is a bird too (five on the board), but the app banks need it. HALIFAX is a bank, but the app banks have four. ROOK is a chess piece.',
+  },
+  // #76
+  {
+    groups: [
+      { level: 1, field: 'tv', theme: 'Peaky Blinders', tiles: ['TOMMY', 'ARTHUR', 'POLLY', 'GRACE'] },
+      { level: 2, field: 'tech', theme: 'Farm machinery', tiles: ['COMBINE', 'TRACTOR', 'BALER', 'REAPER'] },
+      { level: 3, field: 'games', theme: 'Overwatch heroes', tiles: ['TRACER', 'GENJI', 'ZARYA', 'JUNKRAT'] },
+      { level: 4, field: 'wordplay', theme: 'Forgiveness', tiles: ['CLEMENCY', 'LENIENCY', 'PARDON', 'MERCY'] },
+    ],
+    notes: 'MERCY and REAPER are Overwatch heroes too (six on the board), but forgiveness and the farm need them. GRACE fits forgiveness, but Peaky Blinders needs her.',
+  },
+  // #77
+  {
+    groups: [
+      { level: 1, field: 'food', theme: 'Beers', tiles: ['LAGER', 'STOUT', 'PORTER', 'BITTER'] },
+      { level: 2, field: 'music', theme: 'Blur songs', tiles: ['SONG 2', 'PARKLIFE', 'COUNTRY HOUSE', 'BEETLEBUM'] },
+      { level: 3, field: 'internet', theme: 'Email', tiles: ['SUBJECT', 'INBOX', 'BCC', 'DRAFT'] },
+      { level: 4, field: 'tv', theme: 'Monty Python sketches', tiles: ['DEAD PARROT', 'SILLY WALKS', 'LUMBERJACK', 'SPAM'] },
+    ],
+    notes: 'SPAM belongs in an inbox and DRAFT is a beer, but the beers have four and Monty Python needs SPAM, so email needs DRAFT.',
+  },
+  // #78
+  {
+    groups: [
+      { level: 1, field: 'food', theme: 'Full English', tiles: ['EGGS', 'TOAST', 'HASH BROWN', 'BACON'] },
+      { level: 2, field: 'places', theme: 'Lancashire towns', tiles: ['BURNLEY', 'BLACKBURN', 'PRESTON', 'CHORLEY'] },
+      { level: 3, field: 'other', theme: 'British painters', tiles: ['HOCKNEY', 'TURNER', 'CONSTABLE', 'FREUD'] },
+      { level: 4, field: 'tech', theme: 'Computing pioneers', tiles: ['TURING', 'LOVELACE', 'BABBAGE', 'HOPPER'] },
+    ],
+    notes: 'BACON is a British painter too, and HOPPER a painter, but the breakfast needs BACON and the pioneers need Grace Hopper. CONSTABLE is a police rank; FREUD a psychologist.',
+  },
+  // #79
+  {
+    groups: [
+      { level: 1, field: 'wordplay', theme: '___ scheme', tiles: ['PONZI', 'COLOUR', 'RHYME', 'PYRAMID'] },
+      { level: 2, field: 'games', theme: 'RPG armour', tiles: ['HELM', 'GREAVES', 'CHAINMAIL', 'GAUNTLET'] },
+      { level: 3, field: 'music', theme: 'Pink Floyd albums', tiles: ['ANIMALS', 'MEDDLE', 'UMMAGUMMA', 'THE WALL'] },
+      { level: 4, field: 'tv', theme: 'Original Gladiators events', tiles: ['HANG TOUGH', 'DUEL', 'ELIMINATOR', 'POWERBALL'] },
+    ],
+    notes: 'PYRAMID, GAUNTLET and THE WALL were all Gladiators events too (seven on the board), but the schemes, armour and Pink Floyd each need theirs.',
+  },
+  // #80
+  {
+    groups: [
+      { level: 1, field: 'internet', theme: 'Text abbreviations', tiles: ['FOMO', 'YOLO', 'BRB', 'NGL'] },
+      { level: 2, field: 'places', theme: 'Scottish lochs', tiles: ['NESS', 'LOMOND', 'KATRINE', 'AWE'] },
+      { level: 3, field: 'nature', theme: 'Cloud types', tiles: ['CUMULUS', 'CIRRUS', 'STRATUS', 'LENTICULAR'] },
+      { level: 4, field: 'tv', theme: 'Harry Potter broomsticks', tiles: ['FIREBOLT', 'CLEANSWEEP', 'COMET', 'NIMBUS'] },
+    ],
+    notes: 'NIMBUS is a cloud too (five on the board), but the broomsticks need it. AWE is a feeling; NESS sounds like a monster.',
+  },
+  // #81
+  {
+    groups: [
+      { level: 1, field: 'other', theme: 'Greek letters', tiles: ['GAMMA', 'OMEGA', 'EPSILON', 'DELTA'] },
+      { level: 2, field: 'tech', theme: 'Software release channels', tiles: ['NIGHTLY', 'CANARY', 'STABLE', 'LTS'] },
+      { level: 3, field: 'games', theme: 'Half-Life', tiles: ['CROWBAR', 'HEADCRAB', 'BLACK MESA', 'LAMBDA'] },
+      { level: 4, field: 'internet', theme: 'Internet "male" types', tiles: ['CHAD', 'ALPHA', 'BETA', 'SIGMA'] },
+    ],
+    notes: 'ALPHA, BETA, SIGMA and LAMBDA are Greek letters too (eight on the board), and BETA is a release channel, but Half-Life needs LAMBDA and the internet types need the other three. CANARY is a bird; STABLE a horse\'s home.',
+  },
+  // #82
+  {
+    groups: [
+      { level: 1, field: 'food', theme: 'Teatime bakes', tiles: ['CRUMPET', 'CROISSANT', 'SCONE', 'MUFFIN'] },
+      { level: 2, field: 'places', theme: 'Essex towns', tiles: ['BASILDON', 'CHELMSFORD', 'COLCHESTER', 'HARLOW'] },
+      { level: 3, field: 'wordplay', theme: 'Bingo calls', tiles: ['LEGS ELEVEN', 'KELLY\'S EYE', 'TWO LITTLE DUCKS', 'CLICKETY CLICK'] },
+      { level: 4, field: 'tv', theme: 'Bluey', tiles: ['BLUEY', 'BANDIT', 'CHILLI', 'BINGO'] },
+    ],
+    notes: 'MUFFIN is in Bluey too (five on the board), but the bakes need her. BINGO looks as if it belongs with the bingo calls, but they have four. CHILLI looks like food.',
+  },
+  // #83
+  {
+    groups: [
+      { level: 1, field: 'nature', theme: 'Natural disasters', tiles: ['FLOOD', 'TSUNAMI', 'AVALANCHE', 'QUAKE'] },
+      { level: 2, field: 'games', theme: '90s PC games', tiles: ['DOOM', 'MYST', 'LEMMINGS', 'WORMS'] },
+      { level: 3, field: 'music', theme: 'Metal bands', tiles: ['SLAYER', 'MEGADETH', 'ANTHRAX', 'PANTERA'] },
+      { level: 4, field: 'internet', theme: 'Online verbs', tiles: ['LURK', 'TROLL', 'STAN', 'VIBE'] },
+    ],
+    notes: 'QUAKE is a 90s PC game too (five on the board), but the disasters need it. DOOM sounds like a disaster; ANTHRAX like one too; TROLL is a creature.',
+  },
+  // #84
+  {
+    groups: [
+      { level: 1, field: 'food', theme: 'Pies', tiles: ['SHEPHERD\'S', 'COTTAGE', 'FISH', 'STEAK AND KIDNEY'] },
+      { level: 2, field: 'wordplay', theme: 'Facial hair', tiles: ['GOATEE', 'MOUSTACHE', 'STUBBLE', 'BEARD'] },
+      { level: 3, field: 'tv', theme: 'Ted Lasso', tiles: ['KEELEY', 'REBECCA', 'NATE', 'ROY'] },
+      { level: 4, field: 'places', theme: 'London parks', tiles: ['HYDE', 'GREENWICH', 'HOLLAND', 'RICHMOND'] },
+    ],
+    notes: 'BEARD (the coach) and RICHMOND (the club) are from Ted Lasso too, but Ted Lasso has four, so they are facial hair and a park. HOLLAND sounds like a country.',
+  },
+  // #85
+  {
+    groups: [
+      { level: 1, field: 'internet', theme: 'Video call apps', tiles: ['ZOOM', 'SKYPE', 'TEAMS', 'FACETIME'] },
+      { level: 2, field: 'music', theme: 'Prodigy songs', tiles: ['POISON', 'BREATHE', 'OUT OF SPACE', 'VOODOO PEOPLE'] },
+      { level: 3, field: 'tech', theme: 'Amazon devices and services', tiles: ['ECHO', 'FIRE STICK', 'PRIME', 'RING'] },
+      { level: 4, field: 'wordplay', theme: 'Set alight', tiles: ['SPARK', 'IGNITE', 'TORCH', 'KINDLE'] },
+    ],
+    notes: 'KINDLE is an Amazon device too (five on the board), but "set alight" needs it. FIRE STICK sounds like a way to light one.',
+  },
+  // #86
+  {
+    groups: [
+      { level: 1, field: 'internet', theme: 'Streaming services', tiles: ['NETFLIX', 'MUBI', 'ITVX', 'NOW'] },
+      { level: 2, field: 'food', theme: 'Apples', tiles: ['GALA', 'BRAEBURN', 'BRAMLEY', 'GRANNY SMITH'] },
+      { level: 3, field: 'places', theme: 'Mountains', tiles: ['EVEREST', 'K2', 'BEN NEVIS', 'FUJI'] },
+      { level: 4, field: 'music', theme: 'Famous Brians', tiles: ['BLESSED', 'ENO', 'MAY', 'COX'] },
+    ],
+    notes: 'FUJI and COX are apples too (six on the board), but the mountains and the Brians need them. GALA sounds like an event.',
+  },
+  // #87
+  {
+    groups: [
+      { level: 1, field: 'tv', theme: 'Current affairs shows', tiles: ['NEWSNIGHT', 'QUESTION TIME', 'DISPATCHES', 'PANORAMA'] },
+      { level: 2, field: 'internet', theme: 'Reddit', tiles: ['SUBREDDIT', 'UPVOTE', 'KARMA', 'AMA'] },
+      { level: 3, field: 'wordplay', theme: 'Views', tiles: ['PROSPECT', 'SCENE', 'OUTLOOK', 'VISTA'] },
+      { level: 4, field: 'tech', theme: 'Windows versions', tiles: ['ME', 'XP', '95', '7'] },
+    ],
+    notes: 'PANORAMA is a view too and VISTA a Windows version, but the shows need PANORAMA, so the views need VISTA. OUTLOOK is Microsoft too.',
+  },
+  // #88
+  {
+    groups: [
+      { level: 1, field: 'nature', theme: 'Seabirds', tiles: ['GANNET', 'CORMORANT', 'KITTIWAKE', 'FULMAR'] },
+      { level: 2, field: 'places', theme: 'Northern Irish cities', tiles: ['BELFAST', 'DERRY', 'ARMAGH', 'NEWRY'] },
+      { level: 3, field: 'music', theme: 'Fleetwood Mac songs', tiles: ['DREAMS', 'RHIANNON', 'EVERYWHERE', 'THE CHAIN'] },
+      { level: 4, field: 'sport', theme: 'Golf scores', tiles: ['BIRDIE', 'EAGLE', 'CONDOR', 'ALBATROSS'] },
+    ],
+    notes: 'ALBATROSS is a seabird and a Fleetwood Mac hit too, but both of those groups have four, so it is a golf score.',
+  },
+  // #89
+  {
+    groups: [
+      { level: 1, field: 'food', theme: 'Spreads', tiles: ['MARMITE', 'NUTELLA', 'LEMON CURD', 'JAM'] },
+      { level: 2, field: 'tech', theme: 'Software licences', tiles: ['MIT', 'GPL', 'APACHE', 'BSD'] },
+      { level: 3, field: 'sport', theme: 'Cricket terms', tiles: ['OVER', 'LEG', 'DUCK', 'MAIDEN'] },
+      { level: 4, field: 'wordplay', theme: 'Last ___', tiles: ['SUPPER', 'RESORT', 'ORDERS', 'WILL'] },
+    ],
+    notes: 'LAST OVER and THE LAST LEG work too (six candidates), but cricket has only four, so Last ___ takes the rest. APACHE is a helicopter; JAM a band.',
+  },
+  // #90
+  {
+    groups: [
+      { level: 1, field: 'tv', theme: 'Famous bears', tiles: ['RUPERT', 'BALOO', 'YOGI', 'POOH'] },
+      { level: 2, field: 'games', theme: 'Nintendo series', tiles: ['METROID', 'PIKMIN', 'SPLATOON', 'KIRBY'] },
+      { level: 3, field: 'music', theme: 'ABBA songs', tiles: ['CHIQUITITA', 'DANCING QUEEN', 'SOS', 'WATERLOO'] },
+      { level: 4, field: 'places', theme: 'London termini', tiles: ['EUSTON', 'KING\'S CROSS', 'MARYLEBONE', 'PADDINGTON'] },
+    ],
+    notes: 'PADDINGTON is a famous bear too and WATERLOO a London terminus, but the bears have four and ABBA needs WATERLOO, so PADDINGTON is the station.',
   },
 ];
