@@ -99,6 +99,24 @@ From launch day on, the list is **append-only**, like the answer list:
   topics, and `make puzzles FROM=<first> TO=<last>` to read the new puzzles
   through with their dates.
 
+## One Line puzzles
+
+`site/one-line/puzzles.js` is One Line's schedule: puzzle *n* is entry *n*,
+counted from `ONE_LINE_LAUNCH` (2026-12-28) in the same file. It holds 1,000
+puzzles, so the last is played on 2029-09-22. To add more, run
+`make one-line COUNT=<how many in all>`; the puzzles already there are kept.
+
+The generator draws a random line, then numbers as few squares as leave it the
+only solution. It picks each day's level at random, and grades puzzles by
+solving them step by step (`grade` in `tools/one-line/solver.mjs`): the more
+"what if" steps it takes, the harder the puzzle. `BANDS` in
+`tools/one-line/generate.mjs` sets which grades count as Easy, Medium and Hard.
+
+The rules for [Sorted puzzles](#sorted-puzzles) apply here too: the list is
+append-only from launch day, and `ONE_LINE_LAUNCH` must not be before the day
+the game first merges. If that slips, change the date before merging, here and
+in the calendar test in `tests/one-line-state.test.mjs`.
+
 ## Updates
 
 Dependabot proposes updates to the GitHub Actions, Wrangler and the checker's

@@ -230,12 +230,13 @@ test('homeStatus covers the four states', () => {
   assert.equal(missed.label, `Missed: the word was ${answer.toUpperCase()}`);
 });
 
-test('the registry lists Five Letters then Sorted', () => {
+test('the registry lists the games in order', () => {
   assert.deepEqual(
     GAMES.map(g => ({ id: g.id, name: g.name, path: g.path })),
     [
       { id: 'five-letters', name: 'Five Letters', path: '/five-letters/' },
       { id: 'sorted', name: 'Sorted', path: '/sorted/' },
+      { id: 'one-line', name: 'One Line', path: '/one-line/' },
     ],
   );
   assert.equal(GAMES[0].status, homeStatus);

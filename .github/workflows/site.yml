@@ -54,6 +54,13 @@ jobs:
             echo "No Sorted puzzles in $PREVIOUS yet, so checking the launch date."
             make guard-sorted-first
           fi
+          if git cat-file -e FETCH_HEAD:site/one-line/puzzles.js 2>/dev/null; then
+            git show FETCH_HEAD:site/one-line/puzzles.js > "$RUNNER_TEMP/old-one-line.js"
+            make guard-one-line OLD_PUZZLES="$RUNNER_TEMP/old-one-line.js"
+          else
+            echo "No One Line puzzles in $PREVIOUS yet, so checking the launch date."
+            make guard-one-line-first
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
