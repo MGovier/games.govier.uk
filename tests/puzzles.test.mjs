@@ -76,3 +76,13 @@ test('no field except wordplay is in more than 40% of puzzles', () => {
     assert.ok(count <= Math.max(1, PUZZLES.length * 0.4), `${f}: ${count} of ${PUZZLES.length}`);
   }
 });
+
+import { formatPuzzle } from '../tools/puzzles/review.mjs';
+
+test('the review list shows a puzzle with its tiles and notes', () => {
+  const text = formatPuzzle(PUZZLES[0], 1, '2026-12-21');
+  assert.match(text, /^#1 · Monday 21 December 2026/);
+  assert.match(text, /TEMPLE · OVAL · MONUMENT · BANK/);
+  assert.match(text, /🟨 mild/);
+  assert.match(text, /Notes: /);
+});
