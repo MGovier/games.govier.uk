@@ -1,13 +1,15 @@
-// Fails if a change would alter a Five Letters puzzle that has been played,
-// or is about to be (today and tomorrow are protected, so a change checked
+// Fails if a change would alter a Five Letters or Sorted puzzle that has
+// been played, or is about to be (today and tomorrow are protected, so a change checked
 // today cannot slip into a puzzle that is live by the time it merges). CI
 // runs it on pull requests and on pushes to main, against the previous
 // version:
 //
 //   node tools/answers-guard.mjs <old answers.js> <new answers.js> <old day.js>
+//   node tools/answers-guard.mjs --sorted <old puzzles.js> <new puzzles.js>
 //
-// The launch date is read from the old day.js, so moving LAUNCH_DATE cannot
-// reopen the list. Before launch the list may change freely.
+// The launch date is read from the old version (day.js, or SORTED_LAUNCH in
+// the old puzzles.js), so moving it cannot reopen the list. Before launch the
+// list may change freely.
 
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -31,6 +33,22 @@ export function checkAnswers(oldList, newList, launch, today) {
   return problems;
 }
 
+/** Problems with replacing Sorted's `oldList` by `newList` on `today`; empty if none. */
+export function checkPuzzles(oldList, newList, launch, today) {
+  if (today < launch) return [];
+  const problems = [];
+  const played = Math.min(puzzleNumber(today, launch) + PROTECTED_AHEAD, oldList.length);
+  for (let i = 0; i < played; i++) {
+    if (JSON.stringify(newList[i]) !== JSON.stringify(oldList[i])) {
+      problems.push(`Sorted puzzle #${i + 1} has been played and cannot change.`);
+    }
+  }
+  if (newList.length < oldList.length) {
+    problems.push(`The Sorted list shrank from ${oldList.length} to ${newList.length} puzzles. It is append-only.`);
+  }
+  return problems;
+}
+
 /** Problems with moving the launch date from `oldLaunch` to `newLaunch`. */
 export function checkLaunch(oldLaunch, newLaunch, today) {
   if (today < oldLaunch || oldLaunch === newLaunch) return [];
@@ -42,17 +60,32 @@ async function load(path, name) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const [oldPath, newPath, oldDayPath] = process.argv.slice(2);
-  if (!oldPath || !newPath || !oldDayPath) {
-    console.error('Usage: node tools/answers-guard.mjs <old answers.js> <new answers.js> <old day.js>');
-    process.exit(2);
-  }
+  const args = process.argv.slice(2);
   const today = ukDate(new Date());
-  const oldLaunch = await load(oldDayPath, 'LAUNCH_DATE');
-  const problems = [
-    ...checkLaunch(oldLaunch, LAUNCH_DATE, today),
-    ...checkAnswers(await load(oldPath, 'ANSWERS'), await load(newPath, 'ANSWERS'), oldLaunch, today),
-  ];
+  let problems;
+  if (args[0] === '--sorted') {
+    const [oldPath, newPath] = args.slice(1);
+    if (!oldPath || !newPath) {
+      console.error('Usage: node tools/answers-guard.mjs --sorted <old puzzles.js> <new puzzles.js>');
+      process.exit(2);
+    }
+    const oldLaunch = await load(oldPath, 'SORTED_LAUNCH');
+    problems = [
+      ...checkLaunch(oldLaunch, await load(newPath, 'SORTED_LAUNCH'), today).map(p => `Sorted: ${p.replace('LAUNCH_DATE', 'SORTED_LAUNCH')}`),
+      ...checkPuzzles(await load(oldPath, 'PUZZLES'), await load(newPath, 'PUZZLES'), oldLaunch, today),
+    ];
+  } else {
+    const [oldPath, newPath, oldDayPath] = args;
+    if (!oldPath || !newPath || !oldDayPath) {
+      console.error('Usage: node tools/answers-guard.mjs <old answers.js> <new answers.js> <old day.js>');
+      process.exit(2);
+    }
+    const oldLaunch = await load(oldDayPath, 'LAUNCH_DATE');
+    problems = [
+      ...checkLaunch(oldLaunch, LAUNCH_DATE, today),
+      ...checkAnswers(await load(oldPath, 'ANSWERS'), await load(newPath, 'ANSWERS'), oldLaunch, today),
+    ];
+  }
   for (const p of problems) console.error(p);
   process.exit(problems.length ? 1 : 0);
 }

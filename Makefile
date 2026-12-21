@@ -1,4 +1,4 @@
-.PHONY: node test check serve words guard
+.PHONY: node test check serve words guard guard-sorted
 
 node:
 	tools/install-node.sh
@@ -18,3 +18,6 @@ words:
 
 guard:
 	.bin/node tools/answers-guard.mjs "$(OLD)" site/five-letters/words/answers.js "$(OLD_DAY)"
+
+guard-sorted:
+	.bin/node tools/answers-guard.mjs --sorted "$(OLD_PUZZLES)" site/sorted/puzzles.js

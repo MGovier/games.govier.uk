@@ -5,6 +5,8 @@
 // Every puzzle is written by hand: see "Content rules" in
 // docs/superpowers/specs/2026-12-21-sorted-design.md. `notes` names the red
 // herrings and why each can only go where it is; the game doesn't show it.
+//
+// It imports nothing, so CI can load an old copy of it on its own.
 
 // Puzzle #1. Set in the change that first goes live; never change it.
 export const SORTED_LAUNCH = '2026-12-21';
