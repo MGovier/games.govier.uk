@@ -79,7 +79,10 @@ From launch day on, the list is **append-only**, like the answer list:
 - Never remove, reorder or change a puzzle that has been played. The `build`
   job runs `tools/answers-guard.mjs --sorted` on every pull request and fails
   if one does (today's and tomorrow's puzzles are protected too).
-- Never change `SORTED_LAUNCH`: it would renumber every puzzle.
+- Never change `SORTED_LAUNCH`: it would renumber every puzzle. Until the
+  first deploy, the same job runs `--sorted-first`, which fails if
+  `SORTED_LAUNCH` is before today. If the merge slips past the launch day,
+  move it to the day you merge.
 - To add a batch, append to the end of `PUZZLES`, then run `make test`, which
   checks each puzzle's shape, tile lengths, repeats and the balance of
   topics, and `make puzzles FROM=<first> TO=<last>` to read the new puzzles

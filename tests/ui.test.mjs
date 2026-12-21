@@ -119,3 +119,15 @@ test('Sorted puts keyboard focus back on the grid after a guess', () => {
   const end = js.slice(js.indexOf('  busy = false;'));
   assert.match(end.slice(0, 300), /grid\.firstElementChild\?\.focus\(\)/);
 });
+
+test('Sorted clears the last wrong guess before revealing the groups after a loss', () => {
+  const js = read('sorted/game.js');
+  const lost = js.slice(js.indexOf("} else if (event === 'lost') {"));
+  const before = lost.slice(0, lost.indexOf('await revealRest()'));
+  assert.match(before, /aria-pressed', 'false'/);
+});
+
+test('Sorted shows a puzzle number only when there is a puzzle', () => {
+  const js = read('sorted/game.js');
+  assert.match(js, /\$\('meta'\)\.textContent = `\$\{game \? `#\$\{n\} · ` : ''\}/);
+});

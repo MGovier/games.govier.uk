@@ -225,6 +225,7 @@ async function onSubmit() {
     setTimeout(openResults, motionOK() ? 1700 : 600);
   } else if (event === 'lost') {
     selection = [];
+    for (const b of grid.children) b.setAttribute('aria-pressed', 'false');
     toast('Out of lives', 1800);
     announce('Out of lives. Here are the groups.');
     await revealRest();
@@ -372,7 +373,7 @@ watchForNewDay(day, () => location.reload());
 
 initSky();
 initThemeToggle(document.querySelector('.toggle'));
-$('meta').textContent = `${n >= 1 ? `#${n} · ` : ''}${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' }).format(new Date())}`;
+$('meta').textContent = `${game ? `#${n} · ` : ''}${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' }).format(new Date())}`;
 
 if (!game) {
   for (const id of ['intro', 'board', 'lives', 'controls']) $(id).hidden = true;

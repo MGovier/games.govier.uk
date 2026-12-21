@@ -73,3 +73,12 @@ test('shortening the Sorted list is a problem, appending is not', () => {
 test('before Sorted launches anything goes', () => {
   assert.deepEqual(checkPuzzles(oldP, [puzzle('ZZ')], launch, '2027-01-03'), []);
 });
+
+import { checkFirstLaunch } from '../tools/answers-guard.mjs';
+
+test('a first Sorted deploy cannot launch in the past', () => {
+  assert.deepEqual(checkFirstLaunch('2026-12-21', '2026-12-21'), []);
+  assert.deepEqual(checkFirstLaunch('2026-12-28', '2026-12-21'), []);
+  const [problem] = checkFirstLaunch('2026-12-21', '2026-12-23');
+  assert.match(problem, /SORTED_LAUNCH is 2026-12-21, before today \(2026-12-23\)/);
+});

@@ -6,6 +6,7 @@
 //
 //   node tools/answers-guard.mjs <old answers.js> <new answers.js> <old day.js>
 //   node tools/answers-guard.mjs --sorted <old puzzles.js> <new puzzles.js>
+//   node tools/answers-guard.mjs --sorted-first <new puzzles.js>   (no old version yet)
 //
 // The launch date is read from the old version (day.js, or SORTED_LAUNCH in
 // the old puzzles.js), so moving it cannot reopen the list. Before launch the
@@ -49,6 +50,16 @@ export function checkPuzzles(oldList, newList, launch, today) {
   return problems;
 }
 
+/**
+ * Problems with Sorted's first deploy, when the previous version has no
+ * puzzles yet: a launch date before today would skip the first puzzles, and
+ * the guard would lock them unseen from then on.
+ */
+export function checkFirstLaunch(launch, today) {
+  if (launch >= today) return [];
+  return [`Sorted: SORTED_LAUNCH is ${launch}, before today (${today}), so players would start at puzzle #${puzzleNumber(today, launch)}. Set it to today or later.`];
+}
+
 /** Problems with moving the launch date from `oldLaunch` to `newLaunch`. */
 export function checkLaunch(oldLaunch, newLaunch, today) {
   if (today < oldLaunch || oldLaunch === newLaunch) return [];
@@ -63,7 +74,13 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const args = process.argv.slice(2);
   const today = ukDate(new Date());
   let problems;
-  if (args[0] === '--sorted') {
+  if (args[0] === '--sorted-first') {
+    if (!args[1]) {
+      console.error('Usage: node tools/answers-guard.mjs --sorted-first <new puzzles.js>');
+      process.exit(2);
+    }
+    problems = checkFirstLaunch(await load(args[1], 'SORTED_LAUNCH'), today);
+  } else if (args[0] === '--sorted') {
     const [oldPath, newPath] = args.slice(1);
     if (!oldPath || !newPath) {
       console.error('Usage: node tools/answers-guard.mjs --sorted <old puzzles.js> <new puzzles.js>');

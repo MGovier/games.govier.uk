@@ -176,3 +176,11 @@ test('homeStatus before launch and after the schedule ends', () => {
   assert.deepEqual(homeStatus(s, addDays(SORTED_LAUNCH, PUZZLES.length)),
     { state: 'unplayed', label: 'Back soon', marks: [] });
 });
+
+test('the first batch keeps its calendar', () => {
+  // Pinned to real dates, so a change to how days are numbered fails here
+  // even though the guard only compares the puzzle data.
+  assert.equal(sortedNumber('2026-12-21'), 1);
+  assert.equal(sortedNumber('2026-12-25'), 5);
+  assert.equal(sortedNumber('2027-03-20'), 90);
+});

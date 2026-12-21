@@ -51,7 +51,8 @@ jobs:
             git show FETCH_HEAD:site/sorted/puzzles.js > "$RUNNER_TEMP/old-puzzles.js"
             make guard-sorted OLD_PUZZLES="$RUNNER_TEMP/old-puzzles.js"
           else
-            echo "No Sorted puzzles in $PREVIOUS yet."
+            echo "No Sorted puzzles in $PREVIOUS yet, so checking the launch date."
+            make guard-sorted-first
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

@@ -50,8 +50,10 @@ the game never shows them.
 
 ## Who it's for
 
-The players are friends aged 30–40, all from the UK, into games (online and
-board), technology, big cultural memes and a bit of sport.
+The players are friends aged 30–40, living in the UK, into games (online and
+board), technology, big cultural memes and a bit of sport. One is Dutch, so a
+Dutch reference now and then (football, Eurovision, words English borrowed
+from Dutch) is a welcome nod, as long as UK players can still get it.
 
 - **Fair means gettable.** Anyone who knows the topic should spot a mild or
   warm group. Hot and devious groups may lean on one interest (WoW, board
@@ -92,7 +94,11 @@ The tests can't check the craft rules, so the writer and a reviewer do:
   Tube map, the club, the show's credits). Avoid categories whose membership
   is disputed or has changed recently, unless the theme says which version
   (for example "Original Gladiators").
-- **Nothing offensive.** Check song titles and slang before using them.
+- **Nothing offensive or grim.** Check song titles and slang before using
+  them. Skip anything that brings death, politics or a divisive public
+  figure into a light-hearted game: the final review flagged a Tide Pod
+  challenge, Shergar (kidnapped and presumably killed), Derry (its name is
+  contested), Elon Musk and Harry Potter, and all five were replaced.
 
 ## Red herring patterns that work
 
@@ -154,7 +160,11 @@ and a final review caught the rest.
 - **A tile reused within 30 puzzles:** GREY and RING.
 - **Notes about a tile that wasn't on the board.**
 - **Too many groups in one field:** TV reached 41 of 90 puzzles, so five TV
-  groups were swapped for sport, nature, food and internet ones.
+  groups were swapped for sport, nature, food and internet ones. Even so,
+  five fields ended at the 36 limit. Plan the next batch so no field is in
+  more than 30 of 90 puzzles, and lean on internet, sport, nature and food.
+- **Near-repeats.** #42 and #90 were both "ABBA songs" and shared tiles, and
+  #74 had SPOOK and SPOOKS on one board. The tests only catch exact repeats.
 
 ### Checking for a second solution
 
@@ -203,7 +213,7 @@ makers (66), Units (68), macOS versions (70), App banks (75), Farm machinery
 (76), Computing pioneers (78), Software release channels (81), Amazon devices
 and services (85), Windows versions (87), Software licences (89)
 
-**TV and film (36):** Original Gladiators (2), Strictly dances (4), Red Dwarf
+**TV and film (35):** Original Gladiators (2), Strictly dances (4), Red Dwarf
 crew (5), Only Fools and Horses characters (6), Gavin & Stacey characters
 (10), Peep Show characters (12), Love Island (14), Soap pubs (16), The
 Traitors (19), The Chase chasers (21), The Office (UK) characters (23),
@@ -212,36 +222,34 @@ Muppets (26), Blackadder characters (28), Doctor Who (31), Gladiators (2024)
 Teletubbies (41), The IT Crowd (46), Top Gear (54), Comedy game shows (56),
 Batman villains (60), On a film set (62), Friends (65), Star Trek (68), Bake
 Off presenters (72), BBC spy dramas (74), Peaky Blinders (76), Monty Python
-sketches (77), Original Gladiators events (79), Harry Potter broomsticks (80),
-Bluey (82), Ted Lasso (84), Current affairs shows (87), Famous bears (90)
+sketches (77), Original Gladiators events (79), Bluey (82), Ted Lasso (84), Current affairs shows (87), Famous bears (90)
 
-**Internet (25):** Memes (8, 63), Social media buttons (9), Internet acronyms
+**Internet (24):** Memes (8, 63), Social media buttons (9), Internet acronyms
 (16), Gen Z slang (27), Viral videos (30), Online shops (37), Apps (43),
 YouTubers (47), Dating app slang (50), Viral challenges (53), Wordle spin-offs
-(56), Twitter terms (58), Cryptocurrencies (60), Old social networks (65), Elon
-Musk companies (68), Emoji (69), 2000s online games (71), Email (77), Text
-abbreviations (80), Twitch terms (81), Online verbs (83), Video call
-apps (85), Streaming services (86), Reddit (87)
+(56), Twitter terms (58), Cryptocurrencies (60), Old social networks (65), Emoji (69), 2000s online games (71), Email (77), Browser
+terms (80), Twitch terms (81), Online verbs (83), Video call apps (85), Streaming services (86), Reddit (87)
 
 **Music (36):** Beatles albums (3), Britpop bands (7), Spice Girls (8), Dance
 music genres (14), Gorillaz members (17), Music genres (20), Eurovision winners
-(22), Oasis songs (27), Prince songs (30), Record labels (32), 90s and 00s pop
+(22, 90), Oasis songs (27), Prince songs (30), Record labels (32), 90s and 00s pop
 groups (35), Manchester bands (37), Ed Sheeran albums (39), Musicals (40), ABBA
-songs (42, 90), Bands with numbers (44), Sheffield bands (46), UK rappers (47),
+songs (42), Bands with numbers (44), Sheffield bands (46), UK rappers (47),
 Canadian singers (51), UK music festivals (53), One-name singers (55), Madness
 songs (57), The ___ (bands) (59), Coldplay songs (61), Queen songs (63), Motown
 acts (65), Amy Winehouse songs (67), Spice Girls' first names (72), Bond themes
 (74), Blur songs (77), Pink Floyd albums (79), Metal bands (83), Prodigy songs
 (85), Famous Brians (86), Fleetwood Mac songs (88)
 
-**Sport (28):** Pool and snooker terms (1), Golf terms (4), Football club
+**Sport (29):** Pool and snooker terms (1), Golf terms (4), Football club
 nicknames (7), Darts terms (9), Snooker nicknames (11), European football clubs
 (13), Racecourses (18, 38), Cricket fielding positions (19), Darts nicknames
 (21), Skateboard tricks (22), Golf clubs (24), Tennis terms (27), Famous
 racehorses (29), Football grounds (32), Rugby positions (35), F1 world
 champions (40), Famous sporting numbers (44), England 1966 (46), Class of '92
 (47), Football terms (50), Winter Olympic sports (53), Boxing punches (56),
-Goalkeeping (62), London football clubs (66), F1 circuits (70), Golf scores
+Goalkeeping (62), London football clubs (66), Dutch footballers (68), F1
+circuits (70), Golf scores
 (88), Cricket terms (89)
 
 **Places (35):** Tube stations (1, 57), English rivers (6), European capitals
@@ -253,7 +261,7 @@ village names (30), Channel Islands (32), Scottish islands (34), Cornish towns
 cities (63), Thames bridges (66), National parks (69), US national parks (70),
 Scottish rivers (71), Indonesian islands (73), Yorkshire towns (75),
 Lancashire towns (78), Scottish lochs (80), Essex towns (82), London parks
-(84), Mountains (86), Northern Irish cities (88), London termini (90)
+(84), Mountains (86), Dutch cities (88), London termini (90)
 
 **Food and drink (29):** Cheeses (3, 42), Chocolate bars (5), Spices (8),
 Sausages (11), Oranges (13), Pasta (15), Biscuits (18), Mints (20), Chippy
@@ -270,13 +278,13 @@ prey (49), Male animals (51), Marine mammals (55), Rocks (58), Flowers (61),
 African mammals (64), Baby animals (65), Kinds of fox (67), Has horns (69),
 Fingers (71), Cloud types (80), Natural disasters (83), Seabirds (88)
 
-**Wordplay (35):** ___ cake (1), Cockney rhyming slang (3), Ways to say "me
+**Wordplay (36):** ___ cake (1), Cockney rhyming slang (3), Ways to say "me
 too" (6), ___bread (8), ___ switch (9), Hidden capitals (10), Sugar ___ (16),
 ___ time (18), Hidden fish (19), Honey___ (25), ___ Pig (28), ___chef (31),
 Think it over (34), Ocean's ___ (36), ___ hop (37), Informers (43), ___stick
 (50), Drill commands (54), Mad (57), ___ egg (59), ___ screen (62), Pedestrian
 crossings (64), Prince ___ (66), ___ boxing (67), Christmas (72), Potions (73),
-Ghosts (74), Yorkshire ___ (75), Forgiveness (76), ___ scheme (79), Bingo calls
+Ghosts (74), Yorkshire ___ (75), Forgiveness (76), ___ scheme (79), Borrowed from Dutch (80), Bingo calls
 (82), Facial hair (84), Set alight (85), Views (87), Last ___ (89)
 
 **Other (36):** Dog breeds (2), NATO alphabet (4), Fabrics (7), Fireworks
@@ -369,6 +377,16 @@ Not used yet. Check every fact before use; some memberships change.
   - Anagrams of one word, and letters that make another word.
   - Things with keys, teeth or bells.
   - `King ___`, `___ man`, `Grand ___`.
+- **Dutch, for the Dutch player (and gettable by everyone):**
+  - Dutch footballers who played in England (VAN PERSIE, STAM, HASSELBAINK).
+  - Dutch cheeses (GOUDA, EDAM, LEERDAMMER, MAASDAM).
+  - Dutch painters (REMBRANDT, VERMEER, VAN GOGH, MONDRIAN).
+  - Dutch DJs (TIËSTO, ARMIN, HARDWELL, AFROJACK).
+  - Dutch TV formats made famous in the UK (BIG BROTHER, DEAL OR NO DEAL, THE
+    VOICE, FEAR FACTOR).
+  - More words English took from Dutch (WAFFLE, SNACK, SPOOK, DECOY, EASEL,
+    SKETCH, BRANDY, COLESLAW).
+  - Dutch snacks (BITTERBAL, KROKET, FRIKANDEL, HAGELSLAG, POFFERTJES).
 - **Other:**
   - Mr Men, Wombles, Thomas the Tank Engine engines, Wallace & Gromit films.
   - Knots, paper sizes, old money slang (QUID, BOB, TANNER).
@@ -385,7 +403,9 @@ is Sunday 21 March 2027.
 2. **Append to the end of `PUZZLES`**, before the closing `];`. Never reorder,
    edit or remove a puzzle that's been played, or tomorrow's, and never change
    `SORTED_LAUNCH`. CI (`tools/answers-guard.mjs --sorted`) blocks those
-   changes. Puzzles further in the future can still be edited.
+   changes, including the `notes` of a played puzzle. Puzzles further in the
+   future can still be edited. On the very first deploy the guard also
+   refuses a `SORTED_LAUNCH` before today.
 3. **Run the checks:** `make test` (the puzzle rules above), and the theme
    list command above to see field counts.
 4. **Re-solve every puzzle by hand** with

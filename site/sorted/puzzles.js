@@ -299,7 +299,7 @@ export const PUZZLES = [
     groups: [
       { level: 1, field: 'food', theme: 'Puddings', tiles: ['TRIFLE', 'PAVLOVA', 'ETON MESS', 'CRUMBLE'] },
       { level: 2, field: 'nature', theme: 'Bees', tiles: ['DRONE', 'QUEEN', 'WORKER', 'HIVE'] },
-      { level: 3, field: 'sport', theme: 'Famous racehorses', tiles: ['RED RUM', 'ARKLE', 'SHERGAR', 'FRANKEL'] },
+      { level: 3, field: 'sport', theme: 'Famous racehorses', tiles: ['RED RUM', 'ARKLE', 'DESERT ORCHID', 'FRANKEL'] },
       { level: 4, field: 'tech', theme: 'Android versions', tiles: ['KITKAT', 'NOUGAT', 'OREO', 'ECLAIR'] },
     ],
     notes: 'ECLAIR looks like a pudding, but Android needs it. DRONE sounds like tech; QUEEN is a band; KITKAT and OREO look like snacks.',
@@ -540,7 +540,7 @@ export const PUZZLES = [
       { level: 1, field: 'other', theme: 'Hairstyles', tiles: ['MULLET', 'QUIFF', 'BOB', 'FRINGE'] },
       { level: 2, field: 'sport', theme: 'Winter Olympic sports', tiles: ['LUGE', 'SKELETON', 'BIATHLON', 'CURLING'] },
       { level: 3, field: 'music', theme: 'UK music festivals', tiles: ['READING', 'LATITUDE', 'WIRELESS', 'DOWNLOAD'] },
-      { level: 4, field: 'internet', theme: 'Viral challenges', tiles: ['ICE BUCKET', 'MANNEQUIN', 'BOTTLE FLIP', 'TIDE POD'] },
+      { level: 4, field: 'internet', theme: 'Viral challenges', tiles: ['ICE BUCKET', 'MANNEQUIN', 'BOTTLE FLIP', 'TEN YEAR'] },
     ],
     notes: 'FRINGE is a festival too (five on the board), but the hairstyles need it. CURLING sounds like hair; DOWNLOAD and WIRELESS sound like tech.',
   },
@@ -688,11 +688,11 @@ export const PUZZLES = [
   {
     groups: [
       { level: 1, field: 'tech', theme: 'Units', tiles: ['WATT', 'VOLT', 'JOULE', 'KELVIN'] },
-      { level: 2, field: 'other', theme: 'Car hire', tiles: ['AVIS', 'SIXT', 'EUROPCAR', 'HERTZ'] },
-      { level: 3, field: 'tv', theme: 'Star Trek', tiles: ['SPOCK', 'PICARD', 'WORF', 'ENTERPRISE'] },
-      { level: 4, field: 'internet', theme: 'Elon Musk companies', tiles: ['SPACEX', 'NEURALINK', 'X', 'TESLA'] },
+      { level: 2, field: 'tv', theme: 'Star Trek', tiles: ['SPOCK', 'PICARD', 'WORF', 'ENTERPRISE'] },
+      { level: 3, field: 'sport', theme: 'Dutch footballers', tiles: ['CRUYFF', 'BERGKAMP', 'VAN DIJK', 'ROBBEN'] },
+      { level: 4, field: 'other', theme: 'Car hire', tiles: ['AVIS', 'SIXT', 'EUROPCAR', 'HERTZ'] },
     ],
-    notes: 'TESLA and HERTZ are units too (six on the board), but Musk and car hire need them. ENTERPRISE is a car hire firm too, but car hire has four.',
+    notes: 'HERTZ is a unit too and ENTERPRISE a car hire firm (five candidates each), but Star Trek has only four and needs ENTERPRISE, so car hire needs HERTZ.',
   },
   // #69
   {
@@ -749,10 +749,10 @@ export const PUZZLES = [
     groups: [
       { level: 1, field: 'music', theme: 'Bond themes', tiles: ['SKYFALL', 'GOLDFINGER', 'LIVE AND LET DIE', 'NO TIME TO DIE'] },
       { level: 2, field: 'tv', theme: 'BBC spy dramas', tiles: ['SPOOKS', 'KILLING EVE', 'BODYGUARD', 'THE CAPTURE'] },
-      { level: 3, field: 'wordplay', theme: 'Ghosts', tiles: ['PHANTOM', 'WRAITH', 'SPOOK', 'SPECTRE'] },
+      { level: 3, field: 'wordplay', theme: 'Ghosts', tiles: ['PHANTOM', 'WRAITH', 'SHADE', 'SPECTRE'] },
       { level: 4, field: 'games', theme: 'N64 games', tiles: ['BLAST CORPS', 'PILOTWINGS', 'WAVE RACE', 'GOLDENEYE'] },
     ],
-    notes: 'SPECTRE is a Bond film and GOLDENEYE a Bond theme too, but the ghosts and N64 need them. SPOOK also means a spy, but the spy dramas have four.',
+    notes: 'SPECTRE is a Bond film and GOLDENEYE a Bond theme too, but the ghosts and N64 need them. SPOOKS sounds like ghosts, but the spy dramas need it.',
   },
   // #75
   {
@@ -807,12 +807,12 @@ export const PUZZLES = [
   // #80
   {
     groups: [
-      { level: 1, field: 'internet', theme: 'Text abbreviations', tiles: ['FOMO', 'YOLO', 'BRB', 'NGL'] },
-      { level: 2, field: 'places', theme: 'Scottish lochs', tiles: ['NESS', 'LOMOND', 'KATRINE', 'AWE'] },
+      { level: 1, field: 'places', theme: 'Scottish lochs', tiles: ['NESS', 'LOMOND', 'KATRINE', 'AWE'] },
+      { level: 2, field: 'internet', theme: 'Browser terms', tiles: ['CACHE', 'TAB', 'HISTORY', 'BOOKMARK'] },
       { level: 3, field: 'nature', theme: 'Cloud types', tiles: ['CUMULUS', 'CIRRUS', 'STRATUS', 'LENTICULAR'] },
-      { level: 4, field: 'tv', theme: 'Harry Potter broomsticks', tiles: ['FIREBOLT', 'CLEANSWEEP', 'COMET', 'NIMBUS'] },
+      { level: 4, field: 'wordplay', theme: 'Borrowed from Dutch', tiles: ['YACHT', 'SKIPPER', 'BOSS', 'COOKIE'] },
     ],
-    notes: 'NIMBUS is a cloud too (five on the board), but the broomsticks need it. AWE is a feeling; NESS sounds like a monster.',
+    notes: 'COOKIE is a browser term too (five on the board), but it comes from the Dutch koekje and the Dutch group has only four. CACHE is borrowed too, but from French. YACHT and SKIPPER look like a sailing group on a loch.',
   },
   // #81
   {
@@ -888,7 +888,7 @@ export const PUZZLES = [
   {
     groups: [
       { level: 1, field: 'nature', theme: 'Seabirds', tiles: ['GANNET', 'CORMORANT', 'KITTIWAKE', 'FULMAR'] },
-      { level: 2, field: 'places', theme: 'Northern Irish cities', tiles: ['BELFAST', 'DERRY', 'ARMAGH', 'NEWRY'] },
+      { level: 2, field: 'places', theme: 'Dutch cities', tiles: ['UTRECHT', 'LEIDEN', 'DELFT', 'HAARLEM'] },
       { level: 3, field: 'music', theme: 'Fleetwood Mac songs', tiles: ['DREAMS', 'RHIANNON', 'EVERYWHERE', 'THE CHAIN'] },
       { level: 4, field: 'sport', theme: 'Golf scores', tiles: ['BIRDIE', 'EAGLE', 'CONDOR', 'ALBATROSS'] },
     ],
@@ -909,9 +909,9 @@ export const PUZZLES = [
     groups: [
       { level: 1, field: 'tv', theme: 'Famous bears', tiles: ['RUPERT', 'BALOO', 'YOGI', 'POOH'] },
       { level: 2, field: 'games', theme: 'Nintendo series', tiles: ['METROID', 'PIKMIN', 'SPLATOON', 'KIRBY'] },
-      { level: 3, field: 'music', theme: 'ABBA songs', tiles: ['CHIQUITITA', 'DANCING QUEEN', 'SOS', 'WATERLOO'] },
+      { level: 3, field: 'music', theme: 'Eurovision winners', tiles: ['WATERLOO', 'ARCADE', 'EUPHORIA', 'TATTOO'] },
       { level: 4, field: 'places', theme: 'London termini', tiles: ['EUSTON', 'KING\'S CROSS', 'MARYLEBONE', 'PADDINGTON'] },
     ],
-    notes: 'PADDINGTON is a famous bear too and WATERLOO a London terminus, but the bears have four and ABBA needs WATERLOO, so PADDINGTON is the station.',
+    notes: 'PADDINGTON is a famous bear too and WATERLOO a London terminus, but the bears have four and the Eurovision winners need WATERLOO, so PADDINGTON is the station. ARCADE won for the Netherlands in 2019 and sounds like games.',
   },
 ];
