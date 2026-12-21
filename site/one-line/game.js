@@ -2,10 +2,11 @@
 // keeps the time and shows the results. The rules live in logic.js.
 
 import {
-  SIZE, CELLS, LEVEL_NAMES, start, isDone, reached, dragOver, tap, press, hint, isRewind, place, clock, count, shareText,
+  SIZE, CELLS, LEVEL_NAMES, start, isDone, reached, dragOver, tap, press, hint, isRewind, place, shareText,
 } from './logic.js';
 import { ONE_LINE_LAUNCH } from './puzzles.js';
 import { oneLineNumber, loadDay, saveDay, loadStats, dayState, dayKey } from './state.js';
+import { clock, count } from '../shared/clock.js';
 import { createStore } from '../shared/storage.js';
 import { chosenDay, ukDate, longDate, shortDate, msUntilNextUkMidnight } from '../shared/day.js';
 import { watchForChanges } from '../shared/changes.js';

@@ -2,9 +2,9 @@
 
 The source of [Daily Puzzles](https://games.govier.uk): small brain games
 with a new puzzle every day: Five Letters, a five-letter word game,
-Sorted, where you sort sixteen tiles into four hidden groups, and One Line,
-where you fill a grid with a single line. A calendar in
-each game shows the days you've finished and opens any you missed. Progress is
+Sorted, where you sort sixteen tiles into four hidden groups, One Line,
+where you fill a grid with a single line, and Mini Crossword, a five-by-five
+crossword. A calendar in each game shows the days you've finished and opens any you missed. Progress is
 saved only in the visitor's browser.
 
 The site is hand-written HTML, CSS and JavaScript modules served as static
@@ -36,7 +36,8 @@ Run `make test` and `make check` before opening a pull request.
 | `site/five-letters/words/` | Generated word lists. `answers.js` is the play schedule |
 | `site/sorted/` | The grouping game: `puzzles.js` (the hand-written schedule), `logic.js`, `state.js`, `game.js` |
 | `site/one-line/` | The path game: `puzzles.js` (the generated schedule), `logic.js`, `state.js`, `game.js` |
-| `tools/puzzles/` | `make puzzles`, which prints Sorted puzzles for review |
+| `site/mini-crossword/` | The crossword: `puzzles.js` (the hand-written schedule), `logic.js`, `state.js`, `game.js` |
+| `tools/puzzles/` | `make puzzles` and `make crosswords`, which print Sorted puzzles and crosswords for review |
 | `tools/one-line/` | `make one-line`, which generates, checks and grades One Line's puzzles |
 | `site/_headers` | Security headers, including the Content Security Policy |
 | `tests/` | Tests for the logic modules, run with Node's built-in test runner |
@@ -85,11 +86,13 @@ runs it again, then the `deploy` job uploads that exact `site/` to Cloudflare.
 - **Protect the Cloudflare token.** Only the final deploy step may see it.
   Never give secrets to the `build` job, which runs code from pull requests.
 - **Played puzzles never change.** `LAUNCH_DATE` in `site/shared/day.js`,
-  `SORTED_LAUNCH` in `site/sorted/puzzles.js` and `ONE_LINE_LAUNCH` in
-  `site/one-line/puzzles.js` are fixed, and the answer list and both puzzle
-  lists only grow. See [the answer list](docs/setup.md#the-answer-list),
-  [Sorted puzzles](docs/setup.md#sorted-puzzles) and
-  [One Line puzzles](docs/setup.md#one-line-puzzles).
+  `SORTED_LAUNCH` in `site/sorted/puzzles.js`, `ONE_LINE_LAUNCH` in
+  `site/one-line/puzzles.js` and `CROSSWORD_LAUNCH` in
+  `site/mini-crossword/puzzles.js` are fixed, and the answer list and the
+  puzzle lists only grow. See [the answer list](docs/setup.md#the-answer-list),
+  [Sorted puzzles](docs/setup.md#sorted-puzzles),
+  [One Line puzzles](docs/setup.md#one-line-puzzles) and
+  [crosswords](docs/setup.md#crosswords).
 - **Assume everything is public.** This repository is public, including every
   pushed branch and the upcoming answers.
 

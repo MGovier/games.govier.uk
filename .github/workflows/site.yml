@@ -61,6 +61,13 @@ jobs:
             echo "No One Line puzzles in $PREVIOUS yet, so checking the launch date."
             make guard-one-line-first
           fi
+          if git cat-file -e FETCH_HEAD:site/mini-crossword/puzzles.js 2>/dev/null; then
+            git show FETCH_HEAD:site/mini-crossword/puzzles.js > "$RUNNER_TEMP/old-crossword.js"
+            make guard-crossword OLD_PUZZLES="$RUNNER_TEMP/old-crossword.js"
+          else
+            echo "No crosswords in $PREVIOUS yet, so checking the launch date."
+            make guard-crossword-first
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site

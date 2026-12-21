@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  CELLS, puzzleFor, start, isDone, blocked, extend, rewindTo, dragOver, tap, press, hint, isRewind, validPath, clock, shareText,
+  CELLS, puzzleFor, start, isDone, blocked, extend, rewindTo, dragOver, tap, press, hint, isRewind, validPath, shareText,
 } from '../site/one-line/logic.js';
+import { clock } from '../site/shared/clock.js';
 
 // A zigzag: 0..5, then 11..6, and so on. Numbers at 0, 11 and the end, 30.
 const zigzag = Array.from({ length: CELLS }, (_, i) => (Math.floor(i / 6) % 2 ? Math.floor(i / 6) * 6 + 5 - (i % 6) : i));
