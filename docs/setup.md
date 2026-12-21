@@ -102,9 +102,11 @@ From launch day on, the list is **append-only**, like the answer list:
 ## One Line puzzles
 
 `site/one-line/puzzles.js` is One Line's schedule: puzzle *n* is entry *n*,
-counted from `ONE_LINE_LAUNCH` (2026-12-28) in the same file. It holds 1,000
-puzzles, so the last is played on 2029-09-22. To add more, run
-`make one-line COUNT=<how many in all>`; the puzzles already there are kept.
+counted from `ONE_LINE_LAUNCH` (2026-12-14) in the same file. That is the other
+games' first day too, so the days before One Line was added can be played from
+its calendar. It holds 1,000 puzzles, so the last is played on 2029-09-08. To
+add more, run `make one-line COUNT=<how many in all>`; the puzzles already
+there are kept.
 
 The generator draws a random line, then numbers as few squares as leave it the
 only solution. It picks each day's level at random, and grades puzzles by
@@ -113,9 +115,8 @@ solving them step by step (`grade` in `tools/one-line/solver.mjs`): the more
 `tools/one-line/generate.mjs` sets which grades count as Easy, Medium and Hard.
 
 The rules for [Sorted puzzles](#sorted-puzzles) apply here too: the list is
-append-only from launch day, and `ONE_LINE_LAUNCH` must not be before the day
-the game first merges. If that slips, change the date before merging, here and
-in the calendar test in `tests/one-line-state.test.mjs`.
+append-only, and `ONE_LINE_LAUNCH` never changes. A new game may first merge on
+any day if it starts on `LAUNCH_DATE`; any other start date must not be past.
 
 ## Updates
 

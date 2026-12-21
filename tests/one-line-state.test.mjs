@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createStore } from '../site/shared/storage.js';
 import { siteStreak } from '../site/shared/streak.js';
-import { addDays, longDate } from '../site/shared/day.js';
+import { LAUNCH_DATE, addDays, longDate } from '../site/shared/day.js';
 import { PUZZLES, ONE_LINE_LAUNCH } from '../site/one-line/puzzles.js';
 import { puzzleFor } from '../site/one-line/logic.js';
 import { oneLineNumber, loadDay, saveDay, loadStats, dayState, homeStatus } from '../site/one-line/state.js';
@@ -18,8 +18,9 @@ const part = (n, k, more = {}) => ({ path: puzzleFor(n).path.slice(0, k), ms: 10
 const solved = (n, more) => part(n, 36, more);
 
 test('the calendar is pinned to real dates', () => {
-  assert.equal(oneLineNumber('2026-12-28'), 1);
-  assert.equal(oneLineNumber('2027-01-01'), 5);
+  assert.equal(ONE_LINE_LAUNCH, LAUNCH_DATE); // the same first day as the other games
+  assert.equal(oneLineNumber('2026-12-14'), 1);
+  assert.equal(oneLineNumber('2026-12-25'), 12);
 });
 
 test('loadDay is fresh, null with no puzzle, and survives bad records', () => {

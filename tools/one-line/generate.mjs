@@ -12,7 +12,7 @@ import { grade, neighbours, solutions } from './solver.mjs';
 const SIZE = 6;
 const CELLS = SIZE * SIZE;
 const FILE = new URL('../../site/one-line/puzzles.js', import.meta.url);
-const LAUNCH = '2026-12-28';
+const LAUNCH = '2026-12-14';
 
 /**
  * The effort, from grade(), that each level covers: Easy, Medium, Hard. The

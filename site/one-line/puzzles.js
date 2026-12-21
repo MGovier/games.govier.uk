@@ -9,7 +9,7 @@
 // It imports nothing, so CI can load an old copy of it on its own.
 
 // The UK date of puzzle #1. Never change it: it would renumber every puzzle.
-export const ONE_LINE_LAUNCH = '2026-12-28';
+export const ONE_LINE_LAUNCH = '2026-12-14';
 
 export const PUZZLES = [
   { level: 2, dots: 'j7re92gzm', path: 'jd7106ciouvpqwxrlkef982345baghntzysm' },

@@ -59,11 +59,13 @@ export function checkPuzzles(oldList, newList, launch, today, game = SORTED) {
 /**
  * Problems with `game`'s first deploy, when the previous version has no
  * puzzles yet: a launch date before today would skip the first puzzles, and
- * the guard would lock them unseen from then on.
+ * the guard would lock them unseen from then on. The one earlier date allowed
+ * is the site's own LAUNCH_DATE, for a game that joins with a past to catch up
+ * on from its calendar.
  */
 export function checkFirstLaunch(launch, today, game = SORTED) {
-  if (launch >= today) return [];
-  return [`${game.name}: ${game.launch} is ${launch}, before today (${today}), so players would start at puzzle #${puzzleNumber(today, launch)}. Set it to today or later.`];
+  if (launch >= today || launch === LAUNCH_DATE) return [];
+  return [`${game.name}: ${game.launch} is ${launch}, before today (${today}), so players would start at puzzle #${puzzleNumber(today, launch)}. Set it to today or later, or to the site's first day, ${LAUNCH_DATE}.`];
 }
 
 /** Problems with moving the launch date from `oldLaunch` to `newLaunch`. */
