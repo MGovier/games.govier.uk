@@ -1,8 +1,9 @@
 # games.govier.uk
 
 The source of [Daily Puzzles](https://games.govier.uk): small brain games
-with a new puzzle every day: Five Letters, a five-letter word game, and
-Sorted, where you sort sixteen tiles into four hidden groups. A calendar in
+with a new puzzle every day: Five Letters, a five-letter word game,
+Sorted, where you sort sixteen tiles into four hidden groups, and One Line,
+where you fill a grid with a single line. A calendar in
 each game shows the days you've finished and opens any you missed. Progress is
 saved only in the visitor's browser.
 
@@ -34,7 +35,9 @@ Run `make test` and `make check` before opening a pull request.
 | `site/five-letters/` | The word game: `logic.js` (rules), `state.js` (progress), `game.js` (page) |
 | `site/five-letters/words/` | Generated word lists. `answers.js` is the play schedule |
 | `site/sorted/` | The grouping game: `puzzles.js` (the hand-written schedule), `logic.js`, `state.js`, `game.js` |
+| `site/one-line/` | The path game: `puzzles.js` (the generated schedule), `logic.js`, `state.js`, `game.js` |
 | `tools/puzzles/` | `make puzzles`, which prints Sorted puzzles for review |
+| `tools/one-line/` | `make one-line`, which generates, checks and grades One Line's puzzles |
 | `site/_headers` | Security headers, including the Content Security Policy |
 | `tests/` | Tests for the logic modules, run with Node's built-in test runner |
 | `tools/wordlists/` | The word-list generator, its exclusion list and the SCOWL licence |
@@ -64,7 +67,7 @@ Run `make test` and `make check` before opening a pull request.
 ## How it is published
 
 Every pull request runs the `build` job, which tests and checks the site and
-compares the answer list and Sorted's puzzles with `main`'s. Merging to `main`
+compares the answer list and the other games' puzzles with `main`'s. Merging to `main`
 runs it again, then the `deploy` job uploads that exact `site/` to Cloudflare.
 `main` accepts changes only through pull requests, so merging is publishing.
 
@@ -81,11 +84,12 @@ runs it again, then the `deploy` job uploads that exact `site/` to Cloudflare.
   checked against a checksum.
 - **Protect the Cloudflare token.** Only the final deploy step may see it.
   Never give secrets to the `build` job, which runs code from pull requests.
-- **Played puzzles never change.** `LAUNCH_DATE` in `site/shared/day.js` and
-  `SORTED_LAUNCH` in `site/sorted/puzzles.js` are fixed, and the answer list
-  and Sorted's puzzle list only grow. See
-  [the answer list](docs/setup.md#the-answer-list) and
-  [Sorted puzzles](docs/setup.md#sorted-puzzles).
+- **Played puzzles never change.** `LAUNCH_DATE` in `site/shared/day.js`,
+  `SORTED_LAUNCH` in `site/sorted/puzzles.js` and `ONE_LINE_LAUNCH` in
+  `site/one-line/puzzles.js` are fixed, and the answer list and both puzzle
+  lists only grow. See [the answer list](docs/setup.md#the-answer-list),
+  [Sorted puzzles](docs/setup.md#sorted-puzzles) and
+  [One Line puzzles](docs/setup.md#one-line-puzzles).
 - **Assume everything is public.** This repository is public, including every
   pushed branch and the upcoming answers.
 

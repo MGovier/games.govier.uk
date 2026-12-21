@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>One Line · Daily Puzzles</title>
+  <meta name="description" content="Draw one line through every square, passing the numbers in order. A new puzzle every day.">
+  <meta property="og:title" content="One Line">
+  <meta property="og:description" content="Draw one line through every square, passing the numbers in order. A new puzzle every day.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://games.govier.uk/one-line/">
+  <meta property="og:image" content="https://games.govier.uk/og.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/shared/theme-init.js"></script>
+  <link rel="preload" href="/shared/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/shared/calendar.css">
+  <link rel="stylesheet" href="/one-line/game.css">
+  <script type="module" src="/one-line/game.js"></script>
+</head>
+<body class="game-page">
+  <div class="sky" aria-hidden="true"></div>
+  <main class="page game">
+    <div class="topbar">
+      <a class="back" href="/">← Daily Puzzles</a>
+      <div class="actions">
+        <button class="icon-button" id="help-open" type="button" aria-label="How to play">?</button>
+        <button class="icon-button" id="stats-open" type="button" aria-label="Statistics">
+          <svg class="stats-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20V15"/></svg>
+        </button>
+        <button class="icon-button" id="calendar-open" type="button" aria-label="Calendar">
+          <svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8.5 3v5M15.5 3v5"/></svg>
+        </button>
+        <button class="icon-button toggle" type="button" aria-label="Switch theme">
+          <span class="toggle-icons" aria-hidden="true">
+            <svg class="icon-moon" viewBox="0 0 32 32"><path d="M21 4a12 12 0 1 0 7 17A10 10 0 0 1 21 4z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><line x1="16" y1="25.5" x2="16" y2="29.5"/><line x1="2.5" y1="16" x2="6.5" y2="16"/><line x1="25.5" y1="16" x2="29.5" y2="16"/><line x1="6.5" y1="6.5" x2="9.3" y2="9.3"/><line x1="22.7" y1="22.7" x2="25.5" y2="25.5"/><line x1="6.5" y1="25.5" x2="9.3" y2="22.7"/><line x1="22.7" y1="9.3" x2="25.5" y2="6.5"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <header class="game-head">
+      <h1><span class="title-squiggle">One Line</span></h1>
+      <p class="meta" id="meta"></p>
+    </header>
+    <p class="past" id="past" hidden>This is an earlier puzzle. <a id="today-link" href="/one-line/">Play today&rsquo;s</a></p>
+
+    <p class="intro" id="intro"><span class="level" id="level"></span> <span>Start at 1 and fill every square.</span></p>
+
+    <svg class="board" id="board" tabindex="0" role="application" aria-label="Puzzle" aria-describedby="keys"></svg>
+    <p class="visually-hidden" id="keys">Use the arrow keys to draw the line and Backspace to rewind.</p>
+
+    <div class="status" id="status">
+      <span id="time" role="timer" aria-label="Time">0:00</span>
+      <span id="note"></span>
+      <span id="left"></span>
+    </div>
+
+    <div class="controls" id="controls">
+      <button class="button quiet" id="undo" type="button">Undo</button>
+      <button class="button quiet" id="clear" type="button">Clear</button>
+      <button class="button quiet" id="hint" type="button">Hint</button>
+    </div>
+
+    <div class="no-puzzle" id="no-puzzle" hidden>
+      <h2 id="no-puzzle-title">No puzzle today</h2>
+      <p id="no-puzzle-text">New ones are on the way. Check back soon.</p>
+      <a class="button" href="/">Back to Daily Puzzles</a>
+    </div>
+    <noscript><p>One Line needs JavaScript to run.</p></noscript>
+  </main>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <p class="visually-hidden" id="announce" aria-live="polite"></p>
+  <div class="fx" aria-hidden="true"></div>
+
+  <dialog class="panel" id="help" aria-labelledby="help-title">
+    <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
+    <h2 id="help-title">How to play</h2>
+    <p>Draw one line that starts at <strong>1</strong>, passes the numbers in order and visits every square once. It ends on the last number.</p>
+    <svg class="example" viewBox="-4 -4 308 308" role="img" aria-label="A finished three by three puzzle. The line winds from 1 through 2 to 3, filling every square.">
+      <g class="cells"><rect x="3" y="3" width="94" height="94" rx="12"/><rect x="103" y="3" width="94" height="94" rx="12"/><rect x="203" y="3" width="94" height="94" rx="12"/><rect x="3" y="103" width="94" height="94" rx="12"/><rect x="103" y="103" width="94" height="94" rx="12"/><rect x="203" y="103" width="94" height="94" rx="12"/><rect x="3" y="203" width="94" height="94" rx="12"/><rect x="103" y="203" width="94" height="94" rx="12"/><rect x="203" y="203" width="94" height="94" rx="12"/></g>
+      <polyline class="edge" points="50,50 150,50 250,50 250,150 150,150 50,150 50,250 150,250 250,250"/>
+      <polyline class="line" points="50,50 150,50 250,50 250,150 150,150 50,150 50,250 150,250 250,250"/>
+      <g class="dot"><circle cx="50" cy="50" r="29"/><text x="50" y="51">1</text></g>
+      <g class="dot"><circle cx="150" cy="150" r="29"/><text x="150" y="151">2</text></g>
+      <g class="dot"><circle cx="250" cy="250" r="29"/><text x="250" y="251">3</text></g>
+    </svg>
+    <p>Drag from the end of the line, or tap a square to run straight to it. To rewind, drag back or tap the line.</p>
+    <p>Each puzzle is <strong>Easy</strong>, <strong>Medium</strong> or <strong>Hard</strong>, picked at random. The harder it is, the further you&rsquo;ll need to look ahead.</p>
+    <p>Stuck? A <strong>Hint</strong> takes you back to where you went wrong, or draws the next square. There&rsquo;s only one solution.</p>
+    <p class="small">There&rsquo;s a new puzzle every day at midnight, UK time. Missed a day? Open the calendar to play it. Your progress is saved in this browser only.</p>
+    <button class="button" type="button" data-close autofocus>Let&rsquo;s play</button>
+  </dialog>
+
+  <dialog class="panel" id="results" aria-labelledby="results-title">
+    <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
+    <h2 id="results-title">Statistics</h2>
+    <p id="results-detail" hidden></p>
+    <dl class="stats">
+      <div><dt>Solved</dt><dd id="stat-played">0</dd></div>
+      <div><dt>Streak</dt><dd id="stat-current">0</dd></div>
+      <div><dt>Best streak</dt><dd id="stat-best">0</dd></div>
+    </dl>
+    <h3>Best times without hints</h3>
+    <dl class="stats" id="times"></dl>
+    <div class="results-foot" id="results-foot" hidden>
+      <p class="next" id="next">Next puzzle in <strong id="countdown">--:--:--</strong></p>
+      <button class="button" id="copy" type="button">Copy result</button>
+      <button class="button quiet" id="results-calendar" type="button" hidden>Open calendar</button>
+      <p class="copied" id="copied" role="status"></p>
+      <div class="copy-fallback" id="copy-fallback" hidden>
+        <label for="copy-text">Copy this text</label>
+        <textarea id="copy-text" rows="4" readonly></textarea>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="panel" id="calendar" aria-labelledby="calendar-heading">
+    <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
+    <h2 id="calendar-heading">Calendar</h2>
+  </dialog>
+</body>
+</html>

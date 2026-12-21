@@ -4,6 +4,7 @@
 
 import { homeStatus } from './five-letters/state.js';
 import { homeStatus as sortedStatus } from './sorted/state.js';
+import { homeStatus as oneLineStatus } from './one-line/state.js';
 
 export const GAMES = [
   {
@@ -21,5 +22,13 @@ export const GAMES = [
     path: '/sorted/',
     sample: ['heat-1', 'heat-2', 'heat-3', 'heat-4'],
     status: sortedStatus,
+  },
+  {
+    id: 'one-line',
+    name: 'One Line',
+    blurb: 'Fill the grid with a single line',
+    path: '/one-line/',
+    sample: ['track', 'track', 'track', '', ''],
+    status: oneLineStatus,
   },
 ];

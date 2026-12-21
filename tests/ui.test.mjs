@@ -134,7 +134,7 @@ test('Sorted shows a puzzle number only when there is a puzzle', () => {
 
 // ---- calendar and past puzzles ----
 
-for (const game of ['five-letters', 'sorted']) {
+for (const game of ['five-letters', 'sorted', 'one-line']) {
   test(`${game}: the page has the calendar and the parts for past puzzles`, () => {
     const html = read(`${game}/index.html`);
     assert.match(html, /<link rel="stylesheet" href="\/shared\/calendar\.css">/);
@@ -163,4 +163,27 @@ test('both games reload when their page is out of date', () => {
 
 test("the calendar marks the puzzle being shown as this page, not as today's date", () => {
   assert.match(read('shared/calendar.js'), /setAttribute\('aria-current', 'page'\)/);
+});
+
+// ---- One Line ----
+
+test('drawing a line never scrolls the page or selects anything', () => {
+  const block = /\n\.board \{([^}]*)\}/.exec(read('one-line/game.css'))[1];
+  assert.match(block, /touch-action: none/);
+  assert.match(block, /-webkit-user-select: none/);
+  assert.match(block, /-webkit-touch-callout: none/);
+});
+
+test('One Line reloads when out of date, without saving over the other tab', () => {
+  const js = read('one-line/game.js');
+  const stale = js.indexOf('watchForChanges(dayKey(n), () => { stale = true; location.reload(); });');
+  assert.ok(stale > 0);
+  assert.ok(stale < js.indexOf('if (day === today) watchForNewDay('));
+  assert.match(js, /if \(!stale\) saveDay\(/);
+});
+
+test('One Line borrows no other game\'s name', () => {
+  for (const f of ['one-line/game.js', 'one-line/index.html', 'one-line/game.css']) {
+    assert.doesNotMatch(read(f), /\bZip\b|Flow Free|Numberlink/i, f);
+  }
 });

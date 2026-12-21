@@ -1,4 +1,4 @@
-.PHONY: node test check serve words guard guard-sorted guard-sorted-first puzzles
+.PHONY: node test check serve words guard guard-sorted guard-sorted-first guard-one-line guard-one-line-first puzzles one-line
 
 node:
 	tools/install-node.sh
@@ -25,5 +25,14 @@ guard-sorted:
 guard-sorted-first:
 	.bin/node tools/answers-guard.mjs --sorted-first site/sorted/puzzles.js
 
+guard-one-line:
+	.bin/node tools/answers-guard.mjs --one-line "$(OLD_PUZZLES)" site/one-line/puzzles.js
+
+guard-one-line-first:
+	.bin/node tools/answers-guard.mjs --one-line-first site/one-line/puzzles.js
+
 puzzles:
 	.bin/node tools/puzzles/review.mjs $(FROM) $(TO)
+
+one-line:
+	.bin/node tools/one-line/generate.mjs $(COUNT)

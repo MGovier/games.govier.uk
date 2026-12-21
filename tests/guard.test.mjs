@@ -82,3 +82,19 @@ test('a first Sorted deploy cannot launch in the past', () => {
   const [problem] = checkFirstLaunch('2026-12-21', '2026-12-23');
   assert.match(problem, /SORTED_LAUNCH is 2026-12-21, before today \(2026-12-23\)/);
 });
+
+import { ONE_LINE } from '../tools/answers-guard.mjs';
+
+test("a new game may start on the site's first day, but on no other past date", () => {
+  assert.deepEqual(checkFirstLaunch('2026-12-14', '2026-12-23', ONE_LINE), []);
+  for (const past of ['2026-12-13', '2026-12-15', '2026-12-22']) {
+    assert.equal(checkFirstLaunch(past, '2026-12-23', ONE_LINE).length, 1, past);
+  }
+});
+
+test('the guard covers One Line and names it', () => {
+  const line = ['a', 'b', 'c', 'd', 'e'].map(path => ({ level: 1, dots: 'a', path }));
+  const next = line.map((p, i) => (i === 2 ? { ...p, level: 2 } : p));
+  assert.match(checkPuzzles(line, next, launch, today, ONE_LINE)[0], /^One Line puzzle #3/);
+  assert.match(checkFirstLaunch('2026-12-21', '2026-12-23', ONE_LINE)[0], /^One Line: ONE_LINE_LAUNCH is/);
+});
