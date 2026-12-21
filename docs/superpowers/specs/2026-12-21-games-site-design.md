@@ -7,7 +7,7 @@ Date: 2026-12-21 · Status: approved
 A small site at **games.govier.uk** offering a growing set of daily "brain
 game" puzzles. Each game has one puzzle per day, the same for everyone. The
 homepage lists the games as buttons and shows, for each, whether you have
-completed it today. It is for Merlin (and whoever he shares it with) to play
+completed it today. It is for Merlin (and whoever they share it with) to play
 as a daily habit, so it should feel delightful to come back to: whimsical,
 polished, full of small animations and celebratory effects.
 
