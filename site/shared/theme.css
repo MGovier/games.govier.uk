@@ -124,8 +124,10 @@ html.light body {
 
 /* ---------------- Starlight ---------------- */
 
+/* Safari fills the areas behind its toolbar and the status bar with the plain
+   background colour, so it has to match the bottom of the gradient. */
 html.dark body {
-  background: radial-gradient(120% 90% at 50% 0%, #2a2f6e 0%, #14173d 55%, #0a0c24 100%) fixed;
+  background: var(--page) radial-gradient(120% 90% at 50% 0%, #2a2f6e 0%, #14173d 55%, #0a0c24 100%) fixed;
 }
 
 .dark .doodle { display: none; }
