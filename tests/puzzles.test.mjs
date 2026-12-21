@@ -38,7 +38,7 @@ test('tiles are capitals and fit on a phone', () => {
     for (const t of p.groups.flatMap(g => g.tiles)) {
       assert.match(t, TILE, `${label(i)}: ${t}`);
       assert.ok(t.length <= 16, `${label(i)}: ${t} is over 16 characters`);
-      for (const w of t.split(' ')) assert.ok(w.length <= 11, `${label(i)}: ${w} is over 11 letters`);
+      for (const w of t.split(' ')) assert.ok(w.length <= 10, `${label(i)}: ${w} is over 10 letters`);
     }
   });
 });

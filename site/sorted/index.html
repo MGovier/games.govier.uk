@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sorted · Daily Puzzles</title>
+  <meta name="description" content="Sort sixteen tiles into four hidden groups. A new puzzle every day.">
+  <meta property="og:title" content="Sorted">
+  <meta property="og:description" content="Sort sixteen tiles into four hidden groups. A new puzzle every day.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://games.govier.uk/sorted/">
+  <meta property="og:image" content="https://games.govier.uk/og.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/shared/theme-init.js"></script>
+  <link rel="preload" href="/shared/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/sorted/game.css">
+  <script type="module" src="/sorted/game.js"></script>
+</head>
+<body class="game-page">
+  <div class="sky" aria-hidden="true"></div>
+  <main class="page game">
+    <div class="topbar">
+      <a class="back" href="/">← Daily Puzzles</a>
+      <div class="actions">
+        <button class="icon-button" id="help-open" type="button" aria-label="How to play">?</button>
+        <button class="icon-button" id="stats-open" type="button" aria-label="Statistics">
+          <svg class="stats-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20V15"/></svg>
+        </button>
+        <button class="icon-button toggle" type="button" aria-label="Switch theme">
+          <span class="toggle-icons" aria-hidden="true">
+            <svg class="icon-moon" viewBox="0 0 32 32"><path d="M21 4a12 12 0 1 0 7 17A10 10 0 0 1 21 4z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><line x1="16" y1="25.5" x2="16" y2="29.5"/><line x1="2.5" y1="16" x2="6.5" y2="16"/><line x1="25.5" y1="16" x2="29.5" y2="16"/><line x1="6.5" y1="6.5" x2="9.3" y2="9.3"/><line x1="22.7" y1="22.7" x2="25.5" y2="25.5"/><line x1="6.5" y1="25.5" x2="9.3" y2="22.7"/><line x1="22.7" y1="9.3" x2="25.5" y2="6.5"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <header class="game-head">
+      <h1><span class="title-squiggle">Sorted</span></h1>
+      <p class="meta" id="meta"></p>
+    </header>
+
+    <p class="intro" id="intro">Find four groups of four.</p>
+
+    <div class="board" id="board">
+      <div class="bands" id="bands"></div>
+      <div class="grid" id="grid" role="group" aria-label="Tiles left to sort"></div>
+    </div>
+
+    <div class="lives" id="lives">
+      <span class="lives-label" aria-hidden="true">Mistakes left</span>
+      <span class="lives-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="visually-hidden" id="lives-text"></span>
+    </div>
+
+    <div class="controls" id="controls">
+      <button class="button quiet" id="shuffle" type="button">Shuffle</button>
+      <button class="button quiet" id="deselect" type="button">Deselect</button>
+      <button class="button" id="submit" type="button" disabled>Submit</button>
+    </div>
+
+    <div class="no-puzzle" id="no-puzzle" hidden>
+      <h2 id="no-puzzle-title">No puzzle today</h2>
+      <p id="no-puzzle-text">New ones are on the way. Check back soon.</p>
+      <a class="button" href="/">Back to Daily Puzzles</a>
+    </div>
+    <noscript><p>Sorted needs JavaScript to run.</p></noscript>
+  </main>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <p class="visually-hidden" id="announce" aria-live="polite"></p>
+  <div class="fx" aria-hidden="true"></div>
+
+  <dialog class="panel" id="help" aria-labelledby="help-title">
+    <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
+    <h2 id="help-title">How to play</h2>
+    <p>Sixteen tiles hide four groups of four that share a link. Tap four tiles you think belong together and press <strong>Submit</strong>.</p>
+    <p>Watch out: some tiles look as if they fit more than one group. Only one way of sorting all sixteen works.</p>
+    <p>Get a group right and it locks into place. Get it wrong and you lose a life. You have four. If three of your four are right, you&rsquo;ll be told you&rsquo;re one away.</p>
+    <p>Each group has a heat level, from mild to devious:</p>
+    <div class="example" role="img" aria-label="Heat levels: mild, warm, hot and devious">
+      <span class="heat heat-1">Mild</span><span class="heat heat-2">Warm</span><span class="heat heat-3">Hot</span><span class="heat heat-4">Devious</span>
+    </div>
+    <p class="small">There&rsquo;s a new puzzle every day at midnight, UK time. Your progress is saved in this browser only.</p>
+    <button class="button" type="button" data-close autofocus>Let&rsquo;s play</button>
+  </dialog>
+
+  <dialog class="panel" id="results" aria-labelledby="results-title">
+    <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
+    <h2 id="results-title">Statistics</h2>
+    <dl class="stats">
+      <div><dt>Played</dt><dd id="stat-played">0</dd></div>
+      <div><dt>Win %</dt><dd id="stat-wins">0</dd></div>
+      <div><dt>Streak</dt><dd id="stat-current">0</dd></div>
+      <div><dt>Best</dt><dd id="stat-best">0</dd></div>
+    </dl>
+    <h3>Mistakes</h3>
+    <ol class="dist" id="dist"></ol>
+    <div class="results-foot" id="results-foot" hidden>
+      <p class="next">Next puzzle in <strong id="countdown">--:--:--</strong></p>
+      <button class="button" id="copy" type="button">Copy result</button>
+      <p class="copied" id="copied" role="status"></p>
+      <div class="copy-fallback" id="copy-fallback" hidden>
+        <label for="copy-text">Copy this text</label>
+        <textarea id="copy-text" rows="9" readonly></textarea>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

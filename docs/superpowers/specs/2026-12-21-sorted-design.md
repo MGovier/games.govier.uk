@@ -155,7 +155,8 @@ export const PUZZLES = [
 - exactly 4 groups of 4 tiles, levels 1–4 once each;
 - 16 different tiles, compared case- and space-insensitively;
 - each tile at most 16 characters including spaces, no word in it longer than
-  11 letters, so it fits a 320px-wide phone in two lines;
+  10 letters, so it fits a 320px-wide phone in two lines (11 was measured
+  and does not fit at a readable size);
 - no tile appears again within 30 puzzles; no theme text repeats exactly within
   14 puzzles;
 - the list only grows, and played puzzles never change (the CI guard extended

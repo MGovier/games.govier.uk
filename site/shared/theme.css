@@ -18,6 +18,14 @@ html.light {
   --on-correct: #1f1f1f;
   --on-present: #1f1f1f;
   --on-absent: #1f1f1f;
+  --heat-1: #ffe066;
+  --heat-2: #ff9f43;
+  --heat-3: #ec6a45;
+  --heat-4: #7b3fa6;
+  --on-heat-1: #1f1f1f;
+  --on-heat-2: #1f1f1f;
+  --on-heat-3: #1f1f1f;
+  --on-heat-4: #ffffff;
   --wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
   --wobble-key: 12px 4px 10px 5px / 5px 10px 4px 12px;
 }
@@ -36,6 +44,14 @@ html.dark {
   --on-correct: #04140d;
   --on-present: #3a2700;
   --on-absent: #d4d7f5;
+  --heat-1: #ffd36e;
+  --heat-2: #ff9b54;
+  --heat-3: #e05252;
+  --heat-4: #7d4dd6;
+  --on-heat-1: #3a2700;
+  --on-heat-2: #2a1200;
+  --on-heat-3: #1a0303;
+  --on-heat-4: #ffffff;
 }
 
 /* ---------------- Sketchbook ---------------- */
@@ -180,3 +196,15 @@ html.dark body {
 .dark .tile.correct { border-color: var(--correct); box-shadow: 0 0 18px rgba(47, 191, 131, 0.7); }
 .dark .tile.present { border-color: var(--present); box-shadow: 0 0 18px rgba(255, 211, 110, 0.6); }
 .dark .tile.absent { border-color: var(--absent); box-shadow: none; }
+
+/* Sorted's heat levels, mild to devious: lighter to darker in both themes,
+   and always shown with their name, so colour is never the only cue. */
+.heat-1 { background: var(--heat-1) !important; color: var(--on-heat-1) !important; }
+.heat-2 { background: var(--heat-2) !important; color: var(--on-heat-2) !important; }
+.heat-3 { background: var(--heat-3) !important; color: var(--on-heat-3) !important; }
+.heat-4 { background: var(--heat-4) !important; color: var(--on-heat-4) !important; }
+
+.dark .heat-1 { box-shadow: 0 0 16px rgba(255, 211, 110, 0.55); }
+.dark .heat-2 { box-shadow: 0 0 16px rgba(255, 155, 84, 0.55); }
+.dark .heat-3 { box-shadow: 0 0 16px rgba(224, 82, 82, 0.55); }
+.dark .heat-4 { box-shadow: 0 0 16px rgba(125, 77, 214, 0.65); }
