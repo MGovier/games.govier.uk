@@ -4,7 +4,7 @@ import { createStore } from '../site/shared/storage.js';
 import { markCompleted, siteStreak } from '../site/shared/streak.js';
 import { loadDay, saveDay, recordFinish, finish, homeStatus } from '../site/five-letters/state.js';
 import { newGame, answerFor } from '../site/five-letters/logic.js';
-import { LAUNCH_DATE } from '../site/shared/day.js';
+import { LAUNCH_DATE, addDays } from '../site/shared/day.js';
 import { GAMES } from '../site/games.js';
 
 function fakeBacking() {
@@ -75,11 +75,14 @@ test('siteStreak is 0 with no completions or corrupt data', () => {
   assert.equal(siteStreak(createStore(backing), '2026-12-21'), 0);
 });
 
-test('markCompleted keeps one entry per day', () => {
+test('markCompleted counts a day once however often it is marked', () => {
   const store = createStore(fakeBacking());
   markCompleted(store, '2026-12-21');
   markCompleted(store, '2026-12-21');
-  assert.deepEqual(store.get('completions', []), ['2026-12-21']);
+  assert.equal(siteStreak(store, '2026-12-21'), 1);
+  markCompleted(store, '2026-12-22');
+  markCompleted(store, '2026-12-21');
+  assert.equal(siteStreak(store, '2026-12-22'), 2);
 });
 
 // ---- per-day record ----
@@ -225,4 +228,31 @@ test('loadStats rejects non-numeric distribution entries', () => {
   const store = createStore(fakeBacking());
   store.set('five-letters:stats', { played: 1, wins: 1, dist: ['x', 0, 0, 0, 0, 0], current: 1, best: 1, lastPuzzle: 1 });
   assert.deepEqual(loadStats(store).dist, [0, 0, 0, 0, 0, 0]);
+});
+
+test('siteStreak keeps counting past 400 days', () => {
+  const store = createStore(fakeBacking());
+  let day = '2026-12-21';
+  for (let i = 0; i < 450; i++) { markCompleted(store, day); day = addDays(day, 1); }
+  const last = addDays(day, -1);
+  assert.equal(siteStreak(store, last), 450);
+  assert.equal(siteStreak(store, day), 450); // today not done yet
+  assert.equal(siteStreak(store, addDays(day, 1)), 0); // a day missed
+});
+
+test('siteStreak carries on from the old completions list', () => {
+  const backing = fakeBacking();
+  backing.setItem('gg:v1:completions', JSON.stringify(['2026-12-18', '2026-12-20', '2026-12-21']));
+  const store = createStore(backing);
+  assert.equal(siteStreak(store, '2026-12-21'), 2);
+  markCompleted(store, '2026-12-22');
+  assert.equal(siteStreak(store, '2026-12-22'), 3);
+});
+
+test('siteStreak ignores a corrupt streak record', () => {
+  const backing = fakeBacking();
+  backing.setItem('gg:v1:streak', JSON.stringify({ start: 7, end: 'x' }));
+  assert.equal(siteStreak(createStore(backing), '2026-12-21'), 0);
+  backing.setItem('gg:v1:streak', JSON.stringify({ start: '2026-12-22', end: '2026-12-21' }));
+  assert.equal(siteStreak(createStore(backing), '2026-12-21'), 0);
 });
