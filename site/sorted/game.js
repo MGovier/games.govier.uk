@@ -5,17 +5,20 @@ import {
   submit, toggle, remaining, shuffled, shareText, LEVEL_NAMES, MAX_MISTAKES, WIN_MESSAGES,
 } from './logic.js';
 import { SORTED_LAUNCH } from './puzzles.js';
-import { sortedNumber, loadDay, saveDay, finish, loadStats, settle, currentStreak } from './state.js';
+import { sortedNumber, loadDay, saveDay, loadStats, dayState, dayKey } from './state.js';
 import { createStore } from '../shared/storage.js';
-import { ukDate, longDate, msUntilNextUkMidnight } from '../shared/day.js';
+import { chosenDay, ukDate, longDate, shortDate, msUntilNextUkMidnight } from '../shared/day.js';
+import { watchForChanges } from '../shared/changes.js';
 import { watchForNewDay } from '../shared/new-day.js';
+import { initCalendar } from '../shared/calendar.js';
 import { currentTheme, initThemeToggle } from '../shared/theme.js';
 import { play, celebrate, initSky, motionOK } from '../shared/effects.js';
 
 const store = createStore();
-const day = ukDate(new Date());
+const today = ukDate(new Date());
+const day = chosenDay(location.search, SORTED_LAUNCH, today); // the puzzle's day, today's unless ?day= says otherwise
 const n = sortedNumber(day);
-const saved = settle(store, n, day);
+const saved = loadDay(store, n);
 let game = saved?.game;
 let order = saved?.order;
 let selection = [];
@@ -172,7 +175,7 @@ function announce(text) {
 // ---------- playing ----------
 
 function save() {
-  saveDay(store, n, game, order);
+  saveDay(store, n, game, order, ukDate(new Date()));
 }
 
 function choose(tile) {
@@ -196,9 +199,7 @@ async function onSubmit() {
     return;
   }
   game = next;
-  save();
-  // Record a finished game now, so leaving during the animation loses nothing.
-  if (event === 'won' || event === 'lost') finish(store, n, game, day);
+  save(); // before the animation, so leaving during it loses nothing
   busy = true;
   drawControls();
 
@@ -298,17 +299,26 @@ for (const d of document.querySelectorAll('dialog')) {
 $('help-open').addEventListener('click', () => openDialog($('help')));
 $('stats-open').addEventListener('click', () => openResults());
 
+const calendar = initCalendar({
+  dialog: $('calendar'), path: '/sorted/', launch: SORTED_LAUNCH, shownDay: day, stateOf: k => dayState(store, k),
+});
+$('calendar-open').addEventListener('click', () => calendar.open());
+$('results-calendar').addEventListener('click', () => {
+  $('results').close();
+  calendar.open();
+});
+
 let countdownTimer;
 
 function openResults() {
-  const stats = loadStats(store);
+  const stats = loadStats(store, ukDate(new Date()));
   const done = game && game.status !== 'playing';
   $('results-title').textContent = game?.status === 'won' ? WIN_MESSAGES[game.mistakes]
     : game?.status === 'lost' ? 'Not this time' : 'Statistics';
 
   $('stat-played').textContent = stats.played;
   $('stat-wins').textContent = stats.played ? Math.round((stats.wins / stats.played) * 100) : 0;
-  $('stat-current').textContent = currentStreak(stats, n);
+  $('stat-current').textContent = stats.current;
   $('stat-best').textContent = stats.best;
 
   const dist = $('dist');
@@ -327,10 +337,12 @@ function openResults() {
   });
 
   $('results-foot').hidden = !done;
+  $('next').hidden = day !== today;
+  $('results-calendar').hidden = day === today;
   $('copied').textContent = '';
   $('copy-fallback').hidden = true;
   clearInterval(countdownTimer);
-  if (done) {
+  if (done && day === today) {
     const tick = () => {
       const ms = msUntilNextUkMidnight(new Date());
       const s = Math.max(0, Math.floor(ms / 1000));
@@ -365,15 +377,21 @@ $('copy').addEventListener('click', async () => {
   }
 });
 
-// ---------- a new day ----------
+// ---------- an out-of-date page ----------
 
-watchForNewDay(day, () => location.reload());
+// Set before the new-day watcher, whose move to the new puzzle must win when
+// the Back button brings back yesterday's page.
+watchForChanges(dayKey(n), () => location.reload());
+
+// A past puzzle stays open; today's page moves on to the new day's puzzle.
+if (day === today) watchForNewDay(day, () => location.replace(location.pathname));
 
 // ---------- start ----------
 
 initSky();
 initThemeToggle(document.querySelector('.toggle'));
-$('meta').textContent = `${game ? `#${n} · ` : ''}${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' }).format(new Date())}`;
+$('meta').textContent = `${game ? `#${n} · ` : ''}${shortDate(day)}`;
+$('past').hidden = day === today;
 
 if (!game) {
   for (const id of ['intro', 'board', 'lives', 'controls']) $(id).hidden = true;

@@ -3,14 +3,12 @@
 
 import { puzzleFor, newGame, startOrder, sameSet, MAX_MISTAKES } from './logic.js';
 import { SORTED_LAUNCH } from './puzzles.js';
-import { markCompleted } from '../shared/streak.js';
-import { puzzleNumber, longDate } from '../shared/day.js';
+import { saveGame, finishDate, summarise } from '../shared/game-stats.js';
+import { addDays, puzzleNumber, longDate } from '../shared/day.js';
 
-const dayKey = n => `sorted:day:${n}`;
-const STATS_KEY = 'sorted:stats';
+export const dayKey = n => `sorted:day:${n}`;
+const dayOf = n => addDays(SORTED_LAUNCH, n - 1);
 const DIST = MAX_MISTAKES + 1; // wins with 0..3 mistakes, then losses
-
-const EMPTY_STATS = { played: 0, wins: 0, dist: Array(DIST).fill(0), current: 0, best: 0, lastPuzzle: 0 };
 
 /** Sorted's puzzle number for the UK date `day`. */
 export function sortedNumber(day) {
@@ -40,56 +38,35 @@ export function loadDay(store, n) {
   return { game, order };
 }
 
-export function saveDay(store, n, game, order) {
-  store.set(dayKey(n), { guesses: game.guesses, order });
-}
-
-export function loadStats(store) {
-  const s = store.get(STATS_KEY, null);
-  const ok = s && typeof s === 'object' && Array.isArray(s.dist) && s.dist.length === DIST
-    && s.dist.every(Number.isFinite)
-    && ['played', 'wins', 'current', 'best', 'lastPuzzle'].every(k => Number.isFinite(s[k]));
-  return ok ? s : EMPTY_STATS;
-}
-
-/** Stats after finishing puzzle `n`. Recording the same puzzle again changes nothing. */
-export function recordFinish(stats, n, game) {
-  if (stats.lastPuzzle === n) return stats;
-  const won = game.status === 'won';
-  const dist = [...stats.dist];
-  dist[won ? game.mistakes : MAX_MISTAKES]++;
-  const current = won ? (stats.lastPuzzle === n - 1 ? stats.current + 1 : 1) : 0;
-  return {
-    played: stats.played + 1,
-    wins: stats.wins + (won ? 1 : 0),
-    dist,
-    current,
-    best: Math.max(stats.best, current),
-    lastPuzzle: n,
-  };
-}
-
-/** Record a finished game: saves the stats and marks today complete. */
-export function finish(store, n, game, today) {
-  const stats = recordFinish(loadStats(store), n, game);
-  store.set(STATS_KEY, stats);
-  markCompleted(store, today);
-  return stats;
-}
-
 /**
- * Load puzzle `n` and, if it is finished but its result was never recorded
- * (the page was left during an animation), record it now. Safe to repeat.
+ * Save puzzle `n`; `today` is the UK date now, kept if the game is over. A
+ * finished puzzle stays as it was, whatever an out-of-date page tries to save.
  */
-export function settle(store, n, today) {
-  const day = loadDay(store, n);
-  if (day && day.game.status !== 'playing') finish(store, n, day.game, today);
-  return day;
+export function saveDay(store, n, game, order, today) {
+  if (loadDay(store, n).game.status !== 'playing') return;
+  saveGame(store, dayKey(n), { guesses: game.guesses, order }, { over: game.status !== 'playing', ownDay: dayOf(n), today });
 }
 
-/** The win streak to show on puzzle `n`: 0 once a day has been missed. */
-export function currentStreak(stats, n) {
-  return stats.lastPuzzle >= n - 1 ? stats.current : 0;
+/** How puzzle `n` stands: 'none' (no such puzzle), 'unplayed', 'playing', 'won' or 'lost'. */
+export function dayState(store, n) {
+  const day = loadDay(store, n);
+  if (!day) return 'none';
+  const { status, guesses } = day.game;
+  return status === 'playing' && !guesses.length ? 'unplayed' : status;
+}
+
+/** The player's statistics on the UK date `today`. */
+export function loadStats(store, today) {
+  const results = [];
+  const todayN = sortedNumber(today);
+  for (let n = 1; n <= todayN; n++) {
+    const game = loadDay(store, n)?.game;
+    if (!game || game.status === 'playing') continue;
+    const won = game.status === 'won';
+    // After a loss there are MAX_MISTAKES mistakes, which is the last bucket.
+    results.push({ n, won, bucket: game.mistakes, onDay: finishDate(store.get(dayKey(n), null)) === dayOf(n) });
+  }
+  return summarise(results, todayN, DIST);
 }
 
 const mistakesText = m => (m === 0 ? 'no mistakes' : m === 1 ? '1 mistake' : `${m} mistakes`);

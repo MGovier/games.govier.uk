@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createStore } from '../site/shared/storage.js';
 import { markCompleted, siteStreak } from '../site/shared/streak.js';
-import { loadDay, saveDay, recordFinish, finish, homeStatus } from '../site/five-letters/state.js';
+import { loadDay, saveDay, loadStats, dayState, homeStatus } from '../site/five-letters/state.js';
 import { newGame, answerFor } from '../site/five-letters/logic.js';
 import { LAUNCH_DATE, addDays } from '../site/shared/day.js';
 import { GAMES } from '../site/games.js';
@@ -53,6 +53,14 @@ test('store works with no storage at all', () => {
   assert.equal(store.get('k', null), 'v');
 });
 
+test('store sees what another tab saved since', () => {
+  const backing = fakeBacking();
+  const [a, b] = [createStore(backing), createStore(backing)];
+  a.set('k', 1);
+  b.set('k', 2);
+  assert.equal(a.get('k', 0), 2);
+});
+
 // ---- site streak ----
 
 test('siteStreak counts consecutive days ending today or yesterday', () => {
@@ -91,7 +99,7 @@ test('markCompleted counts a day once however often it is marked', () => {
 test('loadDay restores a saved game', () => {
   const store = createStore(fakeBacking());
   const answer = answerFor(4);
-  saveDay(store, 4, newGame(answer, ['crane', answer]));
+  saveDay(store, 4, newGame(answer, ['crane', answer]), '2026-12-17');
   const g = loadDay(store, 4);
   assert.equal(g.answer, answer);
   assert.deepEqual(g.guesses, ['crane', answer]);
@@ -110,54 +118,91 @@ test('loadDay gives a fresh game for bad records', () => {
 
 test('loadDay ignores other days', () => {
   const store = createStore(fakeBacking());
-  saveDay(store, 3, newGame(answerFor(3), ['crane']));
+  saveDay(store, 3, newGame(answerFor(3), ['crane']), '2026-12-16');
   assert.deepEqual(loadDay(store, 4).guesses, []);
 });
 
-// ---- stats ----
+// ---- finished days and stats ----
 
-const empty = { played: 0, wins: 0, dist: [0, 0, 0, 0, 0, 0], current: 0, best: 0, lastPuzzle: 0 };
-const won = (n, count) => newGame('spark', [...Array(count - 1).fill('crane'), 'spark']);
-const lost = () => newGame('spark', Array(6).fill('crane'));
+const TODAY = '2026-12-21'; // puzzle 8
+const solve = n => newGame(answerFor(n), [answerFor(n)]);
+const lose = n => newGame(answerFor(n), ['crane', 'moist', 'blond', 'fudge', 'witch', 'lucky', 'pithy'].filter(w => w !== answerFor(n)).slice(0, 6));
 
-test('consecutive wins build a streak', () => {
-  let s = recordFinish(empty, 1, won(1, 3));
-  s = recordFinish(s, 2, won(2, 2));
-  assert.equal(s.current, 2);
-  assert.equal(s.best, 2);
-  assert.equal(s.played, 2);
-  assert.equal(s.wins, 2);
-  assert.deepEqual(s.dist, [0, 1, 1, 0, 0, 0]);
-});
-
-test('a skipped day restarts the streak', () => {
-  let s = recordFinish(empty, 3, won(3, 1));
-  s = recordFinish(s, 5, won(5, 1));
-  assert.equal(s.current, 1);
-});
-
-test('a loss ends the streak but keeps the best', () => {
-  let s = recordFinish(empty, 1, won(1, 1));
-  s = recordFinish(s, 2, won(2, 1));
-  s = recordFinish(s, 3, lost());
-  assert.equal(s.current, 0);
-  assert.equal(s.best, 2);
-  assert.equal(s.played, 3);
-  assert.equal(s.wins, 2);
-  assert.deepEqual(s.dist, [2, 0, 0, 0, 0, 0]);
-});
-
-test('recording the same puzzle twice changes nothing', () => {
-  const s = recordFinish(empty, 1, won(1, 2));
-  assert.deepEqual(recordFinish(s, 1, won(1, 2)), s);
-});
-
-test('finish saves stats and marks the day complete', () => {
+test('finishing on the day counts everywhere', () => {
   const store = createStore(fakeBacking());
-  const s = finish(store, 1, won(1, 4), '2026-12-21');
-  assert.equal(s.wins, 1);
-  assert.deepEqual(store.get('five-letters:stats', null), s);
-  assert.equal(siteStreak(store, '2026-12-21'), 1);
+  saveDay(store, 7, solve(7), '2026-12-20');
+  saveDay(store, 8, solve(8), TODAY);
+  assert.deepEqual(loadStats(store, TODAY), { played: 2, wins: 2, dist: [2, 0, 0, 0, 0, 0], current: 2, best: 2 });
+  assert.equal(siteStreak(store, TODAY), 2);
+});
+
+test('a day caught up later leaves the homepage streak alone', () => {
+  const store = createStore(fakeBacking());
+  saveDay(store, 8, solve(8), TODAY);
+  saveDay(store, 7, solve(7), TODAY);
+  assert.equal(siteStreak(store, TODAY), 1);
+  const stats = loadStats(store, TODAY);
+  assert.equal(stats.played, 2);
+  assert.equal(stats.current, 1);
+  // Reopening and saving it again changes nothing.
+  saveDay(store, 7, loadDay(store, 7), '2026-12-22');
+  assert.equal(store.get('five-letters:day:7').finished, TODAY);
+  assert.deepEqual(loadStats(store, TODAY), stats);
+});
+
+test('an out-of-date page cannot undo a finished game', () => {
+  const backing = fakeBacking();
+  const [stale, fresh] = [createStore(backing), createStore(backing)];
+  saveDay(stale, 8, newGame(answerFor(8), ['crane']), TODAY);
+  saveDay(fresh, 8, solve(8), TODAY);
+  const stats = loadStats(fresh, TODAY);
+  saveDay(stale, 8, newGame(answerFor(8), ['crane', 'moist']), TODAY);
+  saveDay(stale, 8, lose(8), TODAY);
+  const reopened = createStore(backing);
+  assert.equal(dayState(reopened, 8), 'won');
+  assert.deepEqual(loadStats(reopened, TODAY), stats);
+});
+
+test('an unfinished game has no finish date and is not counted', () => {
+  const store = createStore(fakeBacking());
+  saveDay(store, 8, newGame(answerFor(8), ['crane']), TODAY);
+  assert.equal('finished' in store.get('five-letters:day:8'), false);
+  assert.equal(loadStats(store, TODAY).played, 0);
+  assert.equal(siteStreak(store, TODAY), 0);
+});
+
+test('a loss is played but not charted, and ends the win streak', () => {
+  const store = createStore(fakeBacking());
+  saveDay(store, 7, solve(7), '2026-12-20');
+  saveDay(store, 8, lose(8), TODAY);
+  assert.deepEqual(loadStats(store, TODAY), { played: 2, wins: 1, dist: [1, 0, 0, 0, 0, 0], current: 0, best: 1 });
+  assert.equal(siteStreak(store, TODAY), 2);
+});
+
+test('a missing or corrupt finish date counts as caught up', () => {
+  for (const finished of [undefined, 7, 'yesterday']) {
+    const store = createStore(fakeBacking());
+    store.set('five-letters:day:8', { guesses: [answerFor(8)], finished });
+    const s = loadStats(store, TODAY);
+    assert.equal(s.played, 1);
+    assert.equal(s.current, 0);
+  }
+});
+
+test('dayState covers each state, bad records and blocked storage', () => {
+  const store = createStore(fakeBacking());
+  assert.equal(dayState(store, 0), 'none');
+  assert.equal(dayState(store, 1), 'unplayed');
+  saveDay(store, 1, newGame(answerFor(1), ['crane']), TODAY);
+  assert.equal(dayState(store, 1), 'playing');
+  saveDay(store, 2, solve(2), TODAY);
+  assert.equal(dayState(store, 2), 'won');
+  saveDay(store, 3, lose(3), TODAY);
+  assert.equal(dayState(store, 3), 'lost');
+  store.set('five-letters:day:4', 'junk');
+  assert.equal(dayState(store, 4), 'unplayed');
+  assert.equal(dayState(createStore(throwing), 1), 'unplayed');
+  assert.equal(loadStats(createStore(throwing), TODAY).played, 0);
 });
 
 // ---- homepage status ----
@@ -168,20 +213,19 @@ test('homeStatus covers the four states', () => {
   assert.equal(homeStatus(store, LAUNCH_DATE).state, 'unplayed');
   assert.equal(homeStatus(store, LAUNCH_DATE).label, 'Play today →');
 
-  saveDay(store, 1, newGame(answer, ['crane']));
+  saveDay(store, 1, newGame(answer, ['crane']), LAUNCH_DATE);
   assert.equal(homeStatus(store, LAUNCH_DATE).label, 'In progress');
 
-  saveDay(store, 1, newGame(answer, ['crane', 'moist', answer]));
+  saveDay(store, 1, newGame(answer, ['crane', 'moist', answer]), LAUNCH_DATE);
   const solved = homeStatus(store, LAUNCH_DATE);
   assert.equal(solved.state, 'won');
   assert.equal(solved.label, 'Solved in 3');
   assert.equal(solved.marks.length, 3);
   assert.deepEqual(solved.marks[2], Array(5).fill('correct'));
 
-  const wrong = ['crane', 'moist', 'blond', 'fudge', 'witch', 'lucky'].filter(w => w !== answer).slice(0, 6);
-  while (wrong.length < 6) wrong.push('pithy');
-  saveDay(store, 1, newGame(answer, wrong));
-  const missed = homeStatus(store, LAUNCH_DATE);
+  const other = createStore(fakeBacking());
+  saveDay(other, 1, lose(1), LAUNCH_DATE);
+  const missed = homeStatus(other, LAUNCH_DATE);
   assert.equal(missed.state, 'lost');
   assert.equal(missed.label, `Missed: the word was ${answer.toUpperCase()}`);
 });
@@ -200,40 +244,6 @@ test('the registry lists Five Letters then Sorted', () => {
 });
 
 // ---- review fixes ----
-
-import { settle, currentStreak, loadStats } from '../site/five-letters/state.js';
-
-test('settle records a finished game whose stats were never saved', () => {
-  const store = createStore(fakeBacking());
-  const answer = answerFor(7);
-  saveDay(store, 7, newGame(answer, ['crane', answer])); // page left during the reveal
-  const g = settle(store, 7, '2026-12-27');
-  assert.equal(g.status, 'won');
-  assert.equal(store.get('five-letters:stats', null).lastPuzzle, 7);
-  assert.equal(siteStreak(store, '2026-12-27'), 1);
-  settle(store, 7, '2026-12-27');
-  assert.equal(store.get('five-letters:stats', null).played, 1);
-});
-
-test('settle leaves a game in progress alone', () => {
-  const store = createStore(fakeBacking());
-  saveDay(store, 7, newGame(answerFor(7), ['crane']));
-  assert.equal(settle(store, 7, '2026-12-27').status, 'playing');
-  assert.equal(store.get('five-letters:stats', null), null);
-});
-
-test('currentStreak is 0 once a day has been missed', () => {
-  const stats = { ...empty, current: 5, best: 5, lastPuzzle: 5 };
-  assert.equal(currentStreak(stats, 5), 5);
-  assert.equal(currentStreak(stats, 6), 5);
-  assert.equal(currentStreak(stats, 9), 0);
-});
-
-test('loadStats rejects non-numeric distribution entries', () => {
-  const store = createStore(fakeBacking());
-  store.set('five-letters:stats', { played: 1, wins: 1, dist: ['x', 0, 0, 0, 0, 0], current: 1, best: 1, lastPuzzle: 1 });
-  assert.deepEqual(loadStats(store).dist, [0, 0, 0, 0, 0, 0]);
-});
 
 test('siteStreak keeps counting past 400 days', () => {
   const store = createStore(fakeBacking());

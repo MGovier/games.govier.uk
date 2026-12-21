@@ -10,8 +10,8 @@ test('the launch date is a date', () => {
   assert.match(SORTED_LAUNCH, /^\d{4}-\d{2}-\d{2}$/);
 });
 
-test('the first batch has at least 90 puzzles', () => {
-  assert.ok(PUZZLES.length >= 90, `only ${PUZZLES.length} puzzles`);
+test('the first batch has at least 97 puzzles', () => {
+  assert.ok(PUZZLES.length >= 97, `only ${PUZZLES.length} puzzles`);
 });
 
 test('every puzzle has four groups of four, levels 1 to 4 in order', () => {
@@ -87,8 +87,8 @@ test('no field except wordplay is in more than 40% of puzzles', t => {
 import { formatPuzzle } from '../tools/puzzles/review.mjs';
 
 test('the review list shows a puzzle with its tiles and notes', () => {
-  const text = formatPuzzle(PUZZLES[0], 1, '2026-12-21');
-  assert.match(text, /^#1 · Monday 21 December 2026/);
+  const text = formatPuzzle(PUZZLES[7], 8, '2026-12-21');
+  assert.match(text, /^#8 · Monday 21 December 2026/);
   assert.match(text, /TEMPLE · OVAL · MONUMENT · BANK/);
   assert.match(text, /🟨 mild/);
   assert.match(text, /Notes: /);

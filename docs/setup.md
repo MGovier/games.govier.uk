@@ -25,7 +25,7 @@ govier.uk domain is already set up in Cloudflare (see govier.uk's
    it is public on the free plan, do not make it private later: GitHub would
    then ignore the environment's secrets and protection rules.
 3. **Check the launch date.** `LAUNCH_DATE` in `site/shared/day.js` is the UK
-   date of puzzle #1. It is set to 2026-12-21. Once the site is live, never
+   date of puzzle #1. It is set to 2026-12-14. Once the site is live, never
    change it: that would renumber every puzzle and scramble everyone's saved
    progress.
 4. **Deploy.** Merge the first pull request. The deployment creates a Worker
@@ -63,14 +63,14 @@ is accepted.
 ## Sorted puzzles
 
 `site/sorted/puzzles.js` is Sorted's schedule: puzzle *n* is entry *n*,
-counted from `SORTED_LAUNCH` (2026-12-21) in the same file. Every puzzle is
+counted from `SORTED_LAUNCH` (2026-12-14) in the same file. Every puzzle is
 written by hand to the content rules in
 `docs/superpowers/specs/2026-12-21-sorted-design.md`, with `notes` naming its
 red herrings and why each can only go where it is.
 [Writing Sorted puzzles](sorted-puzzle-guide.md) has the craft notes,
 the themes used so far and ideas for the next batch.
 
-The first batch holds 90 puzzles; the last is played on 2027-03-20. After
+The first batch holds 97 puzzles; the last is played on 2027-03-20. After
 that the game says "Back soon" until more are added, so add the next batch
 before then.
 
@@ -88,7 +88,7 @@ From launch day on, the list is **append-only**, like the answer list:
   day (they run once and don't re-run by themselves). Update what depends on
   the date too: the calendar test in `tests/sorted-state.test.mjs`, the
   dates in this file and `docs/sorted-puzzle-guide.md`, and notes that name a
-  day (#5 Christmas Day, #11 New Year's Eve).
+  day (#12 Christmas Day, #18 New Year's Eve).
 - If a late merge has already landed, the push run fails and nothing
   deploys, but `SORTED_LAUNCH` can no longer change in a new commit. Revert
   the merge on `main` instead (that revert's own run also fails, because

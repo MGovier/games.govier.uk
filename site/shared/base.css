@@ -74,6 +74,16 @@ button { font: inherit; color: inherit; }
 
 .back:hover { text-decoration: underline; }
 
+/* Four buttons and the back link on one line on the narrowest phones. */
+@media (max-width: 380px) {
+  .topbar .actions { gap: 0; }
+  .back { font-size: 14px; white-space: nowrap; }
+}
+
+@media (max-width: 340px) {
+  .topbar .icon-button { width: 38px; }
+}
+
 .icon-button {
   width: 44px;
   height: 44px;

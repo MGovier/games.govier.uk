@@ -2,13 +2,11 @@
 // status the homepage shows.
 
 import { answerFor, newGame, scoreGuess, LENGTH, MAX_GUESSES } from './logic.js';
-import { markCompleted } from '../shared/streak.js';
-import { puzzleNumber } from '../shared/day.js';
+import { saveGame, finishDate, summarise } from '../shared/game-stats.js';
+import { LAUNCH_DATE, addDays, puzzleNumber } from '../shared/day.js';
 
-const dayKey = n => `five-letters:day:${n}`;
-const STATS_KEY = 'five-letters:stats';
-
-const EMPTY_STATS = { played: 0, wins: 0, dist: [0, 0, 0, 0, 0, 0], current: 0, best: 0, lastPuzzle: 0 };
+export const dayKey = n => `five-letters:day:${n}`;
+const dayOf = n => addDays(LAUNCH_DATE, n - 1);
 
 function validGuesses(record) {
   const g = record?.guesses;
@@ -22,56 +20,33 @@ export function loadDay(store, n) {
   return newGame(answerFor(n), validGuesses(store.get(dayKey(n), null)));
 }
 
-export function saveDay(store, n, game) {
-  store.set(dayKey(n), { guesses: game.guesses });
-}
-
-export function loadStats(store) {
-  const s = store.get(STATS_KEY, null);
-  const ok = s && typeof s === 'object' && Array.isArray(s.dist) && s.dist.length === MAX_GUESSES
-    && s.dist.every(Number.isFinite)
-    && ['played', 'wins', 'current', 'best', 'lastPuzzle'].every(k => Number.isFinite(s[k]));
-  return ok ? s : EMPTY_STATS;
-}
-
-/** Stats after finishing puzzle `n`. Recording the same puzzle again changes nothing. */
-export function recordFinish(stats, n, game) {
-  if (stats.lastPuzzle === n) return stats;
-  const won = game.status === 'won';
-  const dist = [...stats.dist];
-  if (won) dist[game.guesses.length - 1]++;
-  const current = won ? (stats.lastPuzzle === n - 1 ? stats.current + 1 : 1) : 0;
-  return {
-    played: stats.played + 1,
-    wins: stats.wins + (won ? 1 : 0),
-    dist,
-    current,
-    best: Math.max(stats.best, current),
-    lastPuzzle: n,
-  };
-}
-
-/** Record a finished game: saves the stats and marks today complete. */
-export function finish(store, n, game, today) {
-  const stats = recordFinish(loadStats(store), n, game);
-  store.set(STATS_KEY, stats);
-  markCompleted(store, today);
-  return stats;
-}
-
 /**
- * Load puzzle `n` and, if it is finished but its result was never recorded
- * (the page was left during the reveal), record it now. Safe to repeat.
+ * Save puzzle `n`; `today` is the UK date now, kept if the game is over. A
+ * finished puzzle stays as it was, whatever an out-of-date page tries to save.
  */
-export function settle(store, n, today) {
-  const game = loadDay(store, n);
-  if (game.status !== 'playing') finish(store, n, game, today);
-  return game;
+export function saveDay(store, n, game, today) {
+  if (loadDay(store, n).status !== 'playing') return;
+  saveGame(store, dayKey(n), { guesses: game.guesses }, { over: game.status !== 'playing', ownDay: dayOf(n), today });
 }
 
-/** The win streak to show on puzzle `n`: 0 once a day has been missed. */
-export function currentStreak(stats, n) {
-  return stats.lastPuzzle >= n - 1 ? stats.current : 0;
+/** How puzzle `n` stands: 'none' (no such puzzle), 'unplayed', 'playing', 'won' or 'lost'. */
+export function dayState(store, n) {
+  if (n < 1) return 'none';
+  const { status, guesses } = loadDay(store, n);
+  return status === 'playing' && !guesses.length ? 'unplayed' : status;
+}
+
+/** The player's statistics on the UK date `today`. */
+export function loadStats(store, today) {
+  const results = [];
+  const todayN = puzzleNumber(today);
+  for (let n = 1; n <= todayN; n++) {
+    const { status, guesses } = loadDay(store, n);
+    if (status === 'playing') continue;
+    const won = status === 'won';
+    results.push({ n, won, bucket: won ? guesses.length - 1 : null, onDay: finishDate(store.get(dayKey(n), null)) === dayOf(n) });
+  }
+  return summarise(results, todayN, MAX_GUESSES);
 }
 
 /** What the homepage card shows for today. */

@@ -2,9 +2,8 @@
 // (Europe/London) as 'YYYY-MM-DD', so everyone gets the same puzzle and it
 // changes at UK midnight.
 
-// Puzzle #1. Set to the UK date of the first deploy in the change that goes
-// live, then never change it: it would renumber every puzzle.
-export const LAUNCH_DATE = '2026-12-21';
+// The UK date of puzzle #1. Never change it: it would renumber every puzzle.
+export const LAUNCH_DATE = '2026-12-14';
 
 const DAY_MS = 86400000;
 
@@ -61,4 +60,21 @@ const longFormat = new Intl.DateTimeFormat('en-GB', {
 /** 'Monday 21 December' for '2026-12-21'. */
 export function longDate(day) {
   return longFormat.format(new Date(utcMidnight(day))).replace(',', '');
+}
+
+const shortFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' });
+
+/** '14 Dec' for '2026-12-14'. */
+export function shortDate(day) {
+  return shortFormat.format(new Date(utcMidnight(day)));
+}
+
+/**
+ * The day whose puzzle a page shows: the one named by ?day= in `search` if it
+ * is a real date from `launch` to `today`, otherwise `today`.
+ */
+export function chosenDay(search, launch, today) {
+  const day = new URLSearchParams(search).get('day') ?? '';
+  const real = /^\d{4}-\d{2}-\d{2}$/.test(day) && fromUtc(utcMidnight(day)) === day;
+  return real && day >= launch && day <= today ? day : today;
 }

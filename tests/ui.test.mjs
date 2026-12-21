@@ -131,3 +131,36 @@ test('Sorted shows a puzzle number only when there is a puzzle', () => {
   const js = read('sorted/game.js');
   assert.match(js, /\$\('meta'\)\.textContent = `\$\{game \? `#\$\{n\} · ` : ''\}/);
 });
+
+// ---- calendar and past puzzles ----
+
+for (const game of ['five-letters', 'sorted']) {
+  test(`${game}: the page has the calendar and the parts for past puzzles`, () => {
+    const html = read(`${game}/index.html`);
+    assert.match(html, /<link rel="stylesheet" href="\/shared\/calendar\.css">/);
+    assert.match(html, /<button class="icon-button" id="calendar-open" type="button" aria-label="Calendar">/);
+    assert.match(html, /<dialog class="panel" id="calendar" aria-labelledby="calendar-heading">/);
+    assert.match(html, new RegExp(`<a id="today-link" href="/${game}/">`));
+    assert.match(html, /id="results-calendar"/);
+    assert.match(html, /Missed a day\? Open the calendar to play it\./);
+  });
+
+  test(`${game}: only today's page moves on at midnight, dropping any ?day=`, () => {
+    const js = read(`${game}/game.js`);
+    assert.match(js, /if \(day === today\) watchForNewDay\(day, \(\) => location\.replace\(location\.pathname\)\);/);
+    assert.equal(js.match(/watchForNewDay\(/g).length, 1);
+  });
+}
+
+test('both games reload when their page is out of date', () => {
+  for (const game of ['five-letters', 'sorted']) {
+    const js = read(`${game}/game.js`);
+    const stale = js.indexOf('watchForChanges(dayKey(n), () => location.reload());');
+    assert.ok(stale > 0, game);
+    assert.ok(stale < js.indexOf('if (day === today) watchForNewDay('), `${game}: moving to a new day must win`);
+  }
+});
+
+test("the calendar marks the puzzle being shown as this page, not as today's date", () => {
+  assert.match(read('shared/calendar.js'), /setAttribute\('aria-current', 'page'\)/);
+});

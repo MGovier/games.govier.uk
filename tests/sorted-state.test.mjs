@@ -6,7 +6,7 @@ import { addDays, longDate } from '../site/shared/day.js';
 import { PUZZLES, SORTED_LAUNCH } from '../site/sorted/puzzles.js';
 import { newGame, startOrder, submit } from '../site/sorted/logic.js';
 import {
-  sortedNumber, loadDay, saveDay, loadStats, recordFinish, finish, settle, currentStreak, homeStatus,
+  sortedNumber, loadDay, saveDay, loadStats, dayState, homeStatus,
 } from '../site/sorted/state.js';
 
 function fakeBacking() {
@@ -52,7 +52,7 @@ test('saveDay and loadDay round-trip', () => {
   const s = store();
   const game = play([G2, WRONGS[1]]);
   const order = [...startOrder(P, 1)].reverse();
-  saveDay(s, 1, game, order);
+  saveDay(s, 1, game, order, SORTED_LAUNCH);
   const back = loadDay(s, 1);
   assert.deepEqual(back.game.guesses, game.guesses);
   assert.equal(back.game.mistakes, 1);
@@ -93,79 +93,90 @@ test('loadDay survives corrupt storage', () => {
   assert.equal(loadDay(createStore(backing), 1).game.guesses.length, 0);
 });
 
-const EMPTY = loadStats(store());
+const DAY2 = addDays(SORTED_LAUNCH, 1);
+const WIN = [G1, G2, G3, G4];
+const winOf = n => PUZZLES[n - 1].groups.reduce((g, { tiles }) => submit(g, tiles).game, newGame(PUZZLES[n - 1]));
+const save = (s, n, game, today) => saveDay(s, n, game, startOrder(PUZZLES[n - 1], n), today);
 
-test('recordFinish counts wins by mistakes and losses last', () => {
-  const s = recordFinish(EMPTY, 1, play([WRONGS[0], WRONGS[1], G1, G2, G3, G4]));
-  assert.deepEqual(s.dist, [0, 0, 1, 0, 0]);
-  assert.equal(s.wins, 1);
-  assert.equal(s.current, 1);
-  const l = recordFinish(s, 2, play(WRONGS));
-  assert.deepEqual(l.dist, [0, 0, 1, 0, 1]);
-  assert.equal(l.current, 0);
-  assert.equal(l.best, 1);
-  assert.equal(l.played, 2);
-});
-
-test('recordFinish is idempotent and streaks need the previous day', () => {
-  const win = play([G1, G2, G3, G4]);
-  const s = recordFinish(EMPTY, 1, win);
-  assert.deepEqual(recordFinish(s, 1, win), s);
-  assert.equal(recordFinish(s, 2, win).current, 2);
-  assert.equal(recordFinish(s, 3, win).current, 1);
-});
-
-test('finish saves stats and marks the day complete', () => {
+test('stats count wins by mistakes and losses last', () => {
   const s = store();
-  const stats = finish(s, 1, play([G1, G2, G3, G4]), SORTED_LAUNCH);
-  assert.deepEqual(s.get('sorted:stats', null), stats);
-  assert.equal(siteStreak(s, SORTED_LAUNCH), 1);
+  save(s, 1, play([WRONGS[0], WRONGS[1], ...WIN]), SORTED_LAUNCH);
+  assert.deepEqual(loadStats(s, SORTED_LAUNCH), { played: 1, wins: 1, dist: [0, 0, 1, 0, 0], current: 1, best: 1 });
+  const l = store();
+  save(l, 1, play(WRONGS), SORTED_LAUNCH);
+  assert.deepEqual(loadStats(l, SORTED_LAUNCH), { played: 1, wins: 0, dist: [0, 0, 0, 0, 1], current: 0, best: 0 });
+  assert.equal(siteStreak(l, SORTED_LAUNCH), 1);
 });
 
-test('settle records a finished game that was never recorded', () => {
+test('a day caught up later counts in the totals but in no streak', () => {
   const s = store();
-  saveDay(s, 1, play([G1, G2, G3, G4]), startOrder(P, 1));
-  settle(s, 1, SORTED_LAUNCH);
-  assert.equal(loadStats(s).played, 1);
-  settle(s, 1, SORTED_LAUNCH);
-  assert.equal(loadStats(s).played, 1);
+  save(s, 2, winOf(2), DAY2);
+  save(s, 1, play(WIN), DAY2);
+  const stats = loadStats(s, DAY2);
+  assert.equal(stats.played, 2);
+  assert.equal(stats.current, 1);
+  assert.equal(siteStreak(s, DAY2), 1);
+  save(s, 1, loadDay(s, 1).game, addDays(DAY2, 1));
+  assert.equal(s.get('sorted:day:1').finished, DAY2);
+  assert.deepEqual(loadStats(s, DAY2), stats);
 });
 
-test('currentStreak is 0 once a day is missed', () => {
-  const stats = { ...EMPTY, current: 3, best: 3, lastPuzzle: 5 };
-  assert.equal(currentStreak(stats, 6), 3);
-  assert.equal(currentStreak(stats, 7), 0);
+test('an out-of-date page cannot undo a finished game', () => {
+  const backing = fakeBacking();
+  const [stale, fresh] = [createStore(backing), createStore(backing)];
+  save(stale, 1, play([G1]), SORTED_LAUNCH);
+  save(fresh, 1, play(WIN), SORTED_LAUNCH);
+  save(stale, 1, play([]), SORTED_LAUNCH); // what Shuffle saves
+  const reopened = createStore(backing);
+  assert.equal(dayState(reopened, 1), 'won');
+  assert.equal(loadStats(reopened, SORTED_LAUNCH).current, 1);
 });
 
-test('loadStats rejects corrupt stats', () => {
+test('stats stop at the end of the schedule', () => {
+  assert.equal(loadStats(store(), addDays(SORTED_LAUNCH, PUZZLES.length + 5)).played, 0);
+});
+
+test('dayState covers each state, bad records and days with no puzzle', () => {
   const s = store();
-  s.set('sorted:stats', { played: 'x' });
-  assert.deepEqual(loadStats(s), EMPTY);
-  s.set('sorted:stats', { ...EMPTY, dist: [0, 0, 0, 0, 0, 0] });
-  assert.deepEqual(loadStats(s), EMPTY);
+  assert.equal(dayState(s, 0), 'none');
+  assert.equal(dayState(s, PUZZLES.length + 1), 'none');
+  assert.equal(dayState(s, 1), 'unplayed');
+  save(s, 1, play([G1]), SORTED_LAUNCH);
+  assert.equal(dayState(s, 1), 'playing');
+  save(s, 1, play(WIN), SORTED_LAUNCH);
+  assert.equal(dayState(s, 1), 'won');
+  const lost = store();
+  save(lost, 1, play(WRONGS), SORTED_LAUNCH);
+  assert.equal(dayState(lost, 1), 'lost');
+  raw(s, 1, { guesses: 'junk', order: 7 });
+  assert.equal(dayState(s, 1), 'unplayed');
 });
 
 test('homeStatus covers each state', () => {
-  const s = store();
+  let s = store();
   const day = SORTED_LAUNCH;
   assert.deepEqual(homeStatus(s, day), { state: 'unplayed', label: 'Play today →', marks: [] });
 
-  saveDay(s, 1, play([G3]), startOrder(P, 1));
+  saveDay(s, 1, play([G3]), startOrder(P, 1), SORTED_LAUNCH);
   assert.deepEqual(homeStatus(s, day), { state: 'playing', label: 'In progress', marks: [['heat-3', '', '', '']] });
 
-  saveDay(s, 1, play([G1, G2, G3, G4]), startOrder(P, 1));
+  s = store();
+  saveDay(s, 1, play([G1, G2, G3, G4]), startOrder(P, 1), SORTED_LAUNCH);
   assert.equal(homeStatus(s, day).label, 'Sorted with no mistakes');
   assert.equal(homeStatus(s, day).state, 'won');
   assert.deepEqual(homeStatus(s, day).marks, [['heat-1', 'heat-2', 'heat-3', 'heat-4']]);
 
-  saveDay(s, 1, play([WRONGS[0], G4, G1, G2, G3]), startOrder(P, 1));
+  s = store();
+  saveDay(s, 1, play([WRONGS[0], G4, G1, G2, G3]), startOrder(P, 1), SORTED_LAUNCH);
   assert.equal(homeStatus(s, day).label, 'Sorted with 1 mistake');
   assert.deepEqual(homeStatus(s, day).marks, [['heat-4', 'heat-1', 'heat-2', 'heat-3']]);
 
-  saveDay(s, 1, play([WRONGS[0], WRONGS[1], WRONGS[2], G1, G2, G3, G4]), startOrder(P, 1));
+  s = store();
+  saveDay(s, 1, play([WRONGS[0], WRONGS[1], WRONGS[2], G1, G2, G3, G4]), startOrder(P, 1), SORTED_LAUNCH);
   assert.equal(homeStatus(s, day).label, 'Sorted with 3 mistakes');
 
-  saveDay(s, 1, play([G1, G4, mixed(G2, G3), [G2[0], G2[2], G3[0], G3[2]], [G2[0], G2[3], G3[0], G3[3]], [G2[1], G2[2], G3[1], G3[2]]]), startOrder(P, 1));
+  s = store();
+  saveDay(s, 1, play([G1, G4, mixed(G2, G3), [G2[0], G2[2], G3[0], G3[2]], [G2[0], G2[3], G3[0], G3[3]], [G2[1], G2[2], G3[1], G3[2]]]), startOrder(P, 1), SORTED_LAUNCH);
   assert.deepEqual(homeStatus(s, day), { state: 'lost', label: 'Stumped: 2 of 4 found', marks: [['heat-1', 'heat-4', '', '']] });
 });
 
@@ -180,7 +191,10 @@ test('homeStatus before launch and after the schedule ends', () => {
 test('the first batch keeps its calendar', () => {
   // Pinned to real dates, so a change to how days are numbered fails here
   // even though the guard only compares the puzzle data.
-  assert.equal(sortedNumber('2026-12-21'), 1);
-  assert.equal(sortedNumber('2026-12-25'), 5);
-  assert.equal(sortedNumber('2027-03-20'), 90);
+  assert.equal(sortedNumber('2026-12-14'), 1);
+  assert.equal(sortedNumber('2026-12-21'), 8);
+  assert.equal(sortedNumber('2026-12-25'), 12);
+  assert.equal(sortedNumber('2027-03-20'), 97);
+  assert.equal(PUZZLES[7].groups[0].theme, 'Tube stations');
+  assert.ok(PUZZLES[11].groups.some(g => g.theme === 'Christmas greenery'));
 });

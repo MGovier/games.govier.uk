@@ -6,7 +6,7 @@ used so far, and fresh themes to draw on. The publishing rules (append-only,
 the CI guard) are in [setup.md](setup.md#sorted-puzzles); the original design
 is in [the Sorted spec](superpowers/specs/2026-12-21-sorted-design.md).
 
-The first batch is puzzles #1–#90, played from Monday 21 December 2026 to
+The first batch is puzzles #1–#97, played from Monday 14 December 2026 to
 Saturday 20 March 2027. **Merge the next batch before 20 March 2027**, or the
 game shows "Back soon".
 
@@ -32,7 +32,7 @@ Puzzles live in `site/sorted/puzzles.js`, one entry per day, groups in level
 order:
 
 ```js
-  // #91
+  // #98
   {
     groups: [
       { level: 1, field: 'places', theme: 'Tube stations', tiles: ['TEMPLE', 'OVAL', 'MONUMENT', 'BANK'] },
@@ -106,13 +106,13 @@ These are the patterns behind the best puzzles in the first batch.
 
 | Pattern | Example |
 | --- | --- |
-| **A fifth candidate, forced by a full group.** One theme has five candidates on the board, but another group needs one of them. | #57: BARKING is a Tube station, but "Mad" (BONKERS, LOOPY, POTTY, BARKING) needs it. |
-| **Many candidates for one theme.** Several groups each lend a tile to the same obvious theme. | #62: CUT, SAVE and PRINT are keyboard shortcuts too, but the film set, goalkeeping and `___ screen` each need theirs. |
-| **A chain of forced moves.** Each herring is forced by the next group, so solving one unlocks the rest. | #64: the voice assistants need CORTANA, so Halo needs WARTHOG, so African mammals need ZEBRA, so ZEBRA isn't a crossing. |
-| **One word, two fields.** A word that's a real member of two unrelated categories. | #48: FEDORA (hat or Linux), PANAMA (hat or canal), GENTOO (penguin or Linux). |
-| **A blank that catches other groups' words.** The devious `___ X` group could take tiles from a plain group. | #89: LAST OVER and THE LAST LEG work for "Last ___", but cricket needs OVER and LEG. |
-| **A theme that echoes another group.** Two groups that sound related. | #57: Madness songs on the same board as words for "mad". |
-| **A tile that sounds like another theme.** No second solution, just a false trail. | #85: FIRE STICK (an Amazon device) next to "Set alight". |
+| **A fifth candidate, forced by a full group.** One theme has five candidates on the board, but another group needs one of them. | #64: BARKING is a Tube station, but "Mad" (BONKERS, LOOPY, POTTY, BARKING) needs it. |
+| **Many candidates for one theme.** Several groups each lend a tile to the same obvious theme. | #69: CUT, SAVE and PRINT are keyboard shortcuts too, but the film set, goalkeeping and `___ screen` each need theirs. |
+| **A chain of forced moves.** Each herring is forced by the next group, so solving one unlocks the rest. | #71: the voice assistants need CORTANA, so Halo needs WARTHOG, so African mammals need ZEBRA, so ZEBRA isn't a crossing. |
+| **One word, two fields.** A word that's a real member of two unrelated categories. | #55: FEDORA (hat or Linux), PANAMA (hat or canal), GENTOO (penguin or Linux). |
+| **A blank that catches other groups' words.** The devious `___ X` group could take tiles from a plain group. | #96: LAST OVER and THE LAST LEG work for "Last ___", but cricket needs OVER and LEG. |
+| **A theme that echoes another group.** Two groups that sound related. | #64: Madness songs on the same board as words for "mad". |
+| **A tile that sounds like another theme.** No second solution, just a false trail. | #92: FIRE STICK (an Amazon device) next to "Set alight". |
 
 Good tiles for doubling up, used in the first batch:
 
@@ -130,14 +130,14 @@ The tests caught the length, reuse and balance problems; a re-solve by hand
 and a final review caught the rest.
 
 - **A second solution.**
-  - #18: Bath has a racecourse and Epsom was a spa town, so the racecourses
+  - #25: Bath has a racecourse and Epsom was a spa town, so the racecourses
     and spa towns could swap tiles.
-  - #81: "omega male" is internet slang too, so OMEGA fitted the
+  - #88: "omega male" is internet slang too, so OMEGA fitted the
     internet types as well as the Greek letters.
-  - #58: Minecraft has granite and basalt blocks, so those rocks fitted both
+  - #65: Minecraft has granite and basalt blocks, so those rocks fitted both
     groups.
-  - #60: CLUB could be a playing card as well as a biscuit.
-  - #67: SILVER is a Sonic character as well as a fox, and Tails is a fox.
+  - #67: CLUB could be a playing card as well as a biscuit.
+  - #74: SILVER is a Sonic character as well as a fox, and Tails is a fox.
 - **Themes that were too loose.**
   - "African animals" let PELICAN in, so the theme became "African mammals".
   - "Foxes" let TAILS in, so it became "Kinds of fox".
@@ -159,12 +159,15 @@ and a final review caught the rest.
 - **Words over 10 letters:** WENSLEYDALE, WESTMINSTER and FIRESTARTER.
 - **A tile reused within 30 puzzles:** GREY and RING.
 - **Notes about a tile that wasn't on the board.**
-- **Too many groups in one field:** TV reached 41 of 90 puzzles, so five TV
+- **The same kind of devious group every day.** The first draft of #1–#7 had
+  six `___ X` groups in seven puzzles, against about one in eight in the rest
+  of the batch. Mix in hidden words, homophones and lateral links.
+- **Too many groups in one field:** TV reached 41 puzzles, so five TV
   groups were swapped for sport, nature, food and internet ones. Even so,
-  five fields ended at the 36 limit. Plan the next batch so no field is in
+  four fields ended at the limit of 38. Plan the next batch so no field is in
   more than 30 of 90 puzzles, and lean on internet, sport, nature and food.
-- **Near-repeats.** #42 and #90 were both "ABBA songs" (#90 is now
-  Eurovision winners), and #74 had SPOOK and SPOOKS on one board. The
+- **Near-repeats.** #49 and #97 were both "ABBA songs" (#97 is now
+  Eurovision winners), and #81 had SPOOK and SPOOKS on one board. The
   tests only catch exact repeats.
 
 ### Checking for a second solution
@@ -186,119 +189,128 @@ Then fact-check any group whose membership could have changed since it was
 true: closed services, renamed stations, boundary changes, rebranded products,
 and current squads or line-ups.
 
-## Themes already used (#1–#90)
+## Themes already used (#1–#97)
 
 A theme can return after 14 puzzles, but a fresh angle on a topic is usually
 better than a repeat. The number is the puzzle where it appeared.
 
-**Games (36):** MMO slang (1), Cluedo weapons (3), Mario Kart items (5),
-Pokémon (6), Board games (10), Chess terms (12), Sega and Nintendo consoles
-(15), World of Warcraft classes (17), Among Us (19), Classic Monopoly tokens
-(24), Pokémon games (25), Mario characters (28), The Legend of Zelda (31),
-Fortnite (34), Valve games (36), Card games (38), Final Fantasy VII (41),
-Pokémon types (43), Pokémon anime characters (45), Street Fighter (47), Kids'
-action games (49), Arcade games (52), D&D classes (55), Minecraft blocks (58),
-Playing cards (60), Halo (64), Sonic characters (67), Animal Crossing (69),
-Pac-Man ghosts (71), Classic board games (73), N64 games (74), Overwatch heroes
-(76), RPG armour (79), Half-Life (81), 90s PC games (83), Nintendo series (90)
+**Games (38):** D&D monsters (3), Lemmings skills (4), MMO slang (8), Cluedo
+weapons (10), Mario Kart items (12), Pokémon (13), Board games (17), Chess
+terms (19), Sega and Nintendo consoles (22), World of Warcraft classes (24),
+Among Us (26), Classic Monopoly tokens (31), Pokémon games (32), Mario
+characters (35), The Legend of Zelda (38), Fortnite (41), Valve games (43),
+Card games (45), Final Fantasy VII (48), Pokémon types (50), Pokémon anime
+characters (52), Street Fighter (54), Kids' action games (56), Arcade games
+(59), D&D classes (62), Minecraft blocks (65), Playing cards (67), Halo (71),
+Sonic characters (74), Animal Crossing (76), Pac-Man ghosts (78), Classic
+board games (80), N64 games (81), Overwatch heroes (83), RPG armour (86),
+Half-Life (88), 90s PC games (90), Nintendo series (97)
 
-**Tech (36):** Programming languages (2, 73), Keyboard keys (4), Apple apps
-(7), Linux commands (9), Git commands (12), Web browsers (13), 80s home
-computers (15), Fonts (17), Units of data (23), Python libraries (26), Android
-versions (29), Web terms (31), NASA missions (33), Bugs (36), Types of bridge
-(38), Networking (39), Microsoft products (41), HTTP status codes (44), Linux
-distros (48), Inside a PC (51), Land Rovers (52), Programming keywords (54),
-Google products (59), Keyboard shortcuts (62), Voice assistants (64), Car
-makers (66), Units (68), macOS versions (70), App banks (75), Farm machinery
-(76), Computing pioneers (78), Software release channels (81), Amazon devices
-and services (85), Windows versions (87), Software licences (89)
+**Tech (38):** iPod models (1), UK mobile networks, past and present (7),
+Programming languages (9, 80), Keyboard keys (11), Apple apps (14), Linux
+commands (16), Git commands (19), Web browsers (20), 80s home computers (22),
+Fonts (24), Units of data (30), Python libraries (33), Android versions (36),
+Web terms (38), NASA missions (40), Bugs (43), Types of bridge (45),
+Networking (46), Microsoft products (48), HTTP status codes (51), Linux
+distros (55), Inside a PC (58), Land Rovers (59), Programming keywords (61),
+Google products (66), Keyboard shortcuts (69), Voice assistants (71), Car
+makers (73), Units (75), macOS versions (77), App banks (82), Farm machinery
+(83), Computing pioneers (85), Software release channels (88), Amazon devices
+and services (92), Windows versions (94), Software licences (96)
 
-**TV and film (35):** Original Gladiators (2), Strictly dances (4), Red Dwarf
-crew (5), Only Fools and Horses characters (6), Gavin & Stacey characters (10),
-Peep Show characters (12), Love Island (14), Soap pubs (16), The Traitors (19),
-The Chase chasers (21), The Office (UK) characters (23), Muppets (26),
-Blackadder characters (28), Doctor Who (31), Gladiators (2024) (33), Rainbow
-characters (35), Stranger Things (36), Bake Off (39), Teletubbies (41), The IT
-Crowd (46), Top Gear (54), Comedy game shows (56), Batman villains (60), On a
-film set (62), Friends (65), Star Trek (68), Bake Off presenters (72), BBC spy
-dramas (74), Peaky Blinders (76), Monty Python sketches (77), Original
-Gladiators events (79), Bluey (82), Ted Lasso (84), Current affairs shows (87),
-Famous bears (90)
+**TV and film (37):** Thomas the Tank Engine's friends (2), Crystal Maze zones
+(6), Original Gladiators (9), Strictly dances (11), Red Dwarf crew (12), Only
+Fools and Horses characters (13), Gavin & Stacey characters (17), Peep Show
+characters (19), Love Island (21), Soap pubs (23), The Traitors (26), The
+Chase chasers (28), The Office (UK) characters (30), Muppets (33), Blackadder
+characters (35), Doctor Who (38), Gladiators (2024) (40), Rainbow characters
+(42), Stranger Things (43), Bake Off (46), Teletubbies (48), The IT Crowd
+(53), Top Gear (61), Comedy game shows (63), Batman villains (67), On a film
+set (69), Friends (72), Star Trek (75), Bake Off presenters (79), BBC spy
+dramas (81), Peaky Blinders (83), Monty Python sketches (84), Original
+Gladiators events (86), Bluey (89), Ted Lasso (91), Current affairs shows
+(94), Famous bears (97)
 
-**Internet (24):** Memes (8, 63), Social media buttons (9), Internet acronyms
-(16), Gen Z slang (27), Viral videos (30), Online shops (37), Apps (43),
-YouTubers (47), Dating app slang (50), Viral challenges (53), Wordle spin-offs
-(56), Twitter terms (58), Cryptocurrencies (60), Old social networks (65),
-Emoji (69), 2000s online games (71), Email (77), Browser terms (80), Twitch
-terms (81), Online verbs (83), Video call apps (85), Streaming services (86),
-Reddit (87)
+**Internet (26):** On a web forum (3), Discord terms (5), Memes (15, 70),
+Social media buttons (16), Internet acronyms (23), Gen Z slang (34), Viral
+videos (37), Online shops (44), Apps (50), YouTubers (54), Dating app slang
+(57), Viral challenges (60), Wordle spin-offs (63), Twitter terms (65),
+Cryptocurrencies (67), Old social networks (72), Emoji (76), 2000s online
+games (78), Email (84), Browser terms (87), Twitch terms (88), Online verbs
+(90), Video call apps (92), Streaming services (93), Reddit (94)
 
-**Music (36):** Beatles albums (3), Britpop bands (7), Spice Girls (8), Dance
-music genres (14), Gorillaz members (17), Music genres (20), Eurovision winners
-(22, 90), Oasis songs (27), Prince songs (30), Record labels (32), 90s and 00s
-pop groups (35), Manchester bands (37), Ed Sheeran albums (39), Musicals (40),
-ABBA songs (42), Bands with numbers (44), Sheffield bands (46), UK rappers
-(47), Canadian singers (51), UK music festivals (53), One-name singers (55),
-Madness songs (57), The ___ (bands) (59), Coldplay songs (61), Queen songs
-(63), Motown acts (65), Amy Winehouse songs (67), Spice Girls' first names
-(72), Bond themes (74), Blur songs (77), Pink Floyd albums (79), Metal bands
-(83), Prodigy songs (85), Famous Brians (86), Fleetwood Mac songs (88)
+**Music (38):** Musical instruments (4), Famous Franks (6), Beatles albums
+(10), Britpop bands (14), Spice Girls (15), Dance music genres (21), Gorillaz
+members (24), Music genres (27), Eurovision winners (29, 97), Oasis songs
+(34), Prince songs (37), Record labels (39), 90s and 00s pop groups (42),
+Manchester bands (44), Ed Sheeran albums (46), Musicals (47), ABBA songs (49),
+Bands with numbers (51), Sheffield bands (53), UK rappers (54), Canadian
+singers (58), UK music festivals (60), One-name singers (62), Madness songs
+(64), The ___ (bands) (66), Coldplay songs (68), Queen songs (70), Motown acts
+(72), Amy Winehouse songs (74), Spice Girls' first names (79), Bond themes
+(81), Blur songs (84), Pink Floyd albums (86), Metal bands (90), Prodigy songs
+(92), Famous Brians (93), Fleetwood Mac songs (95)
 
-**Sport (29):** Pool and snooker terms (1), Golf terms (4), Football club
-nicknames (7), Darts terms (9), Snooker nicknames (11), European football clubs
-(13), Racecourses (18, 38), Cricket fielding positions (19), Darts nicknames
-(21), Skateboard tricks (22), Golf clubs (24), Tennis terms (27), Famous
-racehorses (29), Football grounds (32), Rugby positions (35), F1 world
-champions (40), Famous sporting numbers (44), England 1966 (46), Class of '92
-(47), Football terms (50), Winter Olympic sports (53), Boxing punches (56),
-Goalkeeping (62), London football clubs (66), Dutch footballers (68), F1
-circuits (70), Golf scores (88), Cricket terms (89)
+**Sport (31):** Boxing weights (1), Basketball terms (4), Pool and snooker
+terms (8), Golf terms (11), Football club nicknames (14), Darts terms (16),
+Snooker nicknames (18), European football clubs (20), Racecourses (25, 45),
+Cricket fielding positions (26), Darts nicknames (28), Skateboard tricks (29),
+Golf clubs (31), Tennis terms (34), Famous racehorses (36), Football grounds
+(39), Rugby positions (42), F1 world champions (47), Famous sporting numbers
+(51), England 1966 (53), Class of '92 (54), Football terms (57), Winter
+Olympic sports (60), Boxing punches (63), Goalkeeping (69), London football
+clubs (73), Dutch footballers (75), F1 circuits (77), Golf scores (95),
+Cricket terms (96)
 
-**Places (35):** Tube stations (1, 57), English rivers (6), European capitals
-(10), Tube lines (14), Welsh mountains (16), Spa towns (18), London boroughs
-(23), Motorway services (26), Roman names of UK cities (28), Odd English
-village names (30), Channel Islands (32), Scottish islands (34), Cornish towns
-(40), English counties (42), Canals (48), London markets (50), Settlements
-(52), Lake District lakes (55), Welsh towns (58), Seaside towns (61), Scottish
-cities (63), Thames bridges (66), National parks (69), US national parks (70),
-Scottish rivers (71), Indonesian islands (73), Yorkshire towns (75), Lancashire
-towns (78), Scottish lochs (80), Essex towns (82), London parks (84), Mountains
-(86), Dutch cities (88), London termini (90)
+**Places (36):** Shipping forecast areas (2), Tube stations (8, 64), English
+rivers (13), European capitals (17), Tube lines (21), Welsh mountains (23),
+Spa towns (25), London boroughs (30), Motorway services (33), Roman names of
+UK cities (35), Odd English village names (37), Channel Islands (39), Scottish
+islands (41), Cornish towns (47), English counties (49), Canals (55), London
+markets (57), Settlements (59), Lake District lakes (62), Welsh towns (65),
+Seaside towns (68), Scottish cities (70), Thames bridges (73), National parks
+(76), US national parks (77), Scottish rivers (78), Indonesian islands (80),
+Yorkshire towns (82), Lancashire towns (85), Scottish lochs (87), Essex towns
+(89), London parks (91), Mountains (93), Dutch cities (95), London termini
+(97)
 
-**Food and drink (29):** Cheeses (3, 42), Chocolate bars (5), Spices (8),
-Sausages (11), Oranges (13), Pasta (15), Biscuits (18), Mints (20), Chippy fish
-(22), Cocktails (24), Bread (27), Puddings (29), Crisps (34), Fortified wines
-(39), Mushrooms (40), Breakfast cereals (45), Ice lollies (49), Curries (51),
-Cheeseboard (57), Chocolate biscuits (60), Cakes (63), Sugars (72), Beers (77),
-Full English (78), Teatime bakes (82), Pies (84), Apples (86), Spreads (89)
+**Food and drink (32):** Sunday roast trimmings (1), Beans (6), Dairy (7),
+Cheeses (10, 49), Chocolate bars (12), Spices (15), Sausages (18), Oranges
+(20), Pasta (22), Biscuits (25), Mints (27), Chippy fish (29), Cocktails (31),
+Bread (34), Puddings (36), Crisps (41), Fortified wines (46), Mushrooms (47),
+Breakfast cereals (52), Ice lollies (56), Curries (58), Cheeseboard (64),
+Chocolate biscuits (67), Cakes (70), Sugars (79), Beers (84), Full English
+(85), Teatime bakes (89), Pies (91), Apples (93), Spreads (96)
 
-**Nature (28):** Birds (2, 75), Christmas greenery (5), Storms (11), Parts of a
-tree (12), Planets (15), Big cats (20), Female animals (21), Gemstones (25),
-Bees (29), Snakes (33), Joints (37), Trees (45, 70), Penguins (48), Birds of
-prey (49), Male animals (51), Marine mammals (55), Rocks (58), Flowers (61),
-African mammals (64), Baby animals (65), Kinds of fox (67), Has horns (69),
-Fingers (71), Cloud types (80), Natural disasters (83), Seabirds (88)
+**Nature (31):** Sharks (2), Deer (5), Teeth (7), Birds (9, 82), Christmas
+greenery (12), Storms (18), Parts of a tree (19), Planets (22), Big cats (27),
+Female animals (28), Gemstones (32), Bees (36), Snakes (40), Joints (44),
+Trees (52, 77), Penguins (55), Birds of prey (56), Male animals (58), Marine
+mammals (62), Rocks (65), Flowers (68), African mammals (71), Baby animals
+(72), Kinds of fox (74), Has horns (76), Fingers (78), Cloud types (87),
+Natural disasters (90), Seabirds (95)
 
-**Wordplay (36):** ___ cake (1), Cockney rhyming slang (3), Ways to say "me
-too" (6), ___bread (8), ___ switch (9), Hidden capitals (10), Sugar ___ (16),
-___ time (18), Hidden fish (19), Honey___ (25), ___ Pig (28), ___chef (31),
-Think it over (34), Ocean's ___ (36), ___ hop (37), Informers (43), ___stick
-(50), Drill commands (54), Mad (57), ___ egg (59), ___ screen (62), Pedestrian
-crossings (64), Prince ___ (66), ___ boxing (67), Christmas (72), Potions (73),
-Ghosts (74), Yorkshire ___ (75), Forgiveness (76), ___ scheme (79), Borrowed
-from Dutch (80), Bingo calls (82), Facial hair (84), Set alight (85), Views
-(87), Last ___ (89)
+**Wordplay (43):** Tiny (1), King ___ (2), Things with a needle (3), Grand ___
+(4), Little ___ (5), Sound like body parts (6), Hidden numbers (7), ___ cake
+(8), Cockney rhyming slang (10), Ways to say "me too" (13), ___bread (15), ___
+switch (16), Hidden capitals (17), Sugar ___ (23), ___ time (25), Hidden fish
+(26), Honey___ (32), ___ Pig (35), ___chef (38), Think it over (41), Ocean's
+___ (43), ___ hop (44), Informers (50), ___stick (57), Drill commands (61),
+Mad (64), ___ egg (66), ___ screen (69), Pedestrian crossings (71), Prince ___
+(73), ___ boxing (74), Christmas (79), Potions (80), Ghosts (81), Yorkshire
+___ (82), Forgiveness (83), ___ scheme (86), Borrowed from Dutch (87), Bingo
+calls (89), Facial hair (91), Set alight (92), Views (94), Last ___ (96)
 
-**Other (36):** Dog breeds (2), NATO alphabet (4), Fabrics (7), Fireworks (11),
-Cleaning products (13), Beckhams (14), Clergy (17), Car models (20), Beano
-characters (21), Finding Nemo characters (22), Farm tools (23), Shoes (24),
-Shades of red (25), Lab equipment (26), Named after earls (30), Airlines (32),
-Santa's reindeer (33), Parts of a door (35), Virtues (38), Shades of blue (41),
-Superhero surnames (42), Sewing kit (43), UK phone numbers (44), Eye colours
-(45), Supermodels (46), Hats (48), Champagne bottle sizes (49), Shakespeare
-plays (52), Hairstyles (53), Months (54), Peter Pan characters (56), Bedding
-(59), Parts of the eye (61), Car hire (68), British painters (78), Greek
-letters (81)
+**Other (38):** Mr Men (3), Hospitality jobs (5), Dog breeds (9), NATO
+alphabet (11), Fabrics (14), Fireworks (18), Cleaning products (20), Beckhams
+(21), Clergy (24), Car models (27), Beano characters (28), Finding Nemo
+characters (29), Farm tools (30), Shoes (31), Shades of red (32), Lab
+equipment (33), Named after earls (37), Airlines (39), Santa's reindeer (40),
+Parts of a door (42), Virtues (45), Shades of blue (48), Superhero surnames
+(49), Sewing kit (50), UK phone numbers (51), Eye colours (52), Supermodels
+(53), Hats (55), Champagne bottle sizes (56), Shakespeare plays (59),
+Hairstyles (60), Months (61), Peter Pan characters (63), Bedding (66), Parts
+of the eye (68), Car hire (75), British painters (85), Greek letters (88)
 
 To print this list again after more batches:
 
@@ -394,7 +406,7 @@ Not used yet. Check every fact before use; some memberships change.
 
 ## Adding a batch
 
-Puzzle *n* is played on `SORTED_LAUNCH` (2026-12-21) plus *n* − 1 days, so #91
+Puzzle *n* is played on `SORTED_LAUNCH` (2026-12-14) plus *n* − 1 days, so #98
 is Sunday 21 March 2027.
 
 1. **Draft on a branch.** Write each puzzle starting from its devious group
@@ -411,6 +423,6 @@ is Sunday 21 March 2027.
 4. **Re-solve every puzzle by hand** with
    [the second-solution check](#checking-for-a-second-solution), and fact-check
    anything that might have changed.
-5. **Print the review list:** `make puzzles FROM=91 TO=180`. Ideally a player
+5. **Print the review list:** `make puzzles FROM=98 TO=187`. Ideally a player
    who hasn't seen the answers solves a sample cold.
-6. **Commit** as "Add Sorted puzzles #91–#180" and open a pull request.
+6. **Commit** as "Add Sorted puzzles #98–#187" and open a pull request.

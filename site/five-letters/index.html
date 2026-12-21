@@ -15,6 +15,7 @@
   <link rel="preload" href="/shared/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/shared/base.css">
   <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/shared/calendar.css">
   <link rel="stylesheet" href="/five-letters/game.css">
   <script type="module" src="/five-letters/game.js"></script>
 </head>
@@ -27,6 +28,9 @@
         <button class="icon-button" id="help-open" type="button" aria-label="How to play">?</button>
         <button class="icon-button" id="stats-open" type="button" aria-label="Statistics">
           <svg class="stats-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20V15"/></svg>
+        </button>
+        <button class="icon-button" id="calendar-open" type="button" aria-label="Calendar">
+          <svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8.5 3v5M15.5 3v5"/></svg>
         </button>
         <button class="icon-button toggle" type="button" aria-label="Switch theme">
           <span class="toggle-icons" aria-hidden="true">
@@ -41,6 +45,7 @@
       <h1><span class="title-squiggle">Five Letters</span></h1>
       <p class="meta" id="meta"></p>
     </header>
+    <p class="past" id="past" hidden>This is an earlier puzzle. <a id="today-link" href="/five-letters/">Play today&rsquo;s</a></p>
 
     <div class="board" id="board" role="group" aria-label="Your guesses"></div>
     <div class="keyboard" id="keyboard" role="group" aria-label="Keyboard"></div>
@@ -67,7 +72,7 @@
       <span class="tile">m</span><span class="tile">i</span><span class="tile absent">g</span><span class="tile">h</span><span class="tile">t</span>
     </div>
     <p><strong>G</strong> isn't in the word at all.</p>
-    <p class="small">There's a new word every day at midnight, UK time. Your progress is saved in this browser only.</p>
+    <p class="small">There's a new word every day at midnight, UK time. Missed a day? Open the calendar to play it. Your progress is saved in this browser only.</p>
     <button class="button" type="button" data-close autofocus>Let&rsquo;s play</button>
   </dialog>
 
@@ -84,14 +89,20 @@
     <h3>Guesses</h3>
     <ol class="dist" id="dist"></ol>
     <div class="results-foot" id="results-foot" hidden>
-      <p class="next">Next word in <strong id="countdown">--:--:--</strong></p>
+      <p class="next" id="next">Next word in <strong id="countdown">--:--:--</strong></p>
       <button class="button" id="copy" type="button">Copy result</button>
+      <button class="button quiet" id="results-calendar" type="button" hidden>Open calendar</button>
       <p class="copied" id="copied" role="status"></p>
       <div class="copy-fallback" id="copy-fallback" hidden>
         <label for="copy-text">Copy this text</label>
         <textarea id="copy-text" rows="9" readonly></textarea>
       </div>
     </div>
+  </dialog>
+
+  <dialog class="panel" id="calendar" aria-labelledby="calendar-heading">
+    <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
+    <h2 id="calendar-heading">Calendar</h2>
   </dialog>
 </body>
 </html>
