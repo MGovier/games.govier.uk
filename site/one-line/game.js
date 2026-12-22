@@ -264,7 +264,9 @@ $('hint').addEventListener('click', () => {
 // ---------- dialogs ----------
 
 function openDialog(d) {
-  if (!d.open) d.showModal();
+  if (d.open) return;
+  d.showModal();
+  d.scrollTop = 0; // some browsers keep the place from last time
 }
 
 /** The results after a game ends, unless the player has already opened something else. */
