@@ -103,6 +103,8 @@ Every pull request runs the `build` job, which tests and checks the site and
 compares the answer list and the other games' puzzles with `main`'s. Merging to `main`
 runs it again, then the `deploy` job uploads that exact `site/` to Cloudflare.
 `main` accepts changes only through pull requests, so merging is publishing.
+The nightly news quiz [merges itself](docs/setup.md#the-news-quiz) once its checks
+pass; everything else waits for a person.
 
 ## Rules to keep
 

@@ -1,0 +1,78 @@
+name: Merge quiz
+
+# Merges the nightly Ten Stories quiz once its checks pass, if the pull request
+# adds that one file and nothing else. Any other pull request is left alone.
+#
+# A workflow_run workflow always runs main's copy of this file, so a pull
+# request can't loosen the rules it is judged by. It has a token that can write
+# to the repository, so it must never check out or run a pull request's code.
+on:
+  workflow_run:
+    workflows: [Site]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # to merge
+      pull-requests: write # to merge
+      actions: write # to start the deployment
+    concurrency:
+      group: merge-quiz
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Merge if it only adds a quiz
+        run: |
+          # The owner's open pull request to main that is still at the commit
+          # that was checked.
+          pr=$(gh api "repos/$GH_REPO/commits/$SHA/pulls" | jq -r '
+            [.[] | select(.state == "open" and (.draft | not)
+              and .base.ref == "main" and .head.sha == env.SHA
+              and .head.repo.full_name == env.GH_REPO
+              and .user.login == env.OWNER) | .number]
+            | if length == 1 then .[0] else empty end')
+          if [ -z "$pr" ]; then
+            echo "No single open pull request from the owner is at $SHA."
+            exit 0
+          fi
+
+          # Exactly one change: a new, ordinary file (not a link or a program)
+          # named after today or tomorrow, UK time.
+          git fetch --no-tags origin "$SHA"
+          changes=$(git diff --raw --no-renames --no-abbrev "origin/main...$SHA")
+          today=$(TZ=Europe/London date +%F)
+          tomorrow=$(date -u -d "$today + 1 day" +%F)
+          pattern="^:000000 100644 0{40} [0-9a-f]{40} A"$'\t'"site/ten-stories/quizzes/($today|$tomorrow)\.json$"
+          if ! [[ "$changes" =~ $pattern ]]; then
+            echo "#$pr isn't only a new quiz, so it is left for the owner."
+            exit 0
+          fi
+          day=${BASH_REMATCH[1]}
+
+          # "sha" makes GitHub refuse if anything has been pushed since. The
+          # ruleset on main applies here as it does to anyone.
+          gh api -X PUT "repos/$GH_REPO/pulls/$pr/merge" \
+            -f sha="$SHA" -f merge_method=squash \
+            -f commit_title="Add the Ten Stories quiz for $day (#$pr)" -f commit_message=
+          # A merge made with this token doesn't start the Site workflow, so
+          # start it to deploy.
+          gh workflow run site.yml --ref main
+          echo "Merged #$pr, the quiz for $day." >> "$GITHUB_STEP_SUMMARY"

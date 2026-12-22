@@ -149,6 +149,11 @@ Quiz *n* is counted from `TEN_STORIES_LAUNCH` (2026-12-22) in
 - **A quiz changes on its own.** `tools/quizzes/check.mjs` fails a pull request
   that changes a quiz and anything else. A new quiz must be for today or
   tomorrow, UK time.
+- **A new quiz merges itself.** `.github/workflows/merge-quiz.yml` merges the
+  owner's pull request once `build` passes, if all it does is add the quiz for
+  today or tomorrow, then starts the deployment. Anything else, corrections
+  included, waits for a person. To hold a quiz back, make its pull request a
+  draft; to stop them all, disable the "Merge quiz" workflow in the Actions tab.
 - **A missed night is fine.** The page offers the latest quiz instead, and
   streaks pass over the day. Don't fill the gap in later.
 - **A mistake can be corrected**, even in a quiz that has been played: saved
