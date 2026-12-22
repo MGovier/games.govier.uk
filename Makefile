@@ -20,22 +20,22 @@ guard:
 	.bin/node tools/answers-guard.mjs "$(OLD)" site/five-letters/words/answers.js "$(OLD_DAY)"
 
 guard-sorted:
-	.bin/node tools/answers-guard.mjs --sorted "$(OLD_PUZZLES)" site/sorted/puzzles.js
+	.bin/node tools/answers-guard.mjs --sorted "$(OLD_SITE)/sorted" site/sorted
 
 guard-sorted-first:
-	.bin/node tools/answers-guard.mjs --sorted-first site/sorted/puzzles.js
+	.bin/node tools/answers-guard.mjs --sorted-first site/sorted
 
 guard-one-line:
-	.bin/node tools/answers-guard.mjs --one-line "$(OLD_PUZZLES)" site/one-line/puzzles.js
+	.bin/node tools/answers-guard.mjs --one-line "$(OLD_SITE)/one-line" site/one-line
 
 guard-one-line-first:
-	.bin/node tools/answers-guard.mjs --one-line-first site/one-line/puzzles.js
+	.bin/node tools/answers-guard.mjs --one-line-first site/one-line
 
 guard-crossword:
-	.bin/node tools/answers-guard.mjs --crossword "$(OLD_PUZZLES)" site/mini-crossword/puzzles.js
+	.bin/node tools/answers-guard.mjs --crossword "$(OLD_SITE)/mini-crossword" site/mini-crossword
 
 guard-crossword-first:
-	.bin/node tools/answers-guard.mjs --crossword-first site/mini-crossword/puzzles.js
+	.bin/node tools/answers-guard.mjs --crossword-first site/mini-crossword
 
 puzzles:
 	.bin/node tools/puzzles/review.mjs $(FROM) $(TO)

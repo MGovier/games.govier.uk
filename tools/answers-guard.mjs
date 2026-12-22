@@ -5,22 +5,23 @@
 // version:
 //
 //   node tools/answers-guard.mjs <old answers.js> <new answers.js> <old day.js>
-//   node tools/answers-guard.mjs --sorted <old puzzles.js> <new puzzles.js>
-//   node tools/answers-guard.mjs --sorted-first <new puzzles.js>   (no old version yet)
+//   node tools/answers-guard.mjs --sorted <old site/sorted> <new site/sorted>
+//   node tools/answers-guard.mjs --sorted-first <new site/sorted>   (no old version yet)
 //
 // and the same with --one-line, --crossword and their -first forms.
 //
 // The launch date is read from the old version (day.js, or the launch
-// date in the old puzzles.js), so moving it cannot reopen the list. Before launch the
+// date in the old folder), so moving it cannot reopen the list. Before launch the
 // list may change freely.
 
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { LAUNCH_DATE, puzzleNumber, ukDate } from '../site/shared/day.js';
+import { readPuzzles } from './puzzles/lists.mjs';
 
 const PROTECTED_AHEAD = 1; // also protect tomorrow's puzzle
 
-// The games whose schedule and launch date are together in a puzzles.js.
+// The games whose puzzles and launch date are in their folder: see readPuzzles.
 export const SORTED = { flag: '--sorted', name: 'Sorted', launch: 'SORTED_LAUNCH' };
 export const ONE_LINE = { flag: '--one-line', name: 'One Line', launch: 'ONE_LINE_LAUNCH' };
 export const CROSSWORD = { flag: '--crossword', name: 'Mini Crossword', launch: 'CROSSWORD_LAUNCH' };
@@ -89,15 +90,16 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const game = [SORTED, ONE_LINE, CROSSWORD].find(g => [g.flag, `${g.flag}-first`].includes(args[0]));
   let problems;
   if (game && args[0] !== game.flag) {
-    if (!args[1]) usage(`${args[0]} <new puzzles.js>`);
-    problems = checkFirstLaunch(await load(args[1], game.launch), today, game);
+    if (!args[1]) usage(`${args[0]} <new game folder>`);
+    problems = checkFirstLaunch((await readPuzzles(args[1], game.launch)).launch, today, game);
   } else if (game) {
     const [oldPath, newPath] = args.slice(1);
-    if (!oldPath || !newPath) usage(`${args[0]} <old puzzles.js> <new puzzles.js>`);
-    const oldLaunch = await load(oldPath, game.launch);
+    if (!oldPath || !newPath) usage(`${args[0]} <old game folder> <new game folder>`);
+    const before = await readPuzzles(oldPath, game.launch);
+    const after = await readPuzzles(newPath, game.launch);
     problems = [
-      ...checkLaunch(oldLaunch, await load(newPath, game.launch), today).map(p => `${game.name}: ${p.replace('LAUNCH_DATE', game.launch)}`),
-      ...checkPuzzles(await load(oldPath, 'PUZZLES'), await load(newPath, 'PUZZLES'), oldLaunch, today, game),
+      ...checkLaunch(before.launch, after.launch, today).map(p => `${game.name}: ${p.replace('LAUNCH_DATE', game.launch)}`),
+      ...checkPuzzles(before.puzzles, after.puzzles, before.launch, today, game),
     ];
   } else {
     const [oldPath, newPath, oldDayPath] = args;

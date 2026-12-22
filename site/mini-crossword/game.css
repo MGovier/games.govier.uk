@@ -23,6 +23,9 @@
 /* Room for the "earlier puzzle" line. */
 .game:has(.past:not([hidden])) { --past: 38px; }
 
+/* Shown all at once when the puzzle has loaded, so nothing jumps. */
+.loading .play { visibility: hidden; }
+
 /* ---- status ---- */
 
 .status { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 10px; }

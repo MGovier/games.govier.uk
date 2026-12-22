@@ -28,7 +28,7 @@ places, food, nature, wordplay or other. Players never see it; it only keeps
 the batch balanced. `tv` covers TV and film; `other` is everything that fits
 nowhere else.
 
-Puzzles live in `site/sorted/puzzles.js`, one entry per day, groups in level
+Puzzles live in `site/sorted/puzzles/`, a file per month, one entry per day, groups in level
 order:
 
 ```js
@@ -315,7 +315,7 @@ of the eye (68), Car hire (75), British painters (85), Greek letters (88)
 To print this list again after more batches:
 
 ```sh
-.bin/node -e "import('./site/sorted/puzzles.js').then(({PUZZLES,FIELDS})=>{for(const f of FIELDS){const t=[];PUZZLES.forEach((p,i)=>p.groups.forEach(g=>{if(g.field===f)t.push(g.theme+' ('+(i+1)+')')}));console.log(f+' ['+t.length+']: '+t.join('; '))}})"
+.bin/node -e "import('./tools/puzzles/lists.mjs').then(async({sortedPuzzles,FIELDS})=>{const PUZZLES=await sortedPuzzles();for(const f of FIELDS){const t=[];PUZZLES.forEach((p,i)=>p.groups.forEach(g=>{if(g.field===f)t.push(g.theme+' ('+(i+1)+')')}));console.log(f+' ['+t.length+']: '+t.join('; '))}})"
 ```
 
 ## Fresh themes for the next batch
@@ -412,7 +412,9 @@ is Sunday 21 March 2027.
 1. **Draft on a branch.** Write each puzzle starting from its devious group
    or its best herring, then build the other three groups around it. Write
    the notes as you go.
-2. **Append to the end of `PUZZLES`**, before the closing `];`. Never reorder,
+2. **Append to the month's file** in `site/sorted/puzzles/`, before the closing
+   `];`, starting a new file for each new month, and move `SORTED_LAST` in
+   `site/sorted/schedule.js` to the last day. Never reorder,
    edit or remove a puzzle that's been played, or tomorrow's, and never change
    `SORTED_LAUNCH`. CI (`tools/answers-guard.mjs --sorted`) blocks those
    changes, including the `notes` of a played puzzle. Puzzles further in the

@@ -1,7 +1,7 @@
 // The calendar panel: a month at a time, showing which of a game's puzzles
 // have been finished in this browser. Each day up to today opens its puzzle.
 
-import { addDays, longDate, puzzleNumber, ukDate } from './day.js';
+import { addDays, longDate, monthOf, puzzleNumber, ukDate } from './day.js';
 
 const STATES = {
   won: { words: 'solved', mark: '✓', className: 'correct' },
@@ -12,7 +12,6 @@ const STATES = {
 
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-const monthOf = day => day.slice(0, 7);
 const monthFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', month: 'long', year: 'numeric' });
 
 /** `month` ('YYYY-MM') moved by `by`, which is 1 or -1. */
@@ -75,8 +74,10 @@ function stepButton(label, d) {
 /**
  * Fill `dialog` with the calendar of the game at `path`, whose first puzzle
  * was on `launch`. `shownDay` is the day of the puzzle on the page.
+ * `loadMonth(month)`, if given, is called with each month shown, to have its
+ * puzzles ready by the time one is picked.
  */
-export function initCalendar({ dialog, path, launch, shownDay, stateOf }) {
+export function initCalendar({ dialog, path, launch, shownDay, stateOf, loadMonth }) {
   let month;
   let today;
 
@@ -127,6 +128,7 @@ export function initCalendar({ dialog, path, launch, shownDay, stateOf }) {
       }
       body.append(row);
     }
+    loadMonth?.(month);
   }
 
   function step(by) {

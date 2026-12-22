@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PUZZLES, FIELDS, SORTED_LAUNCH } from '../site/sorted/puzzles.js';
+import { SORTED_LAUNCH } from '../site/sorted/schedule.js';
+import { FIELDS, sortedPuzzles } from '../tools/puzzles/lists.mjs';
+
+const PUZZLES = await sortedPuzzles();
 
 const norm = t => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const TILE = /^[\p{Lu}\p{N}][\p{Lu}\p{N} '&.,!?:/-]*$/u;

@@ -5,11 +5,11 @@ import {
   isFull, isDone, wrongCells, entryAt, firstCursor, chooseEntry, tapCell, stepEntry, arrow, isArrow,
   type, rubOut, reveal, helpText, shareText,
 } from './logic.js';
-import { CROSSWORD_LAUNCH } from './puzzles.js';
+import { CROSSWORD_LAUNCH, schedule } from './schedule.js';
 import { crosswordNumber, loadDay, saveDay, loadStats, dayState, dayKey } from './state.js';
 import { clock } from '../shared/clock.js';
 import { createStore } from '../shared/storage.js';
-import { chosenDay, ukDate, longDate, shortDate, msUntilNextUkMidnight } from '../shared/day.js';
+import { chosenDay, monthOf, ukDate, longDate, shortDate, msUntilNextUkMidnight } from '../shared/day.js';
 import { watchForChanges } from '../shared/changes.js';
 import { watchForNewDay } from '../shared/new-day.js';
 import { initCalendar } from '../shared/calendar.js';
@@ -20,6 +20,10 @@ const store = createStore();
 const today = ukDate(new Date());
 const day = chosenDay(location.search, CROSSWORD_LAUNCH, today); // the puzzle's day, today's unless ?day= says otherwise
 const n = crosswordNumber(day);
+
+// Set if the month's puzzles couldn't be loaded; the page then says so.
+const failed = await schedule.load(monthOf(day)).then(() => false, () => true);
+document.querySelector('.game').classList.remove('loading');
 const game = loadDay(store, n);
 const done = () => isDone(game.puzzle, game.letters);
 let cursor = game && firstCursor(game.puzzle, game.letters);
@@ -264,6 +268,7 @@ $('stats-open').addEventListener('click', () => openResults());
 
 const calendar = initCalendar({
   dialog: $('calendar'), path: '/mini-crossword/', launch: CROSSWORD_LAUNCH, shownDay: day, stateOf: k => dayState(store, k),
+  loadMonth: month => schedule.load(month).catch(() => {}), // only a head start
 });
 $('calendar-open').addEventListener('click', () => calendar.open());
 $('results-calendar').addEventListener('click', () => {
@@ -345,6 +350,12 @@ if (!game) {
   if (n < 1) {
     $('no-puzzle-title').textContent = 'Coming soon';
     $('no-puzzle-text').textContent = `Mini Crossword starts on ${longDate(CROSSWORD_LAUNCH)}.`;
+  }
+  if (failed) {
+    $('no-puzzle-title').textContent = 'The puzzle didn’t load';
+    $('no-puzzle-text').textContent = 'Check your connection, then try again.';
+    $('retry').hidden = false;
+    $('retry').addEventListener('click', () => location.reload());
   }
   $('stats-open').hidden = true;
 } else {

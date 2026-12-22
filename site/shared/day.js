@@ -30,6 +30,9 @@ function fromUtc(ms) {
   return new Date(ms).toISOString().slice(0, 10);
 }
 
+/** The month of `day`, as 'YYYY-MM'. */
+export const monthOf = day => day.slice(0, 7);
+
 /** The puzzle number for `day`; 1 on the launch day. */
 export function puzzleNumber(day, launch = LAUNCH_DATE) {
   return Math.round((utcMidnight(day) - utcMidnight(launch)) / DAY_MS) + 1;

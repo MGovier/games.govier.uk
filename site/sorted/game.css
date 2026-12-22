@@ -26,6 +26,8 @@
 .bands:empty { display: none; }
 .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .grid:empty { display: none; }
+/* Room for the tiles while the puzzle loads, so nothing jumps. */
+.loading .board { min-height: calc(4 * var(--cell-h) + 24px); }
 
 .tile {
   height: var(--cell-h);
@@ -101,6 +103,7 @@
 .over .intro, .over .lives, .over .controls { display: none; }
 
 .no-puzzle { text-align: center; margin: 30px auto; max-width: 340px; }
+.no-puzzle .button { margin: 4px; }
 .no-puzzle h2 { font-size: 22px; margin-bottom: 8px; }
 
 /* ---- toasts ---- */

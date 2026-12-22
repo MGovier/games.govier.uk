@@ -1,9 +1,12 @@
 // Sorted progress: each day's guesses and tile order, the player's stats,
 // and the status the homepage shows.
+//
+// Only some months of puzzles are loaded, so each record also says how its
+// game stands: the calendar and stats go by that for the other months.
 
 import { puzzleFor, newGame, startOrder, sameSet, MAX_MISTAKES } from './logic.js';
-import { SORTED_LAUNCH } from './puzzles.js';
-import { saveGame, finishDate, summarise } from '../shared/game-stats.js';
+import { SORTED_LAUNCH, schedule } from './schedule.js';
+import { saveGame, finishDate, summarise, statusWithoutPuzzle } from '../shared/game-stats.js';
 import { addDays, puzzleNumber, longDate } from '../shared/day.js';
 
 export const dayKey = n => `sorted:day:${n}`;
@@ -17,7 +20,7 @@ export function sortedNumber(day) {
 
 const isTiles = g => Array.isArray(g) && g.every(t => typeof t === 'string');
 
-/** Puzzle `n` as saved, { game, order }, or null if there is no puzzle `n`. */
+/** Puzzle `n` as saved, { game, order }, or null if there is none or its month isn't loaded. */
 export function loadDay(store, n) {
   const puzzle = puzzleFor(n);
   if (!puzzle) return null;
@@ -44,27 +47,63 @@ export function loadDay(store, n) {
  */
 export function saveDay(store, n, game, order, today) {
   if (loadDay(store, n).game.status !== 'playing') return;
-  saveGame(store, dayKey(n), { guesses: game.guesses, order }, { over: game.status !== 'playing', ownDay: dayOf(n), today });
+  saveGame(store, dayKey(n), { guesses: game.guesses, order, ...outcome(game) }, { over: game.status !== 'playing', ownDay: dayOf(n), today });
+}
+
+const outcome = ({ status, mistakes }) => ({ status, mistakes });
+const isOutcome = r => ['playing', 'won', 'lost'].includes(r?.status)
+  && Number.isInteger(r.mistakes) && r.mistakes >= 0 && r.mistakes <= MAX_MISTAKES;
+
+/** Puzzle `n`'s { status, mistakes, started }: from its game if its month is loaded, or else its record. */
+function standing(store, n) {
+  const day = loadDay(store, n);
+  if (day) return { ...outcome(day.game), started: day.game.guesses.length > 0 };
+  const saved = store.get(dayKey(n), null);
+  const started = Array.isArray(saved?.guesses) && saved.guesses.length > 0;
+  return isOutcome(saved) ? { ...outcome(saved), started } : { status: 'playing', mistakes: 0, started };
+}
+
+/**
+ * Records saved before they said how the game stood need its puzzle to tell.
+ * Load the months of any up to the UK date `today` and add it, just once. A
+ * month that can't be loaded is left for next time.
+ */
+export async function fillInOutcomes(store, today) {
+  const old = n => {
+    const saved = store.get(dayKey(n), null);
+    return Array.isArray(saved?.guesses) && !isOutcome(saved) ? saved : null;
+  };
+  for (let n = Math.min(sortedNumber(today), schedule.count); n >= 1; n--) {
+    if (!old(n)) continue;
+    try {
+      await schedule.load(schedule.monthOf(n));
+    } catch {
+      continue;
+    }
+    // Read it again: another tab may have saved while the month was loading.
+    const saved = old(n);
+    const day = saved && loadDay(store, n);
+    if (day) store.set(dayKey(n), { ...saved, ...outcome(day.game) });
+  }
 }
 
 /** How puzzle `n` stands: 'none' (no such puzzle), 'unplayed', 'playing', 'won' or 'lost'. */
 export function dayState(store, n) {
-  const day = loadDay(store, n);
-  if (!day) return 'none';
-  const { status, guesses } = day.game;
-  return status === 'playing' && !guesses.length ? 'unplayed' : status;
+  if (!schedule.has(n)) return 'none';
+  const { status, started } = standing(store, n);
+  return status === 'playing' && !started ? 'unplayed' : status;
 }
 
 /** The player's statistics on the UK date `today`. */
 export function loadStats(store, today) {
   const results = [];
   const todayN = sortedNumber(today);
-  for (let n = 1; n <= todayN; n++) {
-    const game = loadDay(store, n)?.game;
-    if (!game || game.status === 'playing') continue;
-    const won = game.status === 'won';
+  for (let n = 1; n <= Math.min(todayN, schedule.count); n++) {
+    const { status, mistakes } = standing(store, n);
+    if (status === 'playing') continue;
+    const won = status === 'won';
     // After a loss there are MAX_MISTAKES mistakes, which is the last bucket.
-    results.push({ n, won, bucket: game.mistakes, onDay: finishDate(store.get(dayKey(n), null)) === dayOf(n) });
+    results.push({ n, won, bucket: mistakes, onDay: finishDate(store.get(dayKey(n), null)) === dayOf(n) });
   }
   return summarise(results, todayN, DIST);
 }
@@ -74,11 +113,12 @@ const mistakesText = m => (m === 0 ? 'no mistakes' : m === 1 ? '1 mistake' : `${
 /** What the homepage card shows for today. */
 export function homeStatus(store, today) {
   const n = sortedNumber(today);
-  const day = loadDay(store, n);
-  if (!day) {
+  if (!schedule.has(n)) {
     const label = n < 1 ? `Starts ${longDate(SORTED_LAUNCH)}` : 'Back soon';
     return { state: 'unplayed', label, marks: [] };
   }
+  const day = loadDay(store, n);
+  if (!day) return statusWithoutPuzzle(dayState(store, n), { won: 'Sorted', lost: 'Stumped' });
   const { game } = day;
   const row = [0, 1, 2, 3].map(i => {
     const g = game.solved[i];

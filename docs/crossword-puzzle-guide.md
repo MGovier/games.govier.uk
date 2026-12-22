@@ -52,7 +52,8 @@ first, as entries ready to paste with the clues left to write. It avoids
 answers from the 14 days either side, that day's Sorted tiles and nearby Five
 Letters answers, prefers words that haven't been used for a while, and never
 shares more than three answers with any other crossword. Add
-each puzzle to `puzzles.js` before filling the next, so it knows what's taken.
+each puzzle to its month's file, and move `CROSSWORD_LAST` on, before filling the
+next, so it knows what's taken.
 
 It picks from `tools/crosswords/words.txt` and the Five Letters answers. When it
 offers a word you'd rather not clue, move that word to the `[never]` list there
@@ -124,8 +125,9 @@ Fools' Day (#109).
 Puzzle *n* is played on `CROSSWORD_LAUNCH` (2026-12-14) plus *n* − 1 days, so
 #98 is Sunday 21 March 2027.
 
-1. Fill a grid and write its clues, then append it to the end of `PUZZLES` in
-   `site/mini-crossword/puzzles.js`. Never
+1. Fill a grid and write its clues, then append it to its month's file in
+   `site/mini-crossword/puzzles/`, starting a new file for a new month. Move
+   `CROSSWORD_LAST` in `site/mini-crossword/schedule.js` to its day. Never
    change a puzzle that has been played, or tomorrow's; CI blocks it.
 2. Run `make test`, then `make crosswords FROM=98 TO=187` to read every puzzle
    through with its date. It also lists the answers used most, so you can rest

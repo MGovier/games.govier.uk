@@ -3,11 +3,15 @@ import assert from 'node:assert/strict';
 import { createStore } from '../site/shared/storage.js';
 import { siteStreak } from '../site/shared/streak.js';
 import { addDays, longDate } from '../site/shared/day.js';
-import { PUZZLES, SORTED_LAUNCH } from '../site/sorted/puzzles.js';
+import { SORTED_LAUNCH, schedule } from '../site/sorted/schedule.js';
+import { loadAll, sortedPuzzles } from '../tools/puzzles/lists.mjs';
 import { newGame, startOrder, submit } from '../site/sorted/logic.js';
 import {
   sortedNumber, loadDay, saveDay, loadStats, dayState, homeStatus,
 } from '../site/sorted/state.js';
+
+const PUZZLES = await sortedPuzzles();
+await loadAll(schedule);
 
 function fakeBacking() {
   const data = new Map();

@@ -2,8 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ANSWERS } from '../site/five-letters/words/answers.js';
 import {
-  scoreGuess, keyStates, answerFor, newGame, press, keyFromEvent, shareText, WIN_MESSAGES,
+  scoreGuess, keyStates, answerFor, newGame, keyFromEvent, shareText, WIN_MESSAGES,
 } from '../site/five-letters/logic.js';
+import { press } from '../site/five-letters/press.js';
 
 test('scoreGuess marks greens, yellows and greys', () => {
   assert.deepEqual(scoreGuess('crane', 'spark'), ['absent', 'present', 'correct', 'absent', 'absent']);

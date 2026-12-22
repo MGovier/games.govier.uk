@@ -62,8 +62,10 @@ is accepted.
 
 ## Sorted puzzles
 
-`site/sorted/puzzles.js` is Sorted's schedule: puzzle *n* is entry *n*,
-counted from `SORTED_LAUNCH` (2026-12-14) in the same file. Every puzzle is
+Sorted's puzzles are in `site/sorted/puzzles/`, in a file for each month with
+an entry for each day, so that a page loads only the months it needs. Puzzle
+*n* is counted from `SORTED_LAUNCH` (2026-12-14) in `site/sorted/schedule.js`,
+where `SORTED_LAST` is the day of the last one. Every puzzle is
 written by hand to the content rules in
 `docs/superpowers/specs/2026-12-21-sorted-design.md`, with `notes` naming its
 red herrings and why each can only go where it is.
@@ -94,10 +96,13 @@ From launch day on, the list is **append-only**, like the answer list:
   the merge on `main` instead (that revert's own run also fails, because
   the puzzle file is gone; nothing deploys), then merge again with the new
   date.
-- To add a batch, append to the end of `PUZZLES`, then run `make test`, which
+- To add a batch, carry on the last month's file, add one for each month after
+  it and move `SORTED_LAST` to the last day. Then run `make test`, which
   checks each puzzle's shape, tile lengths, repeats and the balance of
   topics, and `make puzzles FROM=<first> TO=<last>` to read the new puzzles
   through with their dates.
+- Browsers keep a month's file for up to an hour (`site/_headers`), so merge a
+  batch or a correction at least that long before it is needed.
 
 ## One Line puzzles
 
@@ -120,9 +125,10 @@ any day if it starts on `LAUNCH_DATE`; any other start date must not be past.
 
 ## Crosswords
 
-`site/mini-crossword/puzzles.js` is Mini Crossword's schedule: puzzle *n* is
-entry *n*, counted from `CROSSWORD_LAUNCH` (2026-12-14, the same first day as
-the other games) in the same file. The clues are written by hand;
+Mini Crossword's puzzles are in `site/mini-crossword/puzzles/`, in a file for
+each month like Sorted's. Puzzle *n* is counted from `CROSSWORD_LAUNCH`
+(2026-12-14, the same first day as the other games) in
+`site/mini-crossword/schedule.js`, which also has `CROSSWORD_LAST`. The clues are written by hand;
 [Writing crosswords](crossword-puzzle-guide.md) says how.
 
 The first batch holds 97 puzzles, and the last is played on 2027-03-20, the

@@ -32,11 +32,11 @@ Run `make test` and `make check` before opening a pull request.
 | `site/index.html`, `home.js`, `home.css` | The homepage |
 | `site/games.js` | The list of games shown on the homepage |
 | `site/shared/` | Dates, storage, streaks, statistics, the calendar, themes, effects, styles and fonts |
-| `site/five-letters/` | The word game: `logic.js` (rules), `state.js` (progress), `game.js` (page) |
+| `site/five-letters/` | The word game: `logic.js` and `press.js` (rules), `state.js` (progress), `game.js` (page) |
 | `site/five-letters/words/` | Generated word lists. `answers.js` is the play schedule |
-| `site/sorted/` | The grouping game: `puzzles.js` (the hand-written schedule), `logic.js`, `state.js`, `game.js` |
+| `site/sorted/` | The grouping game: `schedule.js`, `puzzles/` (hand-written, a file for each month), `logic.js`, `state.js`, `game.js` |
 | `site/one-line/` | The path game: `puzzles.js` (the generated schedule), `logic.js`, `state.js`, `game.js` |
-| `site/mini-crossword/` | The crossword: `puzzles.js` (the hand-written schedule), `logic.js`, `state.js`, `game.js` |
+| `site/mini-crossword/` | The crossword: `schedule.js`, `puzzles/` (hand-written, a file for each month), `logic.js`, `state.js`, `game.js` |
 | `tools/puzzles/` | `make puzzles` and `make crosswords`, which print Sorted puzzles and crosswords for review |
 | `tools/crosswords/` | `make crossword-grids`, which fills grids around a theme, and its word list |
 | `tools/one-line/` | `make one-line`, which generates, checks and grades One Line's puzzles |
@@ -65,6 +65,11 @@ Run `make test` and `make check` before opening a pull request.
 4. Choose the puzzle with `chosenDay` from `site/shared/day.js`, and add the
    calendar: write a `dayState(store, n)` and call `initCalendar` from
    `site/shared/calendar.js`.
+5. If the puzzles are big, as Sorted's are, keep them in a file for each month
+   with `createSchedule` from `site/shared/schedule.js`. The calendar and
+   statistics must then work from saved games alone, as only the months in use
+   are loaded. Give the game's `schedule` in `site/games.js`, add
+   `preload-month.js` to the page, and add a cache rule to `site/_headers`.
 
 ## How it is published
 
@@ -87,9 +92,9 @@ runs it again, then the `deploy` job uploads that exact `site/` to Cloudflare.
 - **Protect the Cloudflare token.** Only the final deploy step may see it.
   Never give secrets to the `build` job, which runs code from pull requests.
 - **Played puzzles never change.** `LAUNCH_DATE` in `site/shared/day.js`,
-  `SORTED_LAUNCH` in `site/sorted/puzzles.js`, `ONE_LINE_LAUNCH` in
+  `SORTED_LAUNCH` in `site/sorted/schedule.js`, `ONE_LINE_LAUNCH` in
   `site/one-line/puzzles.js` and `CROSSWORD_LAUNCH` in
-  `site/mini-crossword/puzzles.js` are fixed, and the answer list and the
+  `site/mini-crossword/schedule.js` are fixed, and the answer list and the
   puzzle lists only grow. See [the answer list](docs/setup.md#the-answer-list),
   [Sorted puzzles](docs/setup.md#sorted-puzzles),
   [One Line puzzles](docs/setup.md#one-line-puzzles) and

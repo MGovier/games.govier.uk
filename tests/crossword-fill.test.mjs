@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readWords, history, fillGrids, formatEntry } from '../tools/crosswords/fill.mjs';
 import { readPuzzle } from '../site/mini-crossword/logic.js';
-import { PUZZLES } from '../site/mini-crossword/puzzles.js';
+import { crosswords } from '../tools/puzzles/lists.mjs';
+
+const PUZZLES = await crosswords();
 
 const text = readFileSync(new URL('../tools/crosswords/words.txt', import.meta.url), 'utf8');
 
