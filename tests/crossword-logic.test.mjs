@@ -4,6 +4,10 @@ import {
   readPuzzle, puzzleFor, newLetters, isFull, isDone, wrongCells, entryAt, firstCursor, tapCell, stepEntry, arrow,
   type, rubOut, reveal, validGame, shareText,
 } from '../site/mini-crossword/logic.js';
+import { schedule } from '../site/mini-crossword/schedule.js';
+import { loadAll } from '../tools/puzzles/lists.mjs';
+
+await loadAll(schedule);
 
 //   # # 1S 2O 3B
 //   # 4T U  T  U

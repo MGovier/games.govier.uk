@@ -3,7 +3,7 @@
 import { GAMES } from './games.js';
 import { createStore } from './shared/storage.js';
 import { siteStreak } from './shared/streak.js';
-import { ukDate, longDate } from './shared/day.js';
+import { monthOf, ukDate, longDate } from './shared/day.js';
 import { initThemeToggle, currentTheme } from './shared/theme.js';
 import { popBadge, initSky } from './shared/effects.js';
 
@@ -52,15 +52,29 @@ function card(game, status) {
   return a;
 }
 
-function render() {
+const PATIENCE = 1500; // ms to wait for today's puzzles before showing the cards without them
+
+/** Load the month's puzzles, or give up waiting: a card can do without. */
+function loadToday(today) {
+  const loads = GAMES.map(g => g.schedule?.load(monthOf(today)));
+  return Promise.race([Promise.allSettled(loads), new Promise(r => setTimeout(r, PATIENCE))]);
+}
+
+let shown; // the UK date on the page
+
+async function render() {
   const store = createStore();
   const today = ukDate(new Date());
+  shown = today;
   document.getElementById('date').textContent = longDate(today);
 
   const streak = siteStreak(store, today);
   const pill = document.getElementById('streak');
   pill.hidden = streak === 0;
   pill.textContent = `🔥 ${streak}-day streak`;
+
+  await loadToday(today);
+  if (shown !== today) return; // a newer day is being drawn
 
   const list = document.getElementById('games');
   list.replaceChildren();
@@ -76,15 +90,14 @@ function render() {
   for (let i = 0; i < 5; i++) mini.append(el('i'));
   soon.append(mini, el('h2', '', 'More soon'), el('p', 'blurb', 'Another brain game is on its way'));
   list.append(soon);
-  return today;
 }
 
 initSky();
 initThemeToggle(document.querySelector('.toggle'));
-let shown = render();
+render();
 const refresh = () => {
-  if (document.visibilityState === 'visible' && ukDate(new Date()) !== shown) shown = render();
+  if (document.visibilityState === 'visible' && ukDate(new Date()) !== shown) render();
 };
 document.addEventListener('visibilitychange', refresh);
 window.addEventListener('focus', refresh);
-window.addEventListener('pageshow', e => { if (e.persisted) shown = render(); });
+window.addEventListener('pageshow', e => { if (e.persisted) render(); });

@@ -12,6 +12,7 @@
   <meta property="og:image" content="https://games.govier.uk/og.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script src="/shared/theme-init.js"></script>
+  <script async src="/shared/preload-month.js" data-games="mini-crossword"></script>
   <link rel="preload" href="/shared/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/shared/base.css">
   <link rel="stylesheet" href="/shared/theme.css">
@@ -21,7 +22,7 @@
 </head>
 <body class="game-page">
   <div class="sky" aria-hidden="true"></div>
-  <main class="page game">
+  <main class="page game loading">
     <div class="topbar">
       <a class="back" href="/">← Daily Puzzles</a>
       <div class="actions">
@@ -76,6 +77,7 @@
     <div class="no-puzzle" id="no-puzzle" hidden>
       <h2 id="no-puzzle-title">No puzzle today</h2>
       <p id="no-puzzle-text">New ones are on the way. Check back soon.</p>
+      <button class="button" id="retry" type="button" hidden>Try again</button>
       <a class="button" href="/">Back to Daily Puzzles</a>
     </div>
     <noscript><p>Mini Crossword needs JavaScript to run.</p></noscript>

@@ -27,6 +27,15 @@ export function saveGame(store, key, record, { over, ownDay, today }) {
 }
 
 /**
+ * What a homepage card shows when today's puzzle couldn't be loaded, going by
+ * how its record says it stands. `labels` has the words for 'won' and 'lost'.
+ */
+export function statusWithoutPuzzle(state, labels) {
+  const label = { playing: 'In progress', unplayed: 'Play today →', ...labels }[state];
+  return { state, label, marks: [] };
+}
+
+/**
  * Statistics from `results`, the finished games in puzzle order, each
  * { n, won, bucket, onDay }. `bucket` is the bar it counts towards in the
  * chart of `buckets` bars, or null for none. Today is puzzle `todayN`: until

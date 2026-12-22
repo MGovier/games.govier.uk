@@ -1,10 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PUZZLES } from '../site/sorted/puzzles.js';
+import { schedule } from '../site/sorted/schedule.js';
+import { loadAll, sortedPuzzles } from '../tools/puzzles/lists.mjs';
 import {
   MAX_MISTAKES, LEVEL_NAMES, EMOJI, WIN_MESSAGES,
   puzzleFor, startOrder, shuffled, sameSet, groupOf, newGame, submit, toggle, remaining, shareText,
 } from '../site/sorted/logic.js';
+
+const PUZZLES = await sortedPuzzles();
+await loadAll(schedule);
 
 const P = {
   groups: [

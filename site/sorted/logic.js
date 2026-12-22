@@ -4,16 +4,16 @@
 // A game is worked out from its guesses (each a set of four tiles), so a
 // saved game can never disagree with the puzzle.
 
-import { PUZZLES } from './puzzles.js';
+import { schedule } from './schedule.js';
 
 export const MAX_MISTAKES = 4;
 export const LEVEL_NAMES = ['mild', 'warm', 'hot', 'devious'];
 export const EMOJI = ['🟨', '🟧', '🟥', '🟪'];
 export const WIN_MESSAGES = ['Flawless!', 'Brilliant!', 'Nicely done!', 'Phew!'];
 
-/** Puzzle `n`, or null before launch or once the schedule runs out. */
+/** Puzzle `n`, or null if there is none or its month isn't loaded. */
 export function puzzleFor(n) {
-  return Number.isInteger(n) && n >= 1 && n <= PUZZLES.length ? PUZZLES[n - 1] : null;
+  return schedule.get(n);
 }
 
 /** A seeded random number generator (mulberry32), returning [0, 1). */

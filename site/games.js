@@ -1,11 +1,15 @@
 // The games on the homepage. To add one, give it a folder under site/ and an
 // entry here. status(store, today) returns { state, label, marks }; `sample`
-// is what the card's mini preview shows when today has no marks yet.
+// is what the card's mini preview shows when today has no marks yet. A game
+// whose puzzles are in a file for each month also has its `schedule`, so that
+// the homepage can load today's.
 
 import { homeStatus } from './five-letters/state.js';
 import { homeStatus as sortedStatus } from './sorted/state.js';
+import { schedule as sortedSchedule } from './sorted/schedule.js';
 import { homeStatus as oneLineStatus } from './one-line/state.js';
 import { homeStatus as crosswordStatus } from './mini-crossword/state.js';
+import { schedule as crosswordSchedule } from './mini-crossword/schedule.js';
 
 export const GAMES = [
   {
@@ -23,6 +27,7 @@ export const GAMES = [
     path: '/sorted/',
     sample: ['heat-1', 'heat-2', 'heat-3', 'heat-4'],
     status: sortedStatus,
+    schedule: sortedSchedule,
   },
   {
     id: 'one-line',
@@ -39,5 +44,6 @@ export const GAMES = [
     path: '/mini-crossword/',
     sample: ['black', '', '', '', 'black'],
     status: crosswordStatus,
+    schedule: crosswordSchedule,
   },
 ];

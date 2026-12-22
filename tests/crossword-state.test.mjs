@@ -3,9 +3,13 @@ import assert from 'node:assert/strict';
 import { createStore } from '../site/shared/storage.js';
 import { siteStreak } from '../site/shared/streak.js';
 import { LAUNCH_DATE, addDays, longDate } from '../site/shared/day.js';
-import { PUZZLES, CROSSWORD_LAUNCH } from '../site/mini-crossword/puzzles.js';
+import { CROSSWORD_LAUNCH, schedule } from '../site/mini-crossword/schedule.js';
+import { crosswords, loadAll } from '../tools/puzzles/lists.mjs';
 import { puzzleFor, newLetters } from '../site/mini-crossword/logic.js';
 import { crosswordNumber, loadDay, saveDay, loadStats, dayState, homeStatus } from '../site/mini-crossword/state.js';
+
+const PUZZLES = await crosswords();
+await loadAll(schedule);
 
 function fakeBacking() {
   const data = new Map();

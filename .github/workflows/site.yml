@@ -40,30 +40,31 @@ jobs:
             exit 0
           fi
           git fetch --no-tags --depth=1 origin "$PREVIOUS"
-          if git cat-file -e FETCH_HEAD:site/five-letters/words/answers.js 2>/dev/null; then
-            git show FETCH_HEAD:site/five-letters/words/answers.js > "$RUNNER_TEMP/old-answers.js"
-            git show FETCH_HEAD:site/shared/day.js > "$RUNNER_TEMP/old-day.js"
-            make guard OLD="$RUNNER_TEMP/old-answers.js" OLD_DAY="$RUNNER_TEMP/old-day.js"
+          # The whole site, as a game's puzzles can be in several files.
+          mkdir "$RUNNER_TEMP/old"
+          if git cat-file -e FETCH_HEAD:site 2>/dev/null; then
+            git archive FETCH_HEAD site | tar -x -C "$RUNNER_TEMP/old"
+          fi
+          OLD_SITE="$RUNNER_TEMP/old/site"
+          if [ -e "$OLD_SITE/five-letters/words/answers.js" ]; then
+            make guard OLD="$OLD_SITE/five-letters/words/answers.js" OLD_DAY="$OLD_SITE/shared/day.js"
           else
             echo "No answer list in $PREVIOUS yet."
           fi
-          if git cat-file -e FETCH_HEAD:site/sorted/puzzles.js 2>/dev/null; then
-            git show FETCH_HEAD:site/sorted/puzzles.js > "$RUNNER_TEMP/old-puzzles.js"
-            make guard-sorted OLD_PUZZLES="$RUNNER_TEMP/old-puzzles.js"
+          if [ -d "$OLD_SITE/sorted" ]; then
+            make guard-sorted OLD_SITE="$OLD_SITE"
           else
             echo "No Sorted puzzles in $PREVIOUS yet, so checking the launch date."
             make guard-sorted-first
           fi
-          if git cat-file -e FETCH_HEAD:site/one-line/puzzles.js 2>/dev/null; then
-            git show FETCH_HEAD:site/one-line/puzzles.js > "$RUNNER_TEMP/old-one-line.js"
-            make guard-one-line OLD_PUZZLES="$RUNNER_TEMP/old-one-line.js"
+          if [ -d "$OLD_SITE/one-line" ]; then
+            make guard-one-line OLD_SITE="$OLD_SITE"
           else
             echo "No One Line puzzles in $PREVIOUS yet, so checking the launch date."
             make guard-one-line-first
           fi
-          if git cat-file -e FETCH_HEAD:site/mini-crossword/puzzles.js 2>/dev/null; then
-            git show FETCH_HEAD:site/mini-crossword/puzzles.js > "$RUNNER_TEMP/old-crossword.js"
-            make guard-crossword OLD_PUZZLES="$RUNNER_TEMP/old-crossword.js"
+          if [ -d "$OLD_SITE/mini-crossword" ]; then
+            make guard-crossword OLD_SITE="$OLD_SITE"
           else
             echo "No crosswords in $PREVIOUS yet, so checking the launch date."
             make guard-crossword-first

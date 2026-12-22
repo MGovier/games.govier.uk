@@ -4,7 +4,8 @@
 //   node tools/puzzles/review.mjs [from] [to]      (make puzzles FROM=1 TO=90)
 
 import { pathToFileURL } from 'node:url';
-import { PUZZLES, FIELDS, SORTED_LAUNCH } from '../../site/sorted/puzzles.js';
+import { FIELDS, sortedPuzzles } from './lists.mjs';
+import { SORTED_LAUNCH } from '../../site/sorted/schedule.js';
 import { EMOJI, LEVEL_NAMES } from '../../site/sorted/logic.js';
 import { addDays } from '../../site/shared/day.js';
 
@@ -26,6 +27,7 @@ export function formatPuzzle(puzzle, n, day) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const PUZZLES = await sortedPuzzles();
   const from = Math.max(1, Number(process.argv[2]) || 1);
   const to = Math.min(PUZZLES.length, Number(process.argv[3]) || PUZZLES.length);
   for (let n = from; n <= to; n++) {

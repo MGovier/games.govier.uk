@@ -4,3 +4,10 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# The puzzles hardly ever change, so going from the homepage or calendar to a
+# game needn't check. A correction takes up to an hour to reach everyone.
+/sorted/puzzles/*
+  Cache-Control: public, max-age=3600
+/mini-crossword/puzzles/*
+  Cache-Control: public, max-age=3600

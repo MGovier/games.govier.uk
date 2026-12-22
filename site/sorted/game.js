@@ -4,10 +4,10 @@
 import {
   submit, toggle, remaining, shuffled, shareText, LEVEL_NAMES, MAX_MISTAKES, WIN_MESSAGES,
 } from './logic.js';
-import { SORTED_LAUNCH } from './puzzles.js';
-import { sortedNumber, loadDay, saveDay, loadStats, dayState, dayKey } from './state.js';
+import { SORTED_LAUNCH, schedule } from './schedule.js';
+import { sortedNumber, loadDay, saveDay, loadStats, dayState, dayKey, fillInOutcomes } from './state.js';
 import { createStore } from '../shared/storage.js';
-import { chosenDay, ukDate, longDate, shortDate, msUntilNextUkMidnight } from '../shared/day.js';
+import { chosenDay, monthOf, ukDate, longDate, shortDate, msUntilNextUkMidnight } from '../shared/day.js';
 import { watchForChanges } from '../shared/changes.js';
 import { watchForNewDay } from '../shared/new-day.js';
 import { initCalendar } from '../shared/calendar.js';
@@ -18,6 +18,10 @@ const store = createStore();
 const today = ukDate(new Date());
 const day = chosenDay(location.search, SORTED_LAUNCH, today); // the puzzle's day, today's unless ?day= says otherwise
 const n = sortedNumber(day);
+
+// Set if the month's puzzles couldn't be loaded; the page then says so.
+const failed = await schedule.load(monthOf(day)).then(() => false, () => true);
+document.querySelector('.game').classList.remove('loading');
 const saved = loadDay(store, n);
 let game = saved?.game;
 let order = saved?.order;
@@ -299,10 +303,16 @@ for (const d of document.querySelectorAll('dialog')) {
 $('help-open').addEventListener('click', () => openDialog($('help')));
 $('stats-open').addEventListener('click', () => openResults());
 
+const filledIn = fillInOutcomes(store, today); // done already, except on the first visit since they were added
+
 const calendar = initCalendar({
   dialog: $('calendar'), path: '/sorted/', launch: SORTED_LAUNCH, shownDay: day, stateOf: k => dayState(store, k),
+  loadMonth: month => schedule.load(month).catch(() => {}), // only a head start
 });
-$('calendar-open').addEventListener('click', () => calendar.open());
+$('calendar-open').addEventListener('click', async () => {
+  await filledIn;
+  calendar.open();
+});
 $('results-calendar').addEventListener('click', () => {
   $('results').close();
   calendar.open();
@@ -310,7 +320,8 @@ $('results-calendar').addEventListener('click', () => {
 
 let countdownTimer;
 
-function openResults() {
+async function openResults() {
+  await filledIn;
   const stats = loadStats(store, ukDate(new Date()));
   const done = game && game.status !== 'playing';
   $('results-title').textContent = game?.status === 'won' ? WIN_MESSAGES[game.mistakes]
@@ -399,6 +410,12 @@ if (!game) {
   if (n < 1) {
     $('no-puzzle-title').textContent = 'Coming soon';
     $('no-puzzle-text').textContent = `Sorted starts on ${longDate(SORTED_LAUNCH)}.`;
+  }
+  if (failed) {
+    $('no-puzzle-title').textContent = 'The puzzle didn’t load';
+    $('no-puzzle-text').textContent = 'Check your connection, then try again.';
+    $('retry').hidden = false;
+    $('retry').addEventListener('click', () => location.reload());
   }
   $('stats-open').hidden = true;
 } else {

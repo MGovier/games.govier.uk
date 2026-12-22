@@ -7,7 +7,7 @@
 // by row, each a capital or ''. `revealed` lists the squares the player asked to see, which
 // can no longer change. A cursor is { cell, dir }, with dir 'across' or 'down'.
 
-import { PUZZLES } from './puzzles.js';
+import { schedule } from './schedule.js';
 import { clock, count } from '../shared/clock.js';
 
 const other = dir => (dir === 'across' ? 'down' : 'across');
@@ -43,9 +43,9 @@ export function readPuzzle({ grid, across, down }) {
   return { size, solution, numbers, entries: [...entries.across, ...entries.down] };
 }
 
-/** Puzzle `n`, or null if there isn't one. */
+/** Puzzle `n`, or null if there is none or its month isn't loaded. */
 export function puzzleFor(n) {
-  const p = PUZZLES[n - 1];
+  const p = schedule.get(n);
   return p ? readPuzzle(p) : null;
 }
 

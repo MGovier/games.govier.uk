@@ -7,14 +7,16 @@
 // uses at least two. It avoids answers used lately, and those that are in that
 // day's Sorted or near it in Five Letters, and never comes close to repeating a
 // whole crossword. It prints the best grids as entries
-// for site/mini-crossword/puzzles.js, with the clues left empty.
+// for its month in site/mini-crossword/puzzles/, with the clues left empty.
 
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { PUZZLES } from '../../site/mini-crossword/puzzles.js';
+import { crosswords, sortedPuzzles } from '../puzzles/lists.mjs';
 import { readPuzzle } from '../../site/mini-crossword/logic.js';
-import { PUZZLES as SORTED } from '../../site/sorted/puzzles.js';
 import { ANSWERS } from '../../site/five-letters/words/answers.js';
+
+const PUZZLES = await crosswords();
+const SORTED = await sortedPuzzles();
 
 const REST = 14; // days before an answer may come back
 const FADE = 60; // days until an answer is as good as new
@@ -199,7 +201,7 @@ export function fillGrids({ words, theme, banned = new Set(), tired = new Map(),
   return best;
 }
 
-/** A grid as an entry for puzzles.js, with its clues to write. */
+/** A grid as an entry for its month's file, with its clues to write. */
 export function formatEntry({ grid, answers }, n) {
   const across = readPuzzle({ grid, across: [], down: [] }).entries.filter(e => e.dir === 'across').length;
   const lines = list => list.map(a => `      ['${a}', ''],`);

@@ -1,11 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PUZZLES } from '../site/mini-crossword/puzzles.js';
-import { PUZZLES as SORTED } from '../site/sorted/puzzles.js';
+import { crosswords, sortedPuzzles } from '../tools/puzzles/lists.mjs';
 import { ANSWERS } from '../site/five-letters/words/answers.js';
 import { readPuzzle } from '../site/mini-crossword/logic.js';
 import { formatCrossword } from '../tools/puzzles/review-crosswords.mjs';
 
+const PUZZLES = await crosswords();
+const SORTED = await sortedPuzzles();
 const label = i => `puzzle #${i + 1}`;
 const answersOf = p => [...p.across, ...p.down].map(([a]) => a);
 const each = fn => PUZZLES.forEach((p, i) => fn(p, label(i), i));
