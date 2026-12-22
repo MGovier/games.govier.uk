@@ -1,0 +1,155 @@
+{
+  "previous": null,
+  "questions": [
+    {
+      "kind": "light",
+      "question": "Danish police stopped a van at a motorway rest area. What was in the back, with no paperwork?",
+      "answer": "Seven reindeer",
+      "wrong": [
+        "Forty garden gnomes",
+        "A stolen Christmas market",
+        "Two tonnes of sprouts"
+      ],
+      "fact": "Police said they were “keeping our fingers crossed” that the owner isn’t a man in a red suit with a sleigh. The reindeer are being cared for on a farm.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/world/2026/dec/17/danish-police-seize-reindeer-search-owner"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "The Met Office says 2026 will be the UK’s warmest year on record. Which year held the record before?",
+      "answer": "2025",
+      "wrong": [
+        "2003",
+        "2018",
+        "1976"
+      ],
+      "fact": "It’s the second year running that the record has gone. This year’s average is expected to be 10.24C, the highest since records began in 1884.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cmvg269xzpppo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Donut, a deaf cat from Nottingham, has the world’s loudest miaow for a pet. It’s about as loud as what?",
+      "answer": "A vacuum cleaner",
+      "wrong": [
+        "A whisper",
+        "A chainsaw",
+        "A jet taking off"
+      ],
+      "fact": "His miaow reached 82.7 decibels. He holds a second record too: the most Instagram followers for a deaf cat.",
+      "source": {
+        "name": "BBC Newsround",
+        "url": "https://www.bbc.co.uk/newsround/articles/c5y4j4p4wy8yo"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "What standard yearly fee would UK households pay to fund the BBC under new government plans?",
+      "answer": "£150",
+      "wrong": [
+        "£90",
+        "£210",
+        "£275"
+      ],
+      "fact": "It would replace the £180 TV licence from 2028, but every household would pay, whether or not they watch.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cjx2r3127yr2o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Why did vets give Kibanzi, a monkey at Edinburgh Zoo, a bright pink manicure?",
+      "answer": "To stop her picking her stitches",
+      "wrong": [
+        "To tell her apart from her twin",
+        "To win a bet with her keeper",
+        "To put her off biting her nails"
+      ],
+      "fact": "She’d had surgery on a broken arm, and the polish gave her something else to look at. It worked, and she’s made a full recovery.",
+      "source": {
+        "name": "BBC Newsround",
+        "url": "https://www.bbc.co.uk/newsround/articles/cm200r3vye9yo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Tabby Stoecker has won Strictly, ten months after winning Olympic gold. In which sport?",
+      "answer": "Skeleton",
+      "wrong": [
+        "Curling",
+        "Figure skating",
+        "Snowboarding"
+      ],
+      "fact": "Asked once why she wanted to reach the Olympics, she said: “I want to go on Strictly Come Dancing!” She won with Mark Karmalita.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c6x2999jqdnzo"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "Which football club will be bottom of the Premier League on Christmas Day for the first time since 1936?",
+      "answer": "Manchester United",
+      "wrong": [
+        "Everton",
+        "Tottenham Hotspur",
+        "Newcastle United"
+      ],
+      "fact": "They’ve won two league games all season. Only four clubs have been bottom at Christmas in the Premier League and stayed up.",
+      "source": {
+        "name": "BBC Sport",
+        "url": "https://www.bbc.co.uk/sport/football/articles/cmvggxz6ve3wo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Scientists tagged a bluefin tuna off south-west England. Where did the tag seem to end up?",
+      "answer": "Inside a killer whale",
+      "wrong": [
+        "In a fish and chip shop",
+        "On a sunbathing seal",
+        "In a hotel hot tub"
+      ],
+      "fact": "The tag warmed up to 36C and kept recording for 11 days. One scientist called it “the best dog ate my homework story”.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c65yyker1089o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Newport’s new Banksy has a protective box and 24-hour guards. What’s been put next to it?",
+      "answer": "A portable toilet",
+      "wrong": [
+        "A gift shop",
+        "A bouncy castle",
+        "A second, fake Banksy"
+      ],
+      "fact": "The toilet is for the guards. The mural, of a yellow balloon caught on telegraph poles, is on the wall of a mobile phone shop.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c64ggqk4122wo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Avengers: Doomsday and Dune: Part Three opened on the same weekend. What did fans call it?",
+      "answer": "Dunesday",
+      "wrong": [
+        "Avengerdune",
+        "Doomhenge",
+        "Sandmageddon"
+      ],
+      "fact": "It was the biggest weekend ever for cinemas in the US and Canada, with $465m of tickets sold across all films.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cr3eejvq1z2jo"
+      }
+    }
+  ]
+}

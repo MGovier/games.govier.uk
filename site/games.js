@@ -2,7 +2,7 @@
 // entry here. status(store, today) returns { state, label, marks }; `sample`
 // is what the card's mini preview shows when today has no marks yet. A game
 // whose puzzles are in a file for each month also has its `schedule`, so that
-// the homepage can load today's.
+// the homepage can load today's; one with a file for each day has `load(today)`.
 
 import { homeStatus } from './five-letters/state.js';
 import { homeStatus as sortedStatus } from './sorted/state.js';
@@ -10,6 +10,8 @@ import { schedule as sortedSchedule } from './sorted/schedule.js';
 import { homeStatus as oneLineStatus } from './one-line/state.js';
 import { homeStatus as crosswordStatus } from './mini-crossword/state.js';
 import { schedule as crosswordSchedule } from './mini-crossword/schedule.js';
+import { homeStatus as tenStoriesStatus } from './ten-stories/state.js';
+import { loadQuiz } from './ten-stories/quizzes.js';
 
 export const GAMES = [
   {
@@ -45,5 +47,14 @@ export const GAMES = [
     sample: ['black', '', '', '', 'black'],
     status: crosswordStatus,
     schedule: crosswordSchedule,
+  },
+  {
+    id: 'ten-stories',
+    name: 'Ten Stories',
+    blurb: 'Beat the clock on the news',
+    path: '/ten-stories/',
+    sample: ['correct', 'correct', 'absent', 'correct', 'absent'],
+    status: tenStoriesStatus,
+    load: loadQuiz,
   },
 ];

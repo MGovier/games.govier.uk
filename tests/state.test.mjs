@@ -238,6 +238,7 @@ test('the registry lists the games in order', () => {
       { id: 'sorted', name: 'Sorted', path: '/sorted/' },
       { id: 'one-line', name: 'One Line', path: '/one-line/' },
       { id: 'mini-crossword', name: 'Mini Crossword', path: '/mini-crossword/' },
+      { id: 'ten-stories', name: 'Ten Stories', path: '/ten-stories/' },
     ],
   );
   assert.equal(GAMES[0].status, homeStatus);

@@ -56,7 +56,7 @@ const PATIENCE = 1500; // ms to wait for today's puzzles before showing the card
 
 /** Load the month's puzzles, or give up waiting: a card can do without. */
 function loadToday(today) {
-  const loads = GAMES.map(g => g.schedule?.load(monthOf(today)));
+  const loads = GAMES.map(g => (g.load ? g.load(today) : g.schedule?.load(monthOf(today))));
   return Promise.race([Promise.allSettled(loads), new Promise(r => setTimeout(r, PATIENCE))]);
 }
 

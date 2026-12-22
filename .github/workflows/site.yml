@@ -69,6 +69,12 @@ jobs:
             echo "No crosswords in $PREVIOUS yet, so checking the launch date."
             make guard-crossword-first
           fi
+          # A quiz is written each night from other sites' news and merged
+          # without being read, so it must change nothing but itself.
+          if [ -d "$OLD_SITE/ten-stories" ]; then
+            git diff --name-status --no-renames FETCH_HEAD HEAD > "$RUNNER_TEMP/changes"
+            make guard-ten-stories OLD_SITE="$OLD_SITE" CHANGES="$RUNNER_TEMP/changes"
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
