@@ -1,17 +1,20 @@
-/* The page at /stats, which worker/stats.js writes. */
+/* The stats page. */
 
 .stats { --rule: color-mix(in srgb, var(--ink) 16%, transparent); }
 .stats h1 { font-size: clamp(36px, 10vw, 48px); font-weight: 800; }
 
-.stats nav { display: flex; gap: 6px; margin: 16px 0 24px; }
-.stats nav a { padding: 10px 16px; border: 1.5px solid var(--rule); border-radius: 999px; font-weight: 700; text-decoration: none; }
-.stats nav a:hover { border-color: var(--ink); }
-.stats nav a[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--page); }
+.ranges { display: flex; gap: 6px; margin: 16px 0 24px; }
+.ranges button { padding: 10px 16px; border: 1.5px solid var(--rule); border-radius: 999px; background: none; font-weight: 700; cursor: pointer; }
+.ranges button:hover { border-color: var(--ink); }
+.ranges button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--page); }
 
 .stats dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0; }
 @media (min-width: 520px) { .stats dl { grid-template-columns: repeat(4, auto); } }
 .stats dt { font-size: 14px; color: var(--muted); }
 .stats dd { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.2; }
+
+.message { margin: 18px 0 0; color: var(--muted); }
+.message:empty { margin: 0; }
 
 .stats figure, .stats table { margin: 36px 0 0; }
 .stats figcaption, .stats caption, .stats summary {

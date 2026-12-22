@@ -174,12 +174,13 @@ Nothing links to it and search engines are told to leave it out, but it has no
 password and this repository is public, so anyone could find it. It must only
 ever show totals.
 
-Each view is kept for 10 minutes, so the numbers can be that old. That stops
-anyone using up the database's daily allowance, which counting shares, by
-loading the page over and over.
+The page is in `site/stats/`, and its numbers come from `/stats/data`, which is
+`worker/stats.js`. Each answer is kept for 10 minutes, so the numbers can be
+that old. That stops anyone using up the database's daily allowance, which
+counting shares, by loading the page over and over.
 
-`make serve` serves only the static files. To try the page on your own computer,
-run `deploy/node_modules/.bin/wrangler dev`.
+`make serve` shows the page without its numbers. To try it with them, run
+`deploy/node_modules/.bin/wrangler dev`.
 
 ### Other questions
 
