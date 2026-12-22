@@ -1,0 +1,87 @@
+/* Seasonal decoration, for three days around a UK holiday. season-init.js
+   sets <html data-season>, and nothing here applies without it. Each season
+   has an icon, beside a game's title and in place of the homepage's star or
+   moon, and a small `bit` that drifts behind the page and joins in a win.
+   Browsers fetch only the pictures of the season that's on. */
+
+[data-season="new-year"] { --season-icon: url("/shared/seasons/new-year.svg"); --season-bit: url("/shared/seasons/new-year-bit.svg"); }
+[data-season="valentines"] { --season-icon: url("/shared/seasons/valentines.svg"); --season-bit: url("/shared/seasons/valentines-bit.svg"); }
+[data-season="easter"] { --season-icon: url("/shared/seasons/easter.svg"); --season-bit: url("/shared/seasons/easter-bit.svg"); }
+[data-season="halloween"] { --season-icon: url("/shared/seasons/halloween.svg"); --season-bit: url("/shared/seasons/halloween-bit.svg"); }
+[data-season="bonfire"] { --season-icon: url("/shared/seasons/bonfire.svg"); --season-bit: url("/shared/seasons/bonfire-bit.svg"); }
+[data-season="christmas"] { --season-icon: url("/shared/seasons/christmas.svg"); --season-bit: url("/shared/seasons/christmas-bit.svg"); }
+
+/* ---- the icon ---- */
+
+[data-season] .doodle {
+  display: block;
+  background: var(--season-icon) center / contain no-repeat;
+  animation: season-sway 4s ease-in-out infinite;
+}
+[data-season] .doodle path { display: none; }
+[data-season="bonfire"] .doodle { animation: spin 5s linear infinite; }
+[data-season].dark .doodle { filter: drop-shadow(0 0 10px rgba(255, 233, 176, 0.55)); }
+[data-season] body:not(.game-page) .moon { display: none; }
+
+@keyframes season-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+
+[data-season] .game-head h1::after {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-left: 0.3em;
+  vertical-align: -0.12em;
+  background: var(--season-icon) center / contain no-repeat;
+}
+
+/* No room beside the longest title on the narrowest phones. */
+@media (max-width: 374px) { [data-season] .game-head h1::after { display: none; } }
+
+/* ---- the drifting bits ---- */
+
+/* Sketchbook has no sky, so show the layer for the bits alone. */
+[data-season].light .sky { display: block; }
+.light .moon, .light .twinkle { display: none; }
+
+.drift { display: none; }
+
+[data-season] .drift {
+  display: block;
+  position: absolute;
+  top: -40px;
+  left: var(--at);
+  width: var(--size);
+  height: var(--size);
+  background: var(--season-bit) center / contain no-repeat;
+  opacity: 0.6;
+  animation: season-fall var(--time) linear var(--delay) infinite;
+}
+
+/* Fainter where there's a puzzle to read. */
+[data-season] .game-page .drift { opacity: 0.4; }
+
+[data-season="valentines"] .drift, [data-season="bonfire"] .drift { top: 100%; animation-name: season-rise; }
+[data-season="halloween"] .drift { top: var(--at); left: -40px; animation-name: season-fly; }
+
+@keyframes season-fall {
+  50% { transform: translate(24px, 50vh) rotate(160deg); transform: translate(24px, 50lvh) rotate(160deg); }
+  100% { transform: translate(0, calc(100vh + 80px)) rotate(320deg); transform: translate(0, calc(100lvh + 80px)) rotate(320deg); }
+}
+
+@keyframes season-rise {
+  50% { transform: translate(20px, -50vh) rotate(14deg); transform: translate(20px, -50lvh) rotate(14deg); }
+  100% { transform: translate(0, calc(-100vh - 80px)) rotate(-14deg); transform: translate(0, calc(-100lvh - 80px)) rotate(-14deg); }
+}
+
+@keyframes season-fly {
+  25% { transform: translate(calc(25vw + 20px), -40px) rotate(-10deg); }
+  50% { transform: translate(calc(50vw + 40px), 10px) rotate(8deg); }
+  75% { transform: translate(calc(75vw + 60px), -30px) rotate(-8deg); }
+  100% { transform: translate(calc(100vw + 80px), 0) rotate(0); }
+}
+
+/* Off the edge of the screen when still, so leave them out. */
+@media (prefers-reduced-motion: reduce) {
+  [data-season] .drift { display: none; }
+}

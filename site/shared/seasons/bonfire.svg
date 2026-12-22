@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" stroke="#2b2b2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path transform="rotate(0 25 25)" d="M25 17 C25 9 30 5 37 5 C35 11 33 15 30 19 Z" fill="#ff7a3d"/>
+  <path transform="rotate(45 25 25)" d="M25 17 C25 9 30 5 37 5 C35 11 33 15 30 19 Z" fill="#ffd36e"/>
+  <path transform="rotate(90 25 25)" d="M25 17 C25 9 30 5 37 5 C35 11 33 15 30 19 Z" fill="#ff5470"/>
+  <path transform="rotate(135 25 25)" d="M25 17 C25 9 30 5 37 5 C35 11 33 15 30 19 Z" fill="#6fc3ff"/>
+  <path transform="rotate(180 25 25)" d="M25 17 C25 9 30 5 37 5 C35 11 33 15 30 19 Z" fill="#ff7a3d"/>
+  <path transform="rotate(225 25 25)" d="M25 17 C25 9 30 5 37 5 C35 11 33 15 30 19 Z" fill="#ffd36e"/>
+  <path transform="rotate(270 25 25)" d="M25 17 C25 9 30 5 37 5 C35 11 33 15 30 19 Z" fill="#ff5470"/>
+  <path transform="rotate(315 25 25)" d="M25 17 C25 9 30 5 37 5 C35 11 33 15 30 19 Z" fill="#6fc3ff"/>
+  <circle cx="25" cy="25" r="8.5" fill="#fffdf7"/><circle cx="25" cy="25" r="2.500" fill="#2b2b2b"/>
+</svg>

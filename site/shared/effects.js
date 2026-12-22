@@ -1,7 +1,9 @@
 // Animations and celebrations for both themes: Sketchbook (light) stamps,
 // wobbles and showers paper scraps; Starlight (dark) shimmers, glows and
 // sends up sparkles. With reduced motion, flips become quick fades and the
-// decorative effects are skipped.
+// decorative effects are skipped. Around a holiday, wins use its colours.
+
+import { currentSeason } from './season.js';
 
 const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 
@@ -69,6 +71,12 @@ function spawn(layer, styles) {
   return s;
 }
 
+/** One of the season's pictures, from season.css, among the scraps or sparkles. */
+function spawnBit(layer, left, top) {
+  const size = `${rand(18, 28)}px`;
+  return spawn(layer, { left, top, width: size, height: size, background: 'var(--season-bit) center / contain no-repeat' });
+}
+
 function burst(s, keyframes, options) {
   s.animate(keyframes, { fill: 'forwards', ...options }).finished.then(() => s.remove(), () => s.remove());
 }
@@ -83,12 +91,14 @@ export function celebrate(layer, theme, around = layer) {
   const cx = ar.left - lr.left + ar.width / 2;
   const cy = ar.top - lr.top + ar.height / 2;
 
+  const season = currentSeason();
+
   if (theme === 'light') {
-    const cols = ['#ff8a65', '#ffdb5c', '#4a9e42', '#7cc4f2', '#c79bf2', '#fffdf7'];
+    const cols = season?.colours ?? ['#ff8a65', '#ffdb5c', '#4a9e42', '#7cc4f2', '#c79bf2', '#fffdf7'];
     for (let i = 0; i < 54; i++) {
       const col = cols[i % cols.length];
       const tri = i % 5 === 0;
-      const s = spawn(layer, tri
+      const s = season && i % 3 === 0 ? spawnBit(layer, `${rand(0, W)}px`, '-30px') : spawn(layer, tri
         ? { left: `${rand(0, W)}px`, top: '-20px', width: 0, height: 0, borderLeft: '7px solid transparent', borderRight: '7px solid transparent', borderBottom: `12px solid ${col}` }
         : { left: `${rand(0, W)}px`, top: '-20px', width: `${rand(8, 16)}px`, height: `${rand(6, 12)}px`, background: col, border: '1.8px solid #2b2b2b', borderRadius: i % 3 ? '2px' : '50%' });
       const sway = rand(-60, 60);
@@ -101,13 +111,16 @@ export function celebrate(layer, theme, around = layer) {
     return;
   }
 
-  const cols = ['#ffffff', '#ffd36e', '#a6b4ff', '#2fbf83', '#e3c6ff'];
+  const cols = season?.colours ?? ['#ffffff', '#ffd36e', '#a6b4ff', '#2fbf83', '#e3c6ff'];
   for (let i = 0; i < 40; i++) {
-    const s = spawn(layer, {
-      left: `${cx + rand(-170, 170)}px`, top: `${cy + rand(-20, 80)}px`,
+    const left = `${cx + rand(-170, 170)}px`;
+    const top = `${cy + rand(-20, 80)}px`;
+    const bit = season && i % 3 === 0;
+    const s = bit ? spawnBit(layer, left, top) : spawn(layer, {
+      left, top,
       color: cols[i % cols.length], fontSize: `${rand(10, 24)}px`, textShadow: '0 0 10px currentColor',
     });
-    s.textContent = i % 4 ? '✦' : '·';
+    if (!bit) s.textContent = i % 4 ? '✦' : '·';
     burst(s, [
       { transform: 'translateY(0) scale(0)', opacity: 0 },
       { transform: 'translateY(-40px) scale(1.2)', opacity: 1, offset: 0.2 },
@@ -137,7 +150,10 @@ export function popBadge(el, theme) {
   }
 }
 
-/** Fill each .sky layer with twinkling stars (shown only in the dark theme). */
+/**
+ * Fill each .sky layer with twinkling stars (shown only in the dark theme) and
+ * the bits that drift by around a holiday (shown only then, by season.css).
+ */
 export function initSky(root = document) {
   for (const sky of root.querySelectorAll('.sky')) {
     if (sky.childElementCount) continue;
@@ -151,6 +167,16 @@ export function initSky(root = document) {
         left: `${rand(0, 100)}%`, top: `${rand(0, 100)}%`,
         animationDelay: `${rand(0, 3)}s`, animationDuration: `${rand(2, 5)}s`,
       });
+      sky.appendChild(d);
+    }
+    for (let i = 0; i < 14; i++) {
+      const d = document.createElement('div');
+      d.className = 'drift';
+      const time = rand(14, 26);
+      d.style.setProperty('--at', `${rand(2, 94)}%`);
+      d.style.setProperty('--size', `${rand(14, 26)}px`);
+      d.style.setProperty('--time', `${time}s`);
+      d.style.setProperty('--delay', `${-rand(0, time)}s`); // already under way
       sky.appendChild(d);
     }
   }
