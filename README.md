@@ -11,8 +11,8 @@ keeps nothing about who played.
 
 The site is hand-written HTML, CSS and JavaScript modules served as static
 files by Cloudflare Workers. There is no build step, and the only server-side
-code is in `worker/`, which keeps those daily totals and shows them on a
-page nothing links to.
+code is in `worker/`, which keeps those daily totals and returns them for
+a page nothing links to.
 
 ## Quick start
 
@@ -42,12 +42,13 @@ Run `make test` and `make check` before opening a pull request.
 | `site/one-line/` | The path game: `puzzles.js` (the generated schedule), `logic.js`, `state.js`, `game.js` |
 | `site/mini-crossword/` | The crossword: `schedule.js`, `puzzles/` (hand-written, a file for each month), `logic.js`, `state.js`, `game.js` |
 | `site/ten-stories/` | The news quiz: `quizzes.js`, `quizzes/` (a JSON file for each day), `logic.js`, `state.js`, `game.js` |
+| `site/stats/` | The page that shows the daily totals, which nothing links to |
 | `tools/quizzes/` | Checks Ten Stories' quizzes, and that a change to one changes nothing else |
 | `tools/puzzles/` | `make puzzles` and `make crosswords`, which print Sorted puzzles and crosswords for review |
 | `tools/crosswords/` | `make crossword-grids`, which fills grids around a theme, and its word list |
 | `tools/one-line/` | `make one-line`, which generates, checks and grades One Line's puzzles |
 | `site/_headers` | Security headers, including the Content Security Policy |
-| `worker/` | `count.js`, which adds to the daily totals, `stats.js`, the page that shows them, and the table they are kept in |
+| `worker/` | `count.js`, which adds to the daily totals, `stats.js`, which returns them, and the table they are kept in |
 | `tests/` | Tests for the logic modules, run with Node's built-in test runner |
 | `tools/wordlists/` | The word-list generator, its exclusion list and the SCOWL licence |
 | `tools/answers-guard.mjs` | Stops a change to answers that have already been played |

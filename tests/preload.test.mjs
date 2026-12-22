@@ -26,10 +26,10 @@ function modules(entry) {
 
 const pages = readdirSync(site, { recursive: true }).map(p => p.replaceAll('\\', '/')).filter(p => p.endsWith('index.html'));
 
-test('the pages checked include the homepage and every game', () => {
+test('the pages checked include the homepage, the stats and every game', () => {
   const games = [...read('games.js').matchAll(/path: '\/(.+)'/g)].map(m => `${m[1]}index.html`);
   assert.ok(games.length >= 4);
-  assert.deepEqual([...pages].sort(), ['index.html', ...games].sort());
+  assert.deepEqual([...pages].sort(), ['index.html', 'stats/index.html', ...games].sort());
 });
 
 for (const page of pages) {
