@@ -12,10 +12,12 @@
   <meta property="og:image" content="https://games.govier.uk/og.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script src="/shared/theme-init.js"></script>
+  <script src="/shared/season-init.js"></script>
   <script async src="/shared/preload-month.js" data-games="sorted mini-crossword"></script>
   <link rel="preload" href="/shared/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/shared/base.css">
   <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/shared/season.css">
   <link rel="stylesheet" href="/home.css">
   <!-- Everything the script imports; tests/preload.test.mjs checks the list. -->
   <link rel="modulepreload" href="/games.js">
@@ -43,6 +45,7 @@
   <link rel="modulepreload" href="/shared/storage.js">
   <link rel="modulepreload" href="/shared/theme.js">
   <link rel="modulepreload" href="/shared/effects.js">
+  <link rel="modulepreload" href="/shared/season.js">
   <script type="module" src="/home.js"></script>
 </head>
 <body class="home-page">
@@ -60,6 +63,7 @@
     </div>
     <svg class="doodle" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 3 L30 19 L47 19 L33 29 L38 46 L25 36 L12 46 L17 29 L3 19 L20 19 Z"/></svg>
     <p class="date" id="date"></p>
+    <p class="greeting" id="greeting" hidden></p>
     <p class="pill" id="streak" hidden></p>
     <div class="games" id="games"></div>
     <noscript><p>Daily Puzzles needs JavaScript to run the games.</p></noscript>

@@ -82,6 +82,21 @@ Run `make test` and `make check` before opening a pull request.
    are loaded. Give the game's `schedule` in `site/games.js`, add
    `preload-month.js` to the page, and add a cache rule to `site/_headers`.
 
+## Seasonal decorations
+
+For three days around each holiday (the day before, the day and the day after,
+by UK date) the site gets a greeting, a themed icon, drifting decorations and
+matching win effects. The holidays are New Year, Valentine's Day, Easter
+Sunday, Halloween, Bonfire Night and Christmas.
+
+To preview one, add `?season=` and its name to a page's address, such as
+`/?season=halloween`. The names are `new-year`, `valentines`, `easter`,
+`halloween`, `bonfire` and `christmas`.
+
+To add one, put its dates in `site/shared/season-init.js`, its greeting and
+colours in `season.js`, its pictures in `season.css`, and `<name>.svg` and
+`<name>-bit.svg` in `site/shared/seasons/`.
+
 ## How it is published
 
 Every pull request runs the `build` job, which tests and checks the site and

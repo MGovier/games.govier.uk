@@ -6,6 +6,7 @@ import { siteStreak } from './shared/streak.js';
 import { monthOf, ukDate, longDate, msUntilNextUkMidnight } from './shared/day.js';
 import { initThemeToggle, currentTheme } from './shared/theme.js';
 import { popBadge, initSky } from './shared/effects.js';
+import { currentSeason } from './shared/season.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
@@ -99,7 +100,16 @@ async function render() {
   if (focused >= 0) list.children[focused].focus({ preventScroll: true });
 }
 
+function greet() {
+  const line = document.getElementById('greeting');
+  const season = currentSeason();
+  line.hidden = !season;
+  line.textContent = season?.greeting ?? '';
+}
+
 initSky();
+greet();
+document.addEventListener('seasonchange', greet);
 initThemeToggle(document.querySelector('.toggle'));
 render();
 const refresh = () => {

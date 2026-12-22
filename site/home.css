@@ -5,6 +5,7 @@
 .home .doodle { top: 64px; right: 46px; }
 
 .date { margin: 8px 0 4px; color: var(--muted); font-size: 17px; }
+.greeting { margin: 0 0 4px; font-weight: 700; font-size: 17px; }
 
 .pill {
   display: inline-flex;
