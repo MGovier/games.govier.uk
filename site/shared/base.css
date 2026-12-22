@@ -121,7 +121,7 @@ button { font: inherit; color: inherit; }
 
 .twinkle { position: absolute; width: 2px; height: 2px; border-radius: 50%; }
 
-.moon { position: absolute; top: 74px; right: max(30px, calc(50% - 250px)); width: 40px; height: 40px; border-radius: 50%; }
+.moon { position: absolute; top: 74px; right: max(52px, calc(50% - 228px)); width: 40px; height: 40px; border-radius: 50%; }
 
 .doodle { position: absolute; width: 44px; height: 44px; pointer-events: none; }
 

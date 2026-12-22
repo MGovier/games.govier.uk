@@ -2,7 +2,7 @@
 
 .home h1 { font-size: clamp(36px, 10vw, 48px); font-weight: 800; }
 
-.home .doodle { top: 64px; right: 22px; }
+.home .doodle { top: 64px; right: 46px; }
 
 .date { margin: 8px 0 4px; color: var(--muted); font-size: 17px; }
 
