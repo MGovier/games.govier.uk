@@ -3,7 +3,7 @@
 //   node tools/crosswords/fill.mjs <puzzle number> <theme word>... [--seconds=20]
 //   make crossword-grids N=98 WORDS="mario luigi peach toad yoshi wario"
 //
-// Give it as many theme words as you can, of three to five letters: each grid
+// Give it as many theme words as you can, of three to six letters: each grid
 // uses at least two. It avoids answers used lately, and those that are in that
 // day's Sorted or near it in Five Letters, and never comes close to repeating a
 // whole crossword. It prints the best grids as entries
@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { PUZZLES } from '../../site/mini-crossword/puzzles.js';
-import { readPuzzle, CELLS } from '../../site/mini-crossword/logic.js';
+import { readPuzzle } from '../../site/mini-crossword/logic.js';
 import { PUZZLES as SORTED } from '../../site/sorted/puzzles.js';
 import { ANSWERS } from '../../site/five-letters/words/answers.js';
 
@@ -23,15 +23,30 @@ const THEME = 5; // what each theme word adds to a grid's score
 const MAX_NODES = 300; // squares of the search tree to try before starting again
 const SCORES = { lively: 4, plain: 0, 'last resort': -4 };
 
-const TOP = ['.....', '#....', '....#', '#...#', '##...', '...##'];
-const mirror = row => [...row].reverse().join('');
-// Rows of black corners, each also turned half round, plus two with steps.
-const SHAPES = [
-  ...TOP.map(t => [t, '.....', '.....', '.....', mirror(t)]),
-  ...TOP.slice(1).flatMap(t => [[t, '.....', '.....', '.....', '.....'], ['.....', '.....', '.....', '.....', t]]),
-  ['##...', '#....', '.....', '....#', '...##'],
-  ['...##', '....#', '.....', '#....', '##...'],
-].map(grid => ({ grid, slots: readPuzzle({ grid, across: [], down: [] }).entries.map(e => e.cells) }));
+const SIZE = 6;
+const BLACK = [8, 10]; // the fewest and most black squares
+
+/**
+ * Every six by six grid with black squares only in its corners, the same
+ * turned half round, whose rows and columns each hold one word of three
+ * letters or more.
+ */
+function shapes() {
+  const rows = [];
+  for (let start = 0; start <= 3; start++) {
+    for (let length = 3; start + length <= SIZE; length++) {
+      rows.push('#'.repeat(start) + '.'.repeat(length) + '#'.repeat(SIZE - start - length));
+    }
+  }
+  const turned = row => [...row].reverse().join('');
+  const column = (grid, c) => grid.map(row => row[c]).join('');
+  return rows.flatMap(a => rows.flatMap(b => rows.map(c => [a, b, c, turned(c), turned(b), turned(a)]))).filter(grid => {
+    const black = grid.join('').split('#').length - 1;
+    return black >= BLACK[0] && black <= BLACK[1] && [...grid.keys()].every(c => /^#*\.{3,}#*$/.test(column(grid, c)));
+  });
+}
+
+const SHAPES = shapes().map(grid => ({ grid, slots: readPuzzle({ grid, across: [], down: [] }).entries.map(e => e.cells) }));
 
 /** The word list, as a Map from each word to its score. */
 export function readWords(text, extra = []) {
@@ -81,7 +96,7 @@ export function history(n) {
 // Sets of words are bitmaps, one for each letter in each place.
 function indexWords(words) {
   const index = {};
-  for (const length of [3, 4, 5]) {
+  for (const length of [3, 4, 5, 6]) {
     const list = [...words.keys()].filter(w => w.length === length);
     const size = Math.ceil(list.length / 32);
     const all = new Uint32Array(size);
@@ -111,7 +126,7 @@ export function fillGrids({ words, theme, banned = new Set(), tired = new Map(),
 
   function attempt() {
     const { grid, slots } = pick(SHAPES);
-    const cells = new Uint8Array(CELLS); // letters 1 to 26, 0 for empty
+    const cells = new Uint8Array(SIZE * SIZE); // letters 1 to 26, 0 for empty
     const placed = Array(slots.length).fill(null);
     const put = (i, w) => {
       slots[i].forEach((c, k) => { cells[c] = w.charCodeAt(k) - 96; });
@@ -168,10 +183,10 @@ export function fillGrids({ words, theme, banned = new Set(), tired = new Map(),
       // Two forms of one word, such as NERD and NERDY, spoil a grid.
       if (placed.some(x => related(w, x))) score -= 8;
     }
-    const letters = grid.map((row, r) => [...row].map((ch, c) => (ch === '#' ? '#' : String.fromCharCode(cells[r * 5 + c] + 64))).join(''));
+    const letters = grid.map((row, r) => [...row].map((ch, c) => (ch === '#' ? '#' : String.fromCharCode(cells[r * SIZE + c] + 64))).join(''));
     const result = { grid: letters, answers: placed.map(w => w.toUpperCase()), themed: placed.filter(w => themed.includes(w)), score };
     // Keep one of each lot of grids that are nearly the same.
-    const twin = best.findIndex(b => b.answers.filter(a => result.answers.includes(a)).length > 5);
+    const twin = best.findIndex(b => b.answers.filter(a => result.answers.includes(a)).length > 6);
     if (twin < 0) best.push(result);
     else if (best[twin].score < score) best[twin] = result;
     best.sort((a, b) => b.score - a.score);
@@ -205,9 +220,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     process.exit(2);
   }
   const { banned, tired, others } = history(n);
-  const fits = theme.filter(w => /^[a-z]{3,5}$/.test(w));
+  const fits = theme.filter(w => /^[a-z]{3,6}$/.test(w));
   for (const w of theme) {
-    if (!fits.includes(w)) console.error(`Leaving out ${w}: it isn't three to five letters.`);
+    if (!fits.includes(w)) console.error(`Leaving out ${w}: it isn't three to six letters.`);
     else if (banned.has(w)) console.error(`Leaving out ${w}: it's in a crossword within ${REST} days, or in another game that day.`);
   }
   const words = readWords(readFileSync(new URL('words.txt', import.meta.url), 'utf8'), ANSWERS);

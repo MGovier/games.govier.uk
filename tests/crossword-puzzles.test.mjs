@@ -14,10 +14,11 @@ test('the first batch has at least 97 puzzles', () => {
   assert.ok(PUZZLES.length >= 97, `only ${PUZZLES.length} puzzles`);
 });
 
-test('every grid is five by five', () => {
-  each((p, at) => {
-    assert.equal(p.grid.length, 5, at);
-    for (const row of p.grid) assert.match(row, /^[A-Z#]{5}$/, at);
+test('grids are five by five up to #10 and six by six after', () => {
+  each((p, at, i) => {
+    const size = i < 10 ? 5 : 6;
+    assert.equal(p.grid.length, size, at);
+    for (const row of p.grid) assert.match(row, new RegExp(`^[A-Z#]{${size}}$`), at);
   });
 });
 

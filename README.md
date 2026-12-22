@@ -3,7 +3,7 @@
 The source of [Daily Puzzles](https://games.govier.uk): small brain games
 with a new puzzle every day: Five Letters, a five-letter word game,
 Sorted, where you sort sixteen tiles into four hidden groups, One Line,
-where you fill a grid with a single line, and Mini Crossword, a five-by-five
+where you fill a grid with a single line, and Mini Crossword, a six-by-six
 crossword. A calendar in each game shows the days you've finished and opens any you missed. Progress is
 saved only in the visitor's browser.
 

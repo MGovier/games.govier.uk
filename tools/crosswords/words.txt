@@ -1,4 +1,4 @@
-# Words for tools/crosswords/fill.mjs, of three to five letters. The Five Letters
+# Words for tools/crosswords/fill.mjs, of three to six letters. The Five Letters
 # answers are used as well. Move a word between lists to change how often it's
 # picked, and add any answer worth having.
 
@@ -46,6 +46,34 @@ tonga topaz totem tramp trent troll truro tudor tulip turbo turin twerk twist
 tyson umbro vegan vegas velma venom venus vimto vinyl virgo visor vixen vodka
 volga volvo wales waltz wario wasps weeks welsh wendy whale whisk wigan witch
 wombo woody worms yacht yahoo yodel yoshi yummy zebra zelda zippy zorro zumba
+adidas aliens almond alpaca amazon amelie apache apollo arcade arthur athena
+audrey avatar baboon badger bagels bakery banana bangor barley batman beagle
+beaker beaver berlin bertie bhajis bikini binary bishop bitter blyton bolton
+boston bounty bovril boycie brandy brazil bridge bronco brutus buffet burger
+caesar camden canada carbon cashew casino castle celtic cheese cherry chilli
+chopin cognac condor cookie corgis cougar coyote crepes cromer crunch cursor
+dahlia dallas damson daphne darwin delboy denver diablo disney domino donald
+donkey doomed dragon dublin dundee durham eclair edison eeyore elrond elvish
+empire epping euston exeter falcon fawlty ferret fiesta fozzie france friend
+frozen garlic gaston geneva gerard gerbil gibbon github goblin gollum google
+gordon grease gromit guitar hagrid hamish hamlet haribo hector hermes hobbit
+hockey hoover iguana iphone jackal jagger jaguar jigsaw jordan joshua jovial
+karate kermit kernel kettle kipper knight kraken laptop lennon lisbon lizard
+llamas london louvre ludlow lumley madrid maggie magpie malawi manuel marlow
+marmot marple marvel matrix mayfly mersey mexico minion monaco monroe morris
+moscow mowgli mozart muffin mumbai munich mussel mutley nachos naples nelson
+newton nissan norway nougat nvidia oberon oldham oliver oracle orkney orwell
+osiris otters oxford oyster paella panini papaya parrot parton pascal pastis
+pastry peanut pecans pepper phoebe picard pickle pigeon piglet pirate pixels
+poirot poland police poodle portal potter prague psycho puffin python quaver
+rabbit rachel radish raisin ranger reebok rennie robots rodney ronnie rooney
+router salmon samosa saturn sauron scampi scones scooby scotch sensei server
+sesame severn shandy shelob sherry shrimp sirius skyrim sphinx spider squash
+strava subway sudoku sweden sydney syntax tablet tahini tamari tardis taylor
+teapot tekken tennis tetris thames thomas tigger tinder toffee tomato toucan
+toyota trifle trivia trojan turkey turnip tuxedo twiggy twirls uganda vienna
+viking violet virgin vulcan waffle walnut walrus walton watson weasel whitby
+wizard wombat womble yankee yogurt zambia zapper zodiac zombie
 
 [plain]
 # Familiar words.
@@ -232,6 +260,133 @@ vivid vocal vogue voice vouch vowel wacky wagon waist waste watch weary weave
 wedge weigh weird wharf wheat wheel whiff whirl white widow width windy wispy
 witty woken woman women world worry worth wreak wreck wrist write wrong yeast
 yield young youth yucky zesty
+abacus accent acorns actors advert aerial afraid agenda agents albino albums
+alerts alibis alight alleys allies alpine amazed amulet anchor angels angles
+animal ankles anorak answer anthem antics antler apples aprons arches arctic
+arenas aromas arrest arrows artist ascent asleep aspens asthma attack august
+autumn avenue awards awning baking ballad ballet ballot bamboo bandit banjos
+banner barber barman basics basket basses bathed battle beacon beards beasts
+beater beauty bedbug beetle belief bender berets bestow bidder bikers biking
+biopsy births bistro bitten blades blazer blinks blocks blonde blouse boards
+boiler bonnet bonsai bookie boring borrow bother bottle bottom bounce bowler
+boxers boxing braces brains branch brands breach breads breaks breath breeze
+brewer bribes bricks brides bright brogue broken bronze brooch brooms browse
+bruise brunch bubble bucket budget bugler builds bundle bunker busker butler
+butter button buzzer cables cactus camels cameos camera campus canals canary
+candle canine cannon canoes canopy canvas canyon carats carpet carrot cartel
+carton carver casket casual catchy cattle caviar cellar centre cereal chains
+chairs chalet chalky chance change chapel charms charts chases cheats checks
+cheeky cheers cheque cherub chests chills chilly chimes chisel choice choirs
+choose chords chorus chrome chunky church cinema circle circus citrus clause
+clever cliche client cliffs climax climbs clinic clique cloaks clocks clones
+closet clouds cloudy clover clowns clumsy clutch cobalt cobweb cocoon coding
+coffee coffin coldly collar collie combat comedy comets comics cooler copier
+copper corals corner cornet corset cosmic cosmos cotton couple coupon courts
+cousin covers cowboy cracks cradle crafty cranes crater crates cravat crayon
+creaky creams crease create credit creeps crests crisis crisps critic croaks
+crocus crowds crowns cruise crumbs crusts crying cuckoo cuddle curfew curlew
+curtsy cutlet cyclic cygnet cymbal dainty damsel dancer dances danger daring
+darker darted dazzle dealer debuts decade defeat defend delays delete demons
+dental design desire detour device devils diesel digest dimmer dimple diners
+dinghy dinner divers doctor dollar domain donate doodle dosage double dozens
+drains drapes drawer dreams dreamy drills drinks driver drones droops drowsy
+dryers dugout duster duvets dynamo eagles earner earths earwax earwig easels
+easter eating echoes edible elbows eleven elites embers emblem encore energy
+engine enigma eraser escape essays extras eyelid fables facade facial factor
+famous farmer father feasts feeble feline fellow female fences fender fiasco
+fiddle fields fierce fights filter finale finals finger finish fisher flakes
+flames flares flasks fleece flicks flight flirts floats floral flower fluffy
+flutes flying folder follow forest forget fossil foster foxier frames freaks
+freeze french fridge fright fringe frosty frying future gadget galaxy gallon
+gallop gamble gaming garage garden gargle garnet garter geezer genius gentle
+geyser ghosts giants giggle ginger glance glider glitch global globes gloves
+gluten gnomes goalie goatee goblet goggle golden golfer gopher gospel gossip
+gothic grapes graphs grassy grater gravel greasy greedy greens grills gritty
+grocer groove groovy grotto ground groups growls grumpy guards guests guided
+guilty gutter guzzle habits hacker haggis haggle halves hammer hamper handle
+hangar hanger hassle hazard healer health hearts heater hectic hedges height
+heists helium helmet helper herald heroes heroic herons hiccup hidden hiking
+hippos hollow homage honest honour hooray hopper horror hostel hotels hounds
+houses huddle humans humble humbug humour hunger hungry hunter hurdle hurrah
+hustle hybrid hyenas hyphen icicle iconic igloos immune import inches income
+indigo injury insect inside invite iodine ironic island jacket jargon jersey
+jester jewels jingle jockey jogger joints jokers joyful judges juggle juices
+jumble jumper jungle junior kayaks keeper kennel kicker kidnap kidney kimono
+kisses kitten knives knocks koalas labels ladder ladies lagoon lambda larder
+lasers latest laughs launch laurel lawyer layers league leaves legacy legend
+lemons length lesson letter levels levers lights limber linens linger lining
+liquid liquor listen litter little loafer locals locker locket locust lodger
+logger lonely lotion lounge lovers lyrics madame magnet magnum maiden mallet
+mammal manger maniac manors mantra manual maples marble margin marina marine
+market maroon marrow martyr mascot master matter meadow measly medals medium
+medley mellow melody melons memoir memory menace mental mentor metals meteor
+metres middle mighty mingle minnow minors minute mirage mirror misery missed
+mister mitten mixers mobile models modern module moment monkey months morals
+mortal mosaic mosque mother motifs motion motors mouldy mousse movies muddle
+muesli mumble muscle museum muster mutant mutiny mutter muzzle myself mystic
+napkin narrow nature nearby nebula nectar needle nephew nerves nettle neuron
+newbie nibble nickel nieces nights ninety noises nomads noodle normal novels
+novice number nurses nutmeg nuzzle oblong occult oceans octave office olives
+onions online opener optics option orange orbits orchid orders organs orient
+orphan osprey ounces outage outing outlaw outlet oxygen packet paddle pagoda
+paints palace pandas panels panics pantry papers parade pardon parent parody
+parson pastas pastel pastor patent patrol paving payday peaces pearls pebble
+pedals pedant peeler pencil people perish person petals petite petrol phones
+photon photos phrase pianos picket picnic pieces pigsty pillar pillow pilots
+pimple pincer pistol piston pixies pizzas placid plague planes planet plants
+plates player please pledge plenty pliers plough plumes plunge pocket podium
+poetic poetry poison pokers polish polite pollen poncho ponder poplar porter
+poster potato potion pounce pounds powder powers praise prance prawns prayer
+preach prefix pretty prices priest primer prince prints prison prizes profit
+prompt proton public puddle pulpit pulses punish pupils puppet purees purple
+puzzle quacks quaint quarry quartz queens quests queues quiche quiver quotes
+racers racing racket radars radios radium radius raffle raider ramble random
+ransom rapids rarity rascal rasher rather ratios rattle ravens razors reader
+reason rebels recall recess recipe record refuge refund reggae regime relics
+relief relish remedy remind repeat replay rescue retail retina retire revolt
+reward rewind rhinos rhymes rhythm ribbon riches riddle riders ridges rights
+ripple risers ritual rivals rivers robber robins rocker rocket rodent rodeos
+roller rookie rosary roster rotors rotten routes rowing royals rubble rubies
+rudder ruffle ruined rulers rumble rumour runner runway rustic rustle sabres
+saddle safari safety sailor saints salads salami salary saliva saloon salsas
+salute sample sandal sarong sashes saucer sauces saunas scales scares scarfs
+scenes scenic school scolds scoops scores scouts scream screen screws scribe
+script scroll scrubs season second secret seesaw sequel sequin serene sermon
+settee settle sevens sewers sewing shabby shades shadow shaggy shakes shanty
+shapes shares sharks sharps shears sheets shells shelve shield shifts shirts
+shiver shocks shoots shorts shouts shovel shower shrewd shrews shriek shrine
+shrink shrubs sierra siesta signal silent silver simple sinful singer single
+sirens sister sketch skewer skiing skills skinny skirts skulls sledge sleeps
+sleepy sleeve sleigh sleuth slices slides slogan slopes sloppy sloths smells
+smiles smoked smooth smudge snacks snails snakes snappy snares sneaks sneeze
+snores snouts soccer social socket solids solves sombre sonnet sorbet sorrow
+sounds spaces spades spares sparks speeds spells sphere spices spinal spiral
+spirit splash spoils sponge spooks spooky spools spoons sports sprain sprint
+sprite sprout spruce squads square squeak squids squint squire squirt stairs
+stakes stamps staple starch starry starts static statue steaks steams steamy
+steels stereo sticks sticky stills stings stitch stocks stolen stones stools
+storey storks storms stormy stoves strand straps straws strays stream street
+stress stride strike string stripe stroke stroll strong stuffy stumps stunts
+sturdy styles subtle suburb sugary sultan summer summit sundae sunday sunset
+superb surfer swamps swears sweets swerve swings switch swivel swords symbol
+syrups system tables tackle tailor talent tandem tangle tangos target tariff
+tarmac tartan tassel tastes tattoo tavern teacup teaser teller temper temple
+tender tenors tenses terror thanks themes thesis thighs thirst thirty thorns
+thread thrill throat throne thrush thumbs ticket tigers tights timber timers
+tingle tinsel tiptoe tissue titles toasts toggle toilet tokens tongue tonics
+tonsil topics toupee towels towers toxins tracks trader trails trains trance
+travel treats treble tremor trench trends trendy trials tribes tricks tricky
+triple tripod trolls trophy tropic troupe trouts trowel truant trucks trunks
+truths tulips tuning tunnel turban turner turret turtle tutors tweets twelve
+twenty twists tycoon typing typist umpire undies unions unisex unlock unpack
+unplug unreal untidy unveil unwind unwrap update uproar uptown utopia vacuum
+valley vandal vanish vapour vaults vector velvet vermin verses vicars victim
+victor videos viewer villas violas violin vipers vision visits vocals voices
+volley voodoo vortex voters vowels voyage wafers wagons waiter waiver wallet
+warmth washer waters watery weapon weaver wedges weight weirdo whales wheels
+wicket widget wigwam willow window winner winter wisdom wobble wobbly wolves
+wonder wooden woolly worker wreath wrench wrists writer yachts yellow yodels
+zebras zenith zigzag zipper zoning
 
 [last resort]
 # Plurals, past tenses and the like.

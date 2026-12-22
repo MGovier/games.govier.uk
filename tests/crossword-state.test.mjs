@@ -24,25 +24,26 @@ test('the calendar is pinned to real dates, and the seasonal puzzles fall on the
   assert.equal(CROSSWORD_LAUNCH, LAUNCH_DATE); // the same first day as the other games
   const has = (day, answer) => assert.ok(puzzleFor(crosswordNumber(day)).entries.some(e => e.answer === answer), `${day}: ${answer}`);
   has('2026-12-21', 'SUN'); // shortest day
-  has('2026-12-25', 'COMET');
-  has('2026-12-31', 'PARTY');
-  has('2027-01-25', 'REEL'); // Burns Night
-  has('2027-02-09', 'LEMON'); // Pancake Day
-  has('2027-02-14', 'CARD');
+  has('2026-12-24', 'PIE'); // left out for Father Christmas
+  has('2026-12-25', 'CAROL');
+  has('2026-12-31', 'DANCE');
+  has('2027-01-25', 'TARTAN'); // Burns Night
+  has('2027-02-09', 'CREPES'); // Pancake Day
+  has('2027-02-14', 'ROSES');
   has('2027-03-01', 'WALES');
-  has('2027-03-07', 'HUG'); // Mother's Day
-  has('2027-03-14', 'ROUND'); // Pi Day
-  has('2027-03-17', 'SNAKE'); // St Patrick's Day
+  has('2027-03-07', 'FLOWER'); // Mother's Day
+  has('2027-03-14', 'APPLE'); // Pi Day
+  has('2027-03-17', 'EIRE'); // St Patrick's Day
 });
 
 test('loadDay is fresh, null with no puzzle, and survives bad records', () => {
   const s = store();
-  assert.deepEqual(loadDay(s, 1).letters, newLetters());
+  assert.deepEqual(loadDay(s, 1).letters, newLetters(puzzleFor(1)));
   assert.equal(loadDay(s, 0), null);
   assert.equal(loadDay(s, PUZZLES.length + 1), null);
   s.set('mini-crossword:day:1', { letters: 5, revealed: 'x', checks: -1, ms: 'y' });
   const { letters, revealed, checks, ms } = loadDay(s, 1);
-  assert.deepEqual([letters, revealed, checks, ms], [newLetters(), [], 0, 0]);
+  assert.deepEqual([letters, revealed, checks, ms], [newLetters(puzzleFor(1)), [], 0, 0]);
 });
 
 test('saveDay and loadDay round-trip', () => {

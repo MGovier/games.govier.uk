@@ -206,3 +206,10 @@ test('Mini Crossword squares and keys cannot be selected or long-pressed on iOS'
     assert.match(block, /-webkit-touch-callout: none/, sel);
   }
 });
+
+test('Mini Crossword stays the same size as a phone\'s toolbar comes and goes', () => {
+  const css = read('mini-crossword/game.css');
+  assert.match(/--cell: ([^;]*);/.exec(css)[1], /100svh/);
+  // The page's minimum height may follow the toolbar; nothing else may.
+  assert.doesNotMatch(css.replaceAll('min-height: 100dvh;', '').replace(/\/\*[^]*?\*\//g, ''), /dvh|-height: \d+px\) \{/);
+});
