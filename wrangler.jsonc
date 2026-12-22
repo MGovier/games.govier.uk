@@ -18,7 +18,7 @@
   },
   "d1_databases": [
     // The ID isn't a secret: it is no use without access to the account.
-    { "binding": "DB", "database_name": "games-tally", "database_id": "REPLACE-WITH-DATABASE-ID" }
+    { "binding": "DB", "database_name": "games-tally", "database_id": "3f03738f-2075-4565-ab46-914e8d41e8b0" }
   ],
   // At most 60 counts a minute from one address.
   "ratelimits": [
