@@ -66,7 +66,8 @@
   -webkit-touch-callout: none;
 }
 .dark .cell { background: #20244f; }
-.black { border-radius: 2px; background: var(--ink); }
+/* Softer than the lines, so blocks side by side are not one heavy slab. */
+.black { border-radius: 2px; background: var(--absent); }
 .dark .black { background: #070819; }
 
 .letter { font-size: calc(var(--cell) * 0.54); line-height: 1; padding-top: calc(var(--cell) * 0.14); }

@@ -51,6 +51,15 @@ test('tiles and keys cannot be selected or long-pressed on iOS', () => {
   }
 });
 
+test('quick taps anywhere in a game do not zoom the page, but pinching still can', () => {
+  assert.match(read('shared/base.css'), /\n\.game-page \{ touch-action: manipulation; \}/);
+  for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword']) {
+    const html = read(`${game}/index.html`);
+    assert.match(html, /<body class="game-page">/, game);
+    assert.doesNotMatch(html, /user-scalable|maximum-scale/, game);
+  }
+});
+
 test('labelled containers have roles screen readers honour', () => {
   const html = read('five-letters/index.html');
   assert.match(html, /id="keyboard" role="group"/);
