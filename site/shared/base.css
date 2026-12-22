@@ -120,8 +120,11 @@ button { font: inherit; color: inherit; }
   background-clip: content-box;
 }
 /* Set by theme.js, a moment before the page itself changes. */
-.status-bar[data-theme="light"] { background-color: var(--light-top); }
-.status-bar[data-theme="dark"] { background-color: var(--dark-top); }
+body > .status-bar[data-theme="light"] { background-color: var(--light-top); }
+body > .status-bar[data-theme="dark"] { background-color: var(--dark-top); }
+/* theme.js puts a strip in each dialog too, because Safari doesn't dim the
+   status bar along with the page. */
+dialog > .status-bar { background-color: var(--status-bar-dimmed); }
 
 /* decorative layers */
 

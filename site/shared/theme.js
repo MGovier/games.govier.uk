@@ -18,11 +18,20 @@ export function currentTheme() {
  * Without a theme, the copy keeps the colour it has.
  */
 function colourStatusBar(theme) {
-  const strip = document.querySelector('.status-bar');
-  if (!strip) return;
-  const copy = strip.cloneNode(true);
-  if (theme) copy.dataset.theme = theme;
-  strip.replaceWith(copy);
+  for (const strip of document.querySelectorAll('.status-bar')) {
+    const copy = strip.cloneNode(true);
+    if (theme) copy.dataset.theme = theme;
+    strip.replaceWith(copy);
+  }
+}
+
+// An open dialog dims the page but not the status bar, so each has a strip of
+// its own in the dimmed colour. Safari finds it when the dialog opens.
+for (const dialog of document.querySelectorAll('dialog')) {
+  const strip = document.createElement('div');
+  strip.className = 'status-bar';
+  strip.setAttribute('aria-hidden', 'true');
+  dialog.append(strip);
 }
 
 // Leave a strip that already has the colour: swapping it while a transition
