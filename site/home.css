@@ -1,8 +1,8 @@
 /* Homepage: title, date, streak and a card per game. */
 
-.home h1 { font-size: clamp(36px, 10vw, 48px); font-weight: 800; margin-top: 18px; }
+.home h1 { font-size: clamp(36px, 10vw, 48px); font-weight: 800; }
 
-.home .doodle { top: 74px; right: 22px; }
+.home .doodle { top: 64px; right: 46px; }
 
 .date { margin: 8px 0 4px; color: var(--muted); font-size: 17px; }
 
@@ -61,5 +61,5 @@
 .not-found { padding-top: 96px; }
 .not-found .doodle { top: 40px; }
 .not-found .mini { margin-bottom: 18px; }
-.not-found h1 { margin-bottom: 4px; }
+.not-found h1 { margin: 18px 0 4px; }
 .not-found .button { margin-top: 18px; }
