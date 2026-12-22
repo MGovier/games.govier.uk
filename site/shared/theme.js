@@ -66,10 +66,19 @@ export function initThemeToggle(button) {
     // first. The second frame starts once Safari has the first.
     colourStatusBar(next);
     const play = () => {
-      const transition = document.startViewTransition(apply);
-      transition.finished.then(() => colourStatusBar(), () => {}); // in case Safari lost it
+      const root = document.documentElement;
+      const transition = document.startViewTransition(() => {
+        // Safari fills the area behind its toolbar with this colour, so hold the
+        // old one until the new theme gets down there. The page covers the rest.
+        root.style.backgroundColor = getComputedStyle(root).getPropertyValue('--page');
+        apply();
+      });
+      transition.finished.then(() => {
+        root.style.backgroundColor = '';
+        colourStatusBar(); // in case Safari lost it
+      }, () => {});
       transition.ready.then(() => {
-        document.documentElement.animate(
+        root.animate(
           { clipPath: ['inset(0 0 100% 0)', 'inset(0)'] },
           { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
         );

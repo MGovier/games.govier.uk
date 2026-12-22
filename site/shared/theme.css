@@ -146,8 +146,10 @@ html.light body {
 /* ---------------- Starlight ---------------- */
 
 /* Safari fills the area behind its toolbar with the plain background colour, so
-   it has to match the bottom of the gradient. .status-bar covers the top. */
-html.dark body { background: var(--page); }
+   it has to match the bottom of the gradient. .status-bar covers the top.
+   It's on <html> so that theme.js can hold the old theme's colour there. */
+html.dark { background: var(--page); }
+html.dark body { background: none; }
 
 /* The gradient has its own layer because iPhones don't hold a fixed background
    still. The layer is as tall as the screen with the toolbar hidden, so it
