@@ -18,14 +18,28 @@ export function currentTheme() {
  * Without a theme, the copy keeps the colour it has.
  */
 function colourStatusBar(theme) {
-  const strip = document.querySelector('.status-bar');
-  if (!strip) return;
-  const copy = strip.cloneNode(true);
-  if (theme) copy.dataset.theme = theme;
-  strip.replaceWith(copy);
+  for (const strip of document.querySelectorAll('.status-bar')) {
+    const copy = strip.cloneNode(true);
+    if (theme) copy.dataset.theme = theme;
+    strip.replaceWith(copy);
+  }
 }
 
-document.addEventListener('themechange', () => colourStatusBar(currentTheme()));
+// An open dialog dims the page but not the status bar, so each has a strip of
+// its own in the dimmed colour. Safari finds it when the dialog opens.
+for (const dialog of document.querySelectorAll('dialog')) {
+  const strip = document.createElement('div');
+  strip.className = 'status-bar';
+  strip.setAttribute('aria-hidden', 'true');
+  dialog.append(strip);
+}
+
+// Leave a strip that already has the colour: swapping it while a transition
+// plays makes Safari drop to the page's background colour, too dark for the sky.
+document.addEventListener('themechange', () => {
+  const theme = currentTheme();
+  if (document.querySelector('.status-bar')?.dataset.theme !== theme) colourStatusBar(theme);
+});
 
 function label(button) {
   button.setAttribute('aria-label', currentTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
@@ -52,10 +66,19 @@ export function initThemeToggle(button) {
     // first. The second frame starts once Safari has the first.
     colourStatusBar(next);
     const play = () => {
-      const transition = document.startViewTransition(apply);
-      transition.finished.then(() => colourStatusBar(), () => {}); // in case Safari lost it
+      const root = document.documentElement;
+      const transition = document.startViewTransition(() => {
+        // Safari fills the area behind its toolbar with this colour, so hold the
+        // old one until the new theme gets down there. The page covers the rest.
+        root.style.backgroundColor = getComputedStyle(root).getPropertyValue('--page');
+        apply();
+      });
+      transition.finished.then(() => {
+        root.style.backgroundColor = '';
+        colourStatusBar(); // in case Safari lost it
+      }, () => {});
       transition.ready.then(() => {
-        document.documentElement.animate(
+        root.animate(
           { clipPath: ['inset(0 0 100% 0)', 'inset(0)'] },
           { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
         );

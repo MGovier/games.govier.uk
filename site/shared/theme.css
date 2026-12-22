@@ -16,6 +16,7 @@ html.light {
   --muted: #5d574d;
   --page: #fbf6ea;
   --status-bar: var(--light-top);
+  --status-bar-dimmed: #b2afa7; /* under a dialog's ::backdrop */
   --card: #fffdf7;
   --card-alt: #fff5c9;
   --accent: #ff8a65;
@@ -44,6 +45,7 @@ html.dark {
   --muted: #b9bde6;
   --page: #0a0c24;
   --status-bar: var(--dark-top);
+  --status-bar-dimmed: #141638; /* under a dialog's ::backdrop */
   --card: rgba(255, 255, 255, 0.06);
   --accent: #a6b4ff;
   --focus: #ffd36e;
@@ -144,8 +146,10 @@ html.light body {
 /* ---------------- Starlight ---------------- */
 
 /* Safari fills the area behind its toolbar with the plain background colour, so
-   it has to match the bottom of the gradient. .status-bar covers the top. */
-html.dark body { background: var(--page); }
+   it has to match the bottom of the gradient. .status-bar covers the top.
+   It's on <html> so that theme.js can hold the old theme's colour there. */
+html.dark { background: var(--page); }
+html.dark body { background: none; }
 
 /* The gradient has its own layer because iPhones don't hold a fixed background
    still. The layer is as tall as the screen with the toolbar hidden, so it
