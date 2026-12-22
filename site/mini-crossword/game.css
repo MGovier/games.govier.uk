@@ -2,7 +2,11 @@
    down to the keyboard fits without scrolling; the full clue list is below. */
 
 .game {
-  --rest: 402px; /* the height of everything but the grid */
+  /* Sizes come from svh, the height with the browser's toolbars showing, and
+     not dvh or a height media query: those change as the page scrolls. */
+  --key: clamp(40px, calc(100svh - 590px), 50px); /* shorter keys on a short screen */
+  --past: 0px;
+  --rest: calc(252px + 3 * var(--key) + var(--past)); /* the height of everything but the grid */
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -17,7 +21,7 @@
 .stats-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 
 /* Room for the "earlier puzzle" line. */
-.game:has(.past:not([hidden])) { --rest: 440px; }
+.game:has(.past:not([hidden])) { --past: 38px; }
 
 /* ---- status ---- */
 
@@ -31,7 +35,7 @@
 .board {
   --size: 5;
   --least: 38px;
-  --cell: max(var(--least), min(66px, calc((100vw - 48px) / var(--size)), calc((100dvh - var(--rest)) / var(--size))));
+  --cell: max(var(--least), min(66px, calc((100vw - 48px) / var(--size)), calc((100svh - var(--rest)) / var(--size))));
   display: grid;
   grid-template-columns: repeat(var(--size), var(--cell));
   grid-auto-rows: var(--cell);
@@ -123,7 +127,7 @@
 .key {
   flex: 1 1 0;
   max-width: 44px;
-  height: 50px;
+  height: var(--key);
   padding: 0;
   display: grid;
   place-items: center;
@@ -181,11 +185,6 @@ dialog.panel h3 { font-size: 16px; margin: 0 0 8px; }
 @media (max-width: 360px) {
   .game { padding-left: 12px; padding-right: 12px; }
   .clue-now { font-size: 14px; }
-}
-
-@media (max-height: 640px) {
-  .game { --rest: 372px; }
-  .key { height: 40px; }
 }
 
 .game-page .moon { display: none; }
