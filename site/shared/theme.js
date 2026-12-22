@@ -13,15 +13,19 @@ export function currentTheme() {
 }
 
 /**
- * Safari only looks again at the status bar's colour when a fixed element comes
- * or goes, so swap the strip it reads for a copy.
+ * Give the iPhone status bar a theme's colour. Safari only looks at it again
+ * when a fixed element comes or goes, so swap the strip it reads for a copy.
+ * Without a theme, the copy keeps the colour it has.
  */
-function refreshStatusBar() {
+function colourStatusBar(theme) {
   const strip = document.querySelector('.status-bar');
-  strip?.replaceWith(strip.cloneNode(true));
+  if (!strip) return;
+  const copy = strip.cloneNode(true);
+  if (theme) copy.dataset.theme = theme;
+  strip.replaceWith(copy);
 }
 
-document.addEventListener('themechange', refreshStatusBar);
+document.addEventListener('themechange', () => colourStatusBar(currentTheme()));
 
 function label(button) {
   button.setAttribute('aria-label', currentTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
@@ -48,14 +52,19 @@ export function initThemeToggle(button) {
     const x = e.clientX || rect.left + rect.width / 2;
     const y = e.clientY || rect.top + rect.height / 2;
     const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const transition = document.startViewTransition(apply);
-    // While it plays, the transition covers the strip and Safari holds the old colour.
-    transition.finished.then(refreshStatusBar, () => {});
-    transition.ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-        { duration: 700, easing: 'cubic-bezier(.6,0,.3,1)', pseudoElement: '::view-transition-new(root)' },
-      );
-    }, () => {}); // the browser skipped it; the theme still changes
+    // Safari holds the status bar's colour while a transition plays, so change it
+    // first. The second frame starts once Safari has the first.
+    colourStatusBar(next);
+    const play = () => {
+      const transition = document.startViewTransition(apply);
+      transition.finished.then(() => colourStatusBar(), () => {}); // in case Safari lost it
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+          { duration: 700, easing: 'cubic-bezier(.6,0,.3,1)', pseudoElement: '::view-transition-new(root)' },
+        );
+      }, () => {}); // the browser skipped it; the theme still changes
+    };
+    requestAnimationFrame(() => requestAnimationFrame(play));
   });
 }
