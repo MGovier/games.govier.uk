@@ -35,7 +35,7 @@ export const GAMES = [
   {
     id: 'mini-crossword',
     name: 'Mini Crossword',
-    blurb: 'Fill a five-by-five grid',
+    blurb: 'Fill a six-by-six grid',
     path: '/mini-crossword/',
     sample: ['black', '', '', '', 'black'],
     status: crosswordStatus,

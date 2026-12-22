@@ -16,7 +16,7 @@ const puzzle = readPuzzle({
   down: [['SUEDE', 'f'], ['OTTO', 'g'], ['BUS', 'h'], ['TINY', 'i'], ['DUE', 'j']],
 });
 const solved = puzzle.solution.map(s => s ?? '');
-const game = (letters = newLetters(), revealed = []) => ({ letters, revealed });
+const game = (letters = newLetters(puzzle), revealed = []) => ({ letters, revealed });
 const across = cell => ({ cell, dir: 'across' });
 const down = cell => ({ cell, dir: 'down' });
 const without = (...cells) => solved.map((l, c) => (cells.includes(c) ? '' : l));
@@ -31,16 +31,37 @@ test('words are numbered and matched with their clues', () => {
   assert.equal(puzzleFor(0), null);
 });
 
+// Six by six, as the grids are from #11.
+const six = readPuzzle({
+  grid: ['##CARS', '##ALOE', 'STREET', 'POTATO', 'ANON##', 'TEND##'],
+  across: Array.from({ length: 6 }, () => ['', '']),
+  down: Array.from({ length: 6 }, () => ['', '']),
+});
+
+test('a bigger grid is numbered, and moved around, by its own size', () => {
+  assert.equal(six.size, 6);
+  assert.equal(newLetters(six).length, 36);
+  assert.deepEqual(six.entries.map(e => `${e.number}${e.dir[0]} ${e.cells[0]} ${e.cells.length}`), [
+    '1a 2 4', '5a 8 4', '6a 12 6', '8a 18 6', '9a 24 4', '10a 30 4',
+    '1d 2 6', '2d 3 6', '3d 4 4', '4d 5 4', '6d 12 4', '7d 13 4',
+  ]);
+  assert.deepEqual(arrow(six, down(5), 'ArrowDown'), down(11));
+  assert.deepEqual(arrow(six, across(12), 'ArrowRight'), across(13));
+  assert.deepEqual(arrow(six, down(23), 'ArrowDown'), down(23));
+  assert.equal(puzzleFor(10).size, 5);
+  assert.equal(puzzleFor(11).size, 6);
+});
+
 test('full, done and wrong', () => {
   assert.ok(isDone(puzzle, solved));
   const slip = solved.with(2, 'X');
   assert.ok(isFull(puzzle, slip) && !isDone(puzzle, slip));
   assert.deepEqual(wrongCells(puzzle, slip), [2]);
-  assert.deepEqual(wrongCells(puzzle, newLetters()), []);
+  assert.deepEqual(wrongCells(puzzle, newLetters(puzzle)), []);
 });
 
 test('the cursor starts at the first gap', () => {
-  assert.deepEqual(firstCursor(puzzle, newLetters()), across(2));
+  assert.deepEqual(firstCursor(puzzle, newLetters(puzzle)), across(2));
   assert.deepEqual(firstCursor(puzzle, without(12)), across(12));
   assert.deepEqual(firstCursor(puzzle, solved), across(2));
 });
@@ -52,8 +73,8 @@ test('tapping moves, and tapping again turns; black squares do nothing', () => {
 });
 
 test('stepping goes through across, then down, and round', () => {
-  assert.equal(entryAt(puzzle, stepEntry(puzzle, newLetters(), across(20), 1)).answer, 'SUEDE');
-  assert.equal(entryAt(puzzle, stepEntry(puzzle, newLetters(), across(2), -1)).answer, 'DUE');
+  assert.equal(entryAt(puzzle, stepEntry(puzzle, newLetters(puzzle), across(20), 1)).answer, 'SUEDE');
+  assert.equal(entryAt(puzzle, stepEntry(puzzle, newLetters(puzzle), across(2), -1)).answer, 'DUE');
 });
 
 test('arrows turn first, then move and stop at the edge', () => {
@@ -68,9 +89,9 @@ test('typing fills the square and goes to the next gap', () => {
   assert.equal(one.letters[2], 'S');
   assert.deepEqual(one.cursor, across(3));
   // Skips a square filled by a crossing word.
-  assert.deepEqual(type(puzzle, game(newLetters().with(3, 'O')), across(2), 'S').cursor, across(4));
+  assert.deepEqual(type(puzzle, game(newLetters(puzzle).with(3, 'O')), across(2), 'S').cursor, across(4));
   // Goes back for a gap earlier in the word.
-  assert.deepEqual(type(puzzle, game(newLetters().with(3, 'O')), across(4), 'B').cursor, across(2));
+  assert.deepEqual(type(puzzle, game(newLetters(puzzle).with(3, 'O')), across(4), 'B').cursor, across(2));
 });
 
 test('the end of a word goes to the next word with a gap', () => {
@@ -85,7 +106,7 @@ test('typing over a full word goes square by square', () => {
 });
 
 test('rubbing out clears here, then steps back', () => {
-  const first = rubOut(puzzle, game(newLetters().with(2, 'S').with(3, 'O')), across(3));
+  const first = rubOut(puzzle, game(newLetters(puzzle).with(2, 'S').with(3, 'O')), across(3));
   assert.equal(first.letters[3], '');
   assert.deepEqual(first.cursor, across(3));
   const second = rubOut(puzzle, game(first.letters), first.cursor);
@@ -94,7 +115,7 @@ test('rubbing out clears here, then steps back', () => {
 });
 
 test('a revealed square is right and cannot change', () => {
-  const g = reveal(puzzle, game(newLetters().with(2, 'X')), across(2));
+  const g = reveal(puzzle, game(newLetters(puzzle).with(2, 'X')), across(2));
   assert.equal(g.letters[2], 'S');
   assert.deepEqual(g.revealed, [2]);
   assert.equal(type(puzzle, g, across(2), 'Q').letters[2], 'S');

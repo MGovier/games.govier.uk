@@ -1,46 +1,46 @@
 // Mini Crossword rules: the grid's words and numbers, moving around it, typing,
 // checking and revealing. Nothing here touches the page or storage.
 //
-// A game is { letters, revealed }: `letters` has 25 entries, row by row, each a
-// capital or ''. `revealed` lists the squares the player asked to see, which
+// Grids are square: five by five up to #10, and six by six since.
+//
+// A game is { letters, revealed }: `letters` has an entry for each square, row
+// by row, each a capital or ''. `revealed` lists the squares the player asked to see, which
 // can no longer change. A cursor is { cell, dir }, with dir 'across' or 'down'.
 
 import { PUZZLES } from './puzzles.js';
 import { clock, count } from '../shared/clock.js';
 
-export const SIZE = 5;
-export const CELLS = SIZE * SIZE;
-
 const other = dir => (dir === 'across' ? 'down' : 'across');
 
 /**
- * A puzzle ready to play: `solution` (25 letters, null for a black square),
- * `numbers` (the number in each square, or 0) and `entries`, across then down,
+ * A puzzle ready to play: `size` (squares along a side), `solution` (the
+ * letters, row by row, null for a black square), `numbers` (the number in each square, or 0) and `entries`, across then down,
  * each { dir, number, cells, answer, clue }.
  */
 export function readPuzzle({ grid, across, down }) {
+  const size = grid.length;
   const solution = [...grid.join('')].map(ch => (ch === '#' ? null : ch));
-  const numbers = Array(CELLS).fill(0);
+  const numbers = Array(solution.length).fill(0);
   const entries = { across: [], down: [] };
-  const open = (r, c) => r >= 0 && c >= 0 && r < SIZE && c < SIZE && solution[r * SIZE + c] !== null;
+  const open = (r, c) => r >= 0 && c >= 0 && r < size && c < size && solution[r * size + c] !== null;
   let number = 0;
-  for (let r = 0; r < SIZE; r++) {
-    for (let c = 0; c < SIZE; c++) {
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
       if (!open(r, c)) continue;
       const starts = { across: !open(r, c - 1) && open(r, c + 1), down: !open(r - 1, c) && open(r + 1, c) };
       if (!starts.across && !starts.down) continue;
-      numbers[r * SIZE + c] = ++number;
+      numbers[r * size + c] = ++number;
       for (const dir of ['across', 'down']) {
         if (!starts[dir]) continue;
         const cells = [];
         const [dr, dc] = dir === 'across' ? [0, 1] : [1, 0];
-        for (let i = 0; open(r + i * dr, c + i * dc); i++) cells.push((r + i * dr) * SIZE + c + i * dc);
+        for (let i = 0; open(r + i * dr, c + i * dc); i++) cells.push((r + i * dr) * size + c + i * dc);
         const [answer, clue] = { across, down }[dir][entries[dir].length] ?? [];
         entries[dir].push({ dir, number, cells, answer, clue });
       }
     }
   }
-  return { solution, numbers, entries: [...entries.across, ...entries.down] };
+  return { size, solution, numbers, entries: [...entries.across, ...entries.down] };
 }
 
 /** Puzzle `n`, or null if there isn't one. */
@@ -49,7 +49,7 @@ export function puzzleFor(n) {
   return p ? readPuzzle(p) : null;
 }
 
-export const newLetters = () => Array(CELLS).fill('');
+export const newLetters = puzzle => Array(puzzle.solution.length).fill('');
 
 export const isFull = (puzzle, letters) => puzzle.solution.every((s, i) => s === null || letters[i]);
 export const isDone = (puzzle, letters) => puzzle.solution.every((s, i) => s === null || letters[i] === s);
@@ -89,12 +89,13 @@ const ARROWS = { ArrowLeft: ['across', 0, -1], ArrowRight: ['across', 0, 1], Arr
 
 /** The cursor after an arrow key: it turns first, then moves, stepping over black squares. */
 export function arrow(puzzle, cursor, key) {
+  const { size, solution } = puzzle;
   const [dir, dr, dc] = ARROWS[key];
   if (dir !== cursor.dir) return { ...cursor, dir };
-  let r = Math.floor(cursor.cell / SIZE) + dr;
-  let c = (cursor.cell % SIZE) + dc;
-  for (; r >= 0 && c >= 0 && r < SIZE && c < SIZE; r += dr, c += dc) {
-    if (puzzle.solution[r * SIZE + c] !== null) return { cell: r * SIZE + c, dir };
+  let r = Math.floor(cursor.cell / size) + dr;
+  let c = (cursor.cell % size) + dc;
+  for (; r >= 0 && c >= 0 && r < size && c < size; r += dr, c += dc) {
+    if (solution[r * size + c] !== null) return { cell: r * size + c, dir };
   }
   return cursor;
 }

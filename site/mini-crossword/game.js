@@ -2,7 +2,7 @@
 // keeps the time and shows the results. The rules live in logic.js.
 
 import {
-  SIZE, CELLS, isFull, isDone, wrongCells, entryAt, firstCursor, chooseEntry, tapCell, stepEntry, arrow, isArrow,
+  isFull, isDone, wrongCells, entryAt, firstCursor, chooseEntry, tapCell, stepEntry, arrow, isArrow,
   type, rubOut, reveal, helpText, shareText,
 } from './logic.js';
 import { CROSSWORD_LAUNCH } from './puzzles.js';
@@ -69,8 +69,10 @@ const clueButtons = new Map(); // by entry
 const LAYOUT = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm-'];
 
 function buildBoard() {
-  for (let c = 0; c < CELLS; c++) {
-    if (game.puzzle.solution[c] === null) {
+  const { size, solution } = game.puzzle;
+  $('play').classList.toggle('six', size === 6); // game.css sizes the squares
+  for (let c = 0; c < solution.length; c++) {
+    if (solution[c] === null) {
       board.append(el('div', 'black'));
       continue;
     }
@@ -123,7 +125,7 @@ function buildKeyboard() {
 function describe(c, entry) {
   const at = entry.cells.indexOf(c);
   const where = at >= 0 ? `${entryName(entry)}, ${spoken(entry.clue)}, letter ${at + 1} of ${entry.cells.length}`
-    : `row ${Math.floor(c / SIZE) + 1}, column ${(c % SIZE) + 1}`;
+    : `row ${Math.floor(c / game.puzzle.size) + 1}, column ${(c % game.puzzle.size) + 1}`;
   const state = wrong.has(c) ? ', wrong' : game.revealed.includes(c) ? ', revealed' : '';
   return `${game.letters[c] || 'empty'}${state}, ${where}`;
 }
@@ -186,7 +188,8 @@ function fill(letters, next) {
 function win() {
   announce(`Solved in ${clock(game.ms)}.`);
   const theme = currentTheme();
-  squares.forEach((b, c) => play(b, theme, 'win', Math.floor(c / SIZE) + (c % SIZE)));
+  const { size } = game.puzzle;
+  squares.forEach((b, c) => play(b, theme, 'win', Math.floor(c / size) + (c % size)));
   celebrate(document.querySelector('.fx'), theme, board);
   setTimeout(openResults, motionOK() ? 1700 : 600);
 }

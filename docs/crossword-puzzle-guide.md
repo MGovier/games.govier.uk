@@ -10,22 +10,26 @@ The first batch is puzzles #1–#97, played from Monday 14 December 2026 to
 Saturday 20 March 2027, the same days as Sorted's. **Merge the next batch
 before 20 March 2027**, or the game shows "Back soon".
 
+Puzzles #1–#10 are five by five. Early players found them too easy, so from
+#11 (Christmas Eve 2026) the grids are six by six and the clues more cryptic.
+
 ## How a puzzle works
 
-A grid is five by five, with up to six black squares in the corners. Every
+A grid is six by six, with up to ten black squares, all in the corners. Every
+row and column holds one word, so there are always twelve clues, and every
 letter is in a word across and a word down, so an answer someone doesn't know
 can always be filled in from the others.
 
 ```js
-  // #1
+  // #44
   {
-    grid: ['##SOB', '#TUTU', 'DIETS', 'UNDO#', 'EYE##'],
+    grid: ['###GIN', '##MUSE', 'SHELLS', 'OUTLET', 'ALAS##', 'PAL###'],
     across: [
-      ['SOB', 'What many of us did at the end of Toy Story 3'],
+      ['GIN', 'Card game with a tonic?'],
       ...
     ],
     down: [
-      ['SUEDE', 'Britpop band behind “Animal Nitrate”'],
+      ['GULLS', 'Chip thieves by the sea'],
       ...
     ],
   },
@@ -37,7 +41,7 @@ next to its answer. Clues are in number order.
 ## Filling a grid
 
 `make crossword-grids` does the fitting. Give it the puzzle's number and every
-word of three to five letters you can think of for the theme:
+word of three to six letters you can think of for the theme:
 
 ```sh
 make crossword-grids N=98 WORDS="tulip lamb bunny egg chick bud nest april easter"
@@ -70,11 +74,17 @@ and run it again. You choose the grid; it can't tell a fun one from a dull one.
 - **Match the answer's form.** A plural clue for a plural, the past tense for a
   past tense, "(abbr.)" or "for short" for an abbreviation. A clue should be
   able to stand in for its answer.
+- **Lean cryptic.** At least half the clues in a grid should make the player
+  think twice: a double meaning ("Rodent that deserts a sinking ship" is plain,
+  "Heady company at primary school" for LICE isn't), a pun, a misleading
+  surface or a sound-alike. End a real stretch with a question mark. They're
+  not full cryptic clues: no anagrams, and no clue that needs the conventions
+  explained.
 - **Aim at the players.** MONK is a D&D class, not "Brother"; ORE is what a
   Catan city needs.
 - **Mix the kinds:** a plain definition, a fill-in-the-blank, a bit of trivia,
-  a double meaning ("Reckless, or itchy") and a joke. Two or three gentle ones
-  per grid give everyone a way in.
+  a double meaning ("Reckless, or itchy") and a joke. Keep three or four gentle
+  ones per grid, spread around it, to give everyone a way in.
 - **Double meanings are the best clues for short words**, which come back most.
   Never use the same clue twice.
 - **Don't date quickly.** "McIlroy with a green jacket" stays true; "current
@@ -90,7 +100,7 @@ and run it again. You choose the grid; it can't tell a fun one from a dull one.
 
 | Rule | Limit |
 | --- | --- |
-| Grid | 5 × 5, every letter crossed, words of 3 letters or more |
+| Grid | 6 × 6 (5 × 5 up to #10), every letter crossed, words of 3 letters or more |
 | Answers | Match the grid; never twice in a puzzle or back within 5 days |
 | Clues | 3–52 characters, curly quotes, at most one blank (`___`), never repeated |
 | Giveaways | No clue contains an answer, or the start of one, from its own puzzle |

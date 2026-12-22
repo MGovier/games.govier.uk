@@ -3,7 +3,6 @@
 
 .game {
   --rest: 402px; /* the height of everything but the grid */
-  --cell: max(38px, min(66px, calc((100vw - 48px) / 5), calc((100dvh - var(--rest)) / 5)));
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -30,8 +29,11 @@
 /* ---- board ---- */
 
 .board {
+  --size: 5;
+  --least: 38px;
+  --cell: max(var(--least), min(66px, calc((100vw - 48px) / var(--size)), calc((100dvh - var(--rest)) / var(--size))));
   display: grid;
-  grid-template-columns: repeat(5, var(--cell));
+  grid-template-columns: repeat(var(--size), var(--cell));
   grid-auto-rows: var(--cell);
   gap: 2px;
   width: max-content;
@@ -40,6 +42,7 @@
   background: var(--ink);
   border-radius: 6px;
 }
+.six .board { --size: 6; --least: 32px; }
 .dark .board { background: rgba(255, 255, 255, 0.28); }
 
 .cell {
