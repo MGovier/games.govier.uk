@@ -76,7 +76,7 @@ for (const line of LAYOUT) {
     if (key === 'Enter') b.textContent = 'Enter';
     else if (key === 'Backspace') {
       b.setAttribute('aria-label', 'Delete');
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg>';
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5h11v14h-11l-6-7z"/><path d="M11 9.5l5 5M16 9.5l-5 5"/></svg>';
     } else {
       b.textContent = ch;
       keys.set(ch, b);
