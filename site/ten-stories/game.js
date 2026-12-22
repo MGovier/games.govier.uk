@@ -160,6 +160,8 @@ function showReview() {
     about.append(el('p', 'small', q.fact));
     const link = el('a', '', `Read more at ${q.source.name}`);
     link.href = q.source.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
     about.append(link);
     li.append(mark, about);
     return li;
