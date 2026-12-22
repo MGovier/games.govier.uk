@@ -87,7 +87,9 @@
 
 /* ---- dialogs ---- */
 
-.example { display: flex; gap: 5px; margin: 14px 0 6px; --tile: 40px; }
+.example { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; --tile: 40px; }
+.example li { display: flex; gap: 12px; align-items: center; }
+.example .tile { flex: none; }
 .example .tile { font-size: 20px; }
 .small { font-size: 14px; color: var(--muted); }
 dialog.panel .button { width: 100%; margin-top: 6px; }

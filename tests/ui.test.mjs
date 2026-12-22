@@ -189,6 +189,14 @@ for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword', 'ten
   });
 }
 
+for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword', 'ten-stories']) {
+  test(`${game}: the help opens at the top, not at the button below it`, () => {
+    const help = /<dialog class="panel" id="help"[\s\S]*?<\/dialog>/.exec(read(`${game}/index.html`))[0];
+    assert.match(help, /<h2 id="help-title" tabindex="-1" autofocus>/);
+    assert.equal(help.match(/autofocus/g).length, 1);
+  });
+}
+
 test('the homepage catches up with games played in other tabs', () => {
   assert.match(read('home.js'), /addEventListener\('storage', \(\) => \{ stale = true; refresh\(\); \}\);/);
 });

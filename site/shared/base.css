@@ -158,6 +158,8 @@ dialog.panel {
 }
 
 dialog.panel h2 { font-size: 24px; margin-bottom: 12px; }
+/* The help opens with the focus on its heading, so that it starts at the top. */
+dialog.panel h2:focus { outline: none; }
 dialog.panel p { margin: 0 0 12px; }
 
 .panel-close {

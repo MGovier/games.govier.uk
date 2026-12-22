@@ -82,7 +82,8 @@
 
 /* ---- dialogs ---- */
 
-.example { display: block; width: 150px; margin: 4px auto 14px; }
+.example { display: block; width: 86px; margin: 0 auto 8px; }
+@media (hover: none) and (pointer: coarse) { .keys-help { display: none; } }
 .small { font-size: 14px; color: var(--muted); }
 dialog.panel .button { width: 100%; margin-top: 6px; }
 
