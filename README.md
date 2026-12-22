@@ -54,7 +54,9 @@ Run `make test` and `make check` before opening a pull request.
 
 1. Create a folder under `site/`, for example `site/number-grid/`, with its
    `index.html`. Copy the head of `site/five-letters/index.html`: the
-   theme script, stylesheets, icon and theme toggle.
+   theme script, stylesheets, icon and theme toggle. List every module the
+   page's script imports as a `modulepreload` link; `make test` prints the
+   right list if it's wrong.
 2. Add an entry to `GAMES` in `site/games.js`. `status(store, today)`
    returns `{ state, label, marks }` for the homepage card, where `state`
    is `unplayed`, `playing`, `won` or `lost`.
