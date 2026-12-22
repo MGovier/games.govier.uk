@@ -80,8 +80,14 @@ html.light body {
 }
 
 .light .card { background: var(--card); box-shadow: 4px 4px 0 var(--ink); }
-.light .card:nth-child(odd) { transform: rotate(-1.6deg); }
-.light .card:nth-child(even) { transform: rotate(1.4deg); }
+/* Six hand-drawn outlines, so no two cards near each other match. Each corner's
+   long radius bows one side; percentages keep the bow the same at any size. */
+.light .card:nth-child(6n + 1) { transform: rotate(-1.6deg); }
+.light .card:nth-child(6n + 2) { transform: rotate(1.1deg); --wobble: 14px 88% 18px 90% / 86% 16px 92% 12px; }
+.light .card:nth-child(6n + 3) { transform: rotate(0.9deg); --wobble: 46% 50% 22px 12px / 12px 16px 80% 26px; }
+.light .card:nth-child(6n + 4) { transform: rotate(-1.2deg); --wobble: 30px 10px 60% 36% / 24px 70% 14px 18px; }
+.light .card:nth-child(6n + 5) { transform: rotate(-0.7deg); --wobble: 16px 34px 12px 92% / 60% 28px 64% 14px; }
+.light .card:nth-child(6n + 6) { transform: rotate(1.7deg); --wobble: 70% 24px 38px 14px / 14px 40% 30px 76%; }
 .light .card.featured { background: var(--card-alt); }
 .light a.card:hover, .light a.card:focus-visible { transform: rotate(0) translateY(-4px) scale(1.03); box-shadow: 6px 9px 0 var(--ink); }
 
