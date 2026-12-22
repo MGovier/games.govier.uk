@@ -8,6 +8,7 @@ import { addDays, longDate, shortDate, ukDate } from '../site/shared/day.js';
 const RANGES = [7, 30, 90];
 const DEFAULT_RANGE = 30;
 const TOP_COUNTRIES = 10;
+const KEEP = 600; // seconds a page is kept before the totals are read again
 
 const HEADERS = {
   'Cache-Control': 'no-store',
@@ -25,7 +26,7 @@ const reply = (status, body, headers) => new Response(body, {
 });
 
 /** The reply to a request for /stats. */
-export async function stats(request, env) {
+export async function stats(request, env, ctx) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return reply(405, 'Method not allowed');
   const { success } = await env.LIMIT.limit({ key: `stats:${request.headers.get('CF-Connecting-IP') ?? ''}` });
   if (!success) return reply(429, 'Too many requests. Wait a minute.');
@@ -33,23 +34,46 @@ export async function stats(request, env) {
   const asked = Number(new URL(request.url).searchParams.get('days'));
   const range = RANGES.includes(asked) ? asked : DEFAULT_RANGE;
   const today = ukDate(new Date());
-  return reply(200, page(await totals(env.DB, addDays(today, 1 - range)), range, today), { 'Content-Type': 'text/html; charset=utf-8' });
+  const html = { 'Content-Type': 'text/html; charset=utf-8' };
+
+  // Reading the totals uses up the database's daily allowance, which counting
+  // needs too, so each page is kept for a while however often it is asked for.
+  // The key has nothing else from the address, or adding to it would get past this.
+  const key = new URL(`/stats?days=${range}&on=${today}`, request.url).href;
+  const kept = await caches.default.match(key);
+  if (kept) return reply(200, kept.body, html);
+  const body = page(await totals(env.DB, addDays(today, 1 - range)), range, today);
+  ctx.waitUntil(caches.default.put(key, new Response(body, { headers: { 'Cache-Control': `max-age=${KEEP}` } })));
+  return reply(200, body, html);
 }
 
 // ---------- the totals ----------
 
-/** The totals since the UK date `from`: { first, day, game, device, country }, each list biggest first but `day`. */
+/**
+ * The totals since the UK date `from`: { first, day, game, device, country }.
+ * `first` is the first day with a count, or null, and the rest are lists of
+ * { name, started, completed }, most started first. The rows are read once and
+ * added up here, as a query for each list would read them all again.
+ */
 async function totals(db, from) {
-  const by = column => db.prepare(`SELECT ${column} AS name,
+  const { results } = await db.prepare(`SELECT day, game, device, country,
       SUM(CASE WHEN event = 'started' THEN total ELSE 0 END) AS started,
       SUM(CASE WHEN event = 'completed' THEN total ELSE 0 END) AS completed
-    FROM tally WHERE day >= ? GROUP BY ${column} ORDER BY started DESC, name`).bind(from);
-  const [first, ...lists] = await db.batch([
-    db.prepare('SELECT MIN(day) AS day FROM tally WHERE day >= ?').bind(from),
-    by('day'), by('game'), by('device'), by('country'),
-  ]);
-  const [day, game, device, country] = lists.map(l => l.results);
-  return { first: first.results[0]?.day ?? null, day, game, device, country };
+    FROM tally WHERE day >= ? GROUP BY day, game, device, country`).bind(from).all();
+  const by = column => {
+    const sums = new Map();
+    for (const row of results) {
+      const name = row[column];
+      if (!sums.has(name)) sums.set(name, { name, started: 0, completed: 0 });
+      const sum = sums.get(name);
+      sum.started += row.started;
+      sum.completed += row.completed;
+    }
+    return [...sums.values()].sort((a, b) => b.started - a.started || (a.name < b.name ? -1 : 1));
+  };
+  const day = by('day');
+  const first = day.reduce((min, { name }) => (min === null || name < min ? name : min), null);
+  return { first, day, game: by('game'), device: by('device'), country: by('country') };
 }
 
 const add = rows => rows.reduce((sum, r) => ({ started: sum.started + r.started, completed: sum.completed + r.completed }), { started: 0, completed: 0 });
@@ -146,7 +170,7 @@ ${table('Countries', 'Country', countries)}
 <details><summary>Every day</summary>
 ${table('Every day', 'Day', label(days.toReversed(), longDate), false)}
 </details>` : '<p>Nothing has been counted in these days yet.</p>'}
-<p class="note">These count games, not people. A game counts as started at the first guess or move, and as finished whether won or lost.</p>
+<p class="note">These count games, not people. A game counts as started at the first guess or move, and as finished whether won or lost. The numbers can be up to ${KEEP / 60} minutes old.</p>
 </main>
 </body>
 </html>

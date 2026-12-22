@@ -5,8 +5,8 @@ import { count } from './count.js';
 import { stats } from './stats.js';
 
 export default {
-  fetch(request, env) {
+  fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
-    return /^\/stats\/?$/.test(pathname) ? stats(request, env) : count(request, env);
+    return /^\/stats\/?$/.test(pathname) ? stats(request, env, ctx) : count(request, env);
   },
 };
