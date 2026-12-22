@@ -6,6 +6,7 @@
 // so reopening an old game can't count it twice.
 
 import { markCompleted } from './streak.js';
+import { tally } from './tally.js';
 
 const isDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
 
@@ -19,11 +20,18 @@ export function finishDate(record) {
  * was finished, and count it towards the homepage streak if that is `ownDay`,
  * the puzzle's own day. Never call it for a puzzle already finished: that
  * would replace the first result.
+ *
+ * `stateNow()` is the game's `dayState` for the puzzle, compared before and
+ * after to count the game as started. `key` begins with the game's folder.
  */
-export function saveGame(store, key, record, { over, ownDay, today }) {
-  if (!over) return store.set(key, record);
-  store.set(key, { ...record, finished: today });
-  if (today === ownDay) markCompleted(store, today);
+export function saveGame(store, key, record, { over, ownDay, today, stateNow }) {
+  const wasUnplayed = stateNow() === 'unplayed';
+  store.set(key, over ? { ...record, finished: today } : record);
+  if (over && today === ownDay) markCompleted(store, today);
+
+  const [game] = key.split(':');
+  if (wasUnplayed && stateNow() !== 'unplayed') tally(game, 'started');
+  if (over) tally(game, 'completed');
 }
 
 /**

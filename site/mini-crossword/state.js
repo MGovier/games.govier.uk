@@ -37,7 +37,7 @@ export function saveDay(store, n, { letters, revealed, checks, ms }, today) {
   const before = loadDay(store, n);
   if (over(before)) return;
   saveGame(store, dayKey(n), { letters, revealed, checks, ms }, {
-    over: isDone(before.puzzle, letters), ownDay: dayOf(n), today,
+    over: isDone(before.puzzle, letters), ownDay: dayOf(n), today, stateNow: () => dayState(store, n),
   });
 }
 

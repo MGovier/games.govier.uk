@@ -40,6 +40,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return None
         return super().send_head()
 
+    def do_POST(self):
+        # On Cloudflare, worker/count.js counts these. Here they go nowhere.
+        self.send_response(204 if self.path.startswith("/count/") else 404)
+        self.end_headers()
+
     def end_headers(self):
         for name, value in global_headers():
             # HSTS on localhost would pin the browser to HTTPS for localhost.

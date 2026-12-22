@@ -5,10 +5,13 @@ with a new puzzle every day: Five Letters, a five-letter word game,
 Sorted, where you sort sixteen tiles into four hidden groups, One Line,
 where you fill a grid with a single line, and Mini Crossword, a six-by-six
 crossword, and Ten Stories, a quick quiz on the news. A calendar in each game shows the days you've finished and opens any you missed. Progress is
-saved only in the visitor's browser.
+saved only in the visitor's browser. The site counts how many times each game
+is started and finished each day, by country and by phone or computer, and
+keeps nothing about who played.
 
 The site is hand-written HTML, CSS and JavaScript modules served as static
-files by Cloudflare Workers. There is no build step and no server-side code.
+files by Cloudflare Workers. There is no build step, and the only server-side
+code is `worker/count.js`, which keeps those daily totals.
 
 ## Quick start
 
@@ -43,6 +46,7 @@ Run `make test` and `make check` before opening a pull request.
 | `tools/crosswords/` | `make crossword-grids`, which fills grids around a theme, and its word list |
 | `tools/one-line/` | `make one-line`, which generates, checks and grades One Line's puzzles |
 | `site/_headers` | Security headers, including the Content Security Policy |
+| `worker/` | `count.js`, which adds to the daily totals, and the table they are kept in |
 | `tests/` | Tests for the logic modules, run with Node's built-in test runner |
 | `tools/wordlists/` | The word-list generator, its exclusion list and the SCOWL licence |
 | `tools/answers-guard.mjs` | Stops a change to answers that have already been played |
@@ -64,8 +68,9 @@ Run `make test` and `make check` before opening a pull request.
    is `unplayed`, `playing`, `won` or `lost`.
 3. Keep the rules in pure modules with tests in `tests/`, as Five Letters
    does. Save games with `saveGame` from `site/shared/game-stats.js`, which
-   records the finish date and counts the homepage streak, and work out
-   statistics with its `summarise`.
+   records the finish date, counts the homepage streak and adds to the daily
+   totals, and work out statistics with its `summarise`. Add the game's folder
+   to `GAMES` in `worker/count.js`.
 4. Choose the puzzle with `chosenDay` from `site/shared/day.js`, and add the
    calendar: write a `dayState(store, n)` and call `initCalendar` from
    `site/shared/calendar.js`.
@@ -88,7 +93,9 @@ runs it again, then the `deploy` job uploads that exact `site/` to Cloudflare.
   attributes. The Content Security Policy blocks them. Scripts can set
   `element.style` and call `element.animate()`.
 - **Nothing from other sites.** Scripts, styles, fonts and images are served
-  from this site. There is no tracking. Ordinary links to other sites are fine.
+  from this site. Ordinary links to other sites are fine.
+- **Count games, not people.** Only daily totals are kept. Never store or log
+  an IP address, a user agent, an ID or a single visit.
 - **No npm in the site or its tests.** npm is used only in `deploy/`, for
   Wrangler.
 - **Pin everything.** GitHub Actions use full commit hashes, and downloads are
