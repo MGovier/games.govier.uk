@@ -63,6 +63,10 @@ html.dark {
   --on-heat-4: #ffffff;
 }
 
+/* theme.js slides the new theme down over the old one, so turn off the
+   browser's own cross-fade. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
 /* ---------------- Sketchbook ---------------- */
 
 html.light body {
