@@ -51,6 +51,13 @@ test('tiles and keys cannot be selected or long-pressed on iOS', () => {
   }
 });
 
+test('Five Letters tiles stay readable on very short screens', () => {
+  const css = read('five-letters/game.css');
+  const heightBased = css.match(/--tile: [^;]*100dvh[^;]*;/g);
+  assert.equal(heightBased.length, 2);
+  for (const rule of heightBased) assert.match(rule, /max\(36px, calc\(\(100dvh/);
+});
+
 test('quick taps anywhere in a game do not zoom the page, but pinching still can', () => {
   assert.match(read('shared/base.css'), /\n\.game-page \{ touch-action: manipulation; \}/);
   for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword']) {
