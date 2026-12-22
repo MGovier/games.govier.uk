@@ -116,9 +116,12 @@ button { font: inherit; color: inherit; }
   padding-top: 12px;
   z-index: 100;
   pointer-events: none;
-  background-color: var(--sky-top);
+  background-color: var(--status-bar);
   background-clip: content-box;
 }
+/* Set by theme.js, a moment before the page itself changes. */
+.status-bar[data-theme="light"] { background-color: var(--light-top); }
+.status-bar[data-theme="dark"] { background-color: var(--dark-top); }
 
 /* decorative layers */
 

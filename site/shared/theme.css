@@ -3,12 +3,19 @@
    sky, glassy cards and glowing tiles. The tile colours differ in lightness,
    not just hue, so they can be told apart without colour vision. */
 
+/* The colour along the top edge of each theme, for the status bar. Light's is
+   the same as its --page. */
+:root {
+  --light-top: #fbf6ea;
+  --dark-top: #2a2f6e;
+}
+
 html.light {
   color-scheme: light;
   --ink: #2b2b2b;
   --muted: #5d574d;
   --page: #fbf6ea;
-  --sky-top: var(--page);
+  --status-bar: var(--light-top);
   --card: #fffdf7;
   --card-alt: #fff5c9;
   --accent: #ff8a65;
@@ -36,7 +43,7 @@ html.dark {
   --ink: #eef0ff;
   --muted: #b9bde6;
   --page: #0a0c24;
-  --sky-top: #2a2f6e;
+  --status-bar: var(--dark-top);
   --card: rgba(255, 255, 255, 0.06);
   --accent: #a6b4ff;
   --focus: #ffd36e;
@@ -55,6 +62,10 @@ html.dark {
   --on-heat-3: #1a0303;
   --on-heat-4: #ffffff;
 }
+
+/* theme.js slides the new theme down over the old one, so turn off the
+   browser's own cross-fade. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 /* ---------------- Sketchbook ---------------- */
 
@@ -148,7 +159,7 @@ html.dark body::before {
   height: 100lvh;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(var(--sky-top) 0%, #14173d 50%, var(--page) 90%);
+  background: linear-gradient(var(--dark-top) 0%, #14173d 50%, var(--page) 90%);
 }
 
 .dark .doodle { display: none; }
