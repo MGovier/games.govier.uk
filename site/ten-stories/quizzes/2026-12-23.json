@@ -115,7 +115,7 @@
         "Stacey Dooley",
         "Alison Hammond"
       ],
-      "fact": "Leaving Radio 2’s breakfast show earlier this year had ended her 18-year run of early mornings.",
+      "fact": "Daheley’s 18-year run of early mornings ended when she left Radio 2’s breakfast show earlier this year. Now she’ll be setting her alarm clock again.",
       "source": {
         "name": "BBC News",
         "url": "https://www.bbc.co.uk/news/articles/cmy88x125nz7o"
@@ -139,7 +139,7 @@
     {
       "kind": "light",
       "question": "Regent Street’s Christmas lights began in 1954. What prompted them?",
-      "answer": "A newspaper called London drab",
+      "answer": "A newspaper described London as drab",
       "wrong": [
         "A shop ordered too many bulbs",
         "Santa complained about parking",
