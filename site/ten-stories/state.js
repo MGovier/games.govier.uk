@@ -23,7 +23,7 @@ export const loadDay = (store, n) => validGame(store.get(dayKey(n), null));
  */
 export function saveDay(store, n, game, previous, today) {
   if (isDone(loadDay(store, n))) return;
-  saveGame(store, dayKey(n), { ...game, previous }, { over: isDone(game), ownDay: dayOf(n), today });
+  saveGame(store, dayKey(n), { ...game, previous }, { over: isDone(game), ownDay: dayOf(n), today, stateNow: () => dayState(store, n) });
 }
 
 /** How quiz `n` stands: 'none' (before the first), 'unplayed', 'playing' or 'won', which is finished whatever the score. */

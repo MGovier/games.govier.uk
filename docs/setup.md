@@ -154,6 +154,48 @@ Quiz *n* is counted from `TEN_STORIES_LAUNCH` (2026-12-22) in
 - **A mistake can be corrected**, even in a quiz that has been played: saved
   games keep the score they were given. A quiz can't be removed.
 
+## Daily totals
+
+`worker/count.js` keeps a total of the games started and finished each day, by
+country and by `mobile` (phones and tablets) or `desktop`, in a Cloudflare D1
+database. Nothing else is stored. To set it up, before merging it:
+
+1. In Cloudflare, go to D1 and create a database called `games-tally`.
+2. Open its Console and run the contents of `worker/schema.sql`.
+3. Copy the database's ID into `database_id` in `wrangler.jsonc`. `make test`
+   fails until you do. The ID isn't a secret.
+4. If the deployment then fails with a permissions error for D1, add D1 to the
+   deploy token, for this account only.
+
+To read the totals, run a query in the same Console. For each day and game:
+
+```sql
+SELECT day, game,
+  SUM(CASE WHEN event = 'started' THEN total ELSE 0 END) AS started,
+  SUM(CASE WHEN event = 'completed' THEN total ELSE 0 END) AS completed
+FROM tally GROUP BY day, game ORDER BY day DESC, started DESC;
+```
+
+For the last 30 days by country (use `device` in place of `country` for phones
+and computers):
+
+```sql
+SELECT country, SUM(total) AS started FROM tally
+WHERE event = 'started' AND day >= date('now', '-30 days')
+GROUP BY country ORDER BY started DESC;
+```
+
+- **They count games, not people.** Someone who plays three games, or catches up
+  on three old puzzles, adds three. A game counts as started at the first guess or move
+  (in Ten Stories, the first question), on the day it is played.
+- **A finished game** counts as completed whether it was won or lost, perhaps on
+  a later day than it was started.
+- **They are a guide.** Content blockers can stop a count, and anyone can send a
+  fake one. The script turns away obvious bots and limits each address to about
+  60 a minute.
+- **Keep the Worker's logs off** in Cloudflare. They would record visitors'
+  details, which the totals are designed not to.
+
 ## Updates
 
 Dependabot proposes updates to the GitHub Actions, Wrangler and the checker's

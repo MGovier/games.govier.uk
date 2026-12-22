@@ -26,7 +26,7 @@ export function loadDay(store, n) {
  */
 export function saveDay(store, n, game, today) {
   if (loadDay(store, n).status !== 'playing') return;
-  saveGame(store, dayKey(n), { guesses: game.guesses }, { over: game.status !== 'playing', ownDay: dayOf(n), today });
+  saveGame(store, dayKey(n), { guesses: game.guesses }, { over: game.status !== 'playing', ownDay: dayOf(n), today, stateNow: () => dayState(store, n) });
 }
 
 /** How puzzle `n` stands: 'none' (no such puzzle), 'unplayed', 'playing', 'won' or 'lost'. */

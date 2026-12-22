@@ -47,7 +47,7 @@ export function loadDay(store, n) {
  */
 export function saveDay(store, n, game, order, today) {
   if (loadDay(store, n).game.status !== 'playing') return;
-  saveGame(store, dayKey(n), { guesses: game.guesses, order, ...outcome(game) }, { over: game.status !== 'playing', ownDay: dayOf(n), today });
+  saveGame(store, dayKey(n), { guesses: game.guesses, order, ...outcome(game) }, { over: game.status !== 'playing', ownDay: dayOf(n), today, stateNow: () => dayState(store, n) });
 }
 
 const outcome = ({ status, mistakes }) => ({ status, mistakes });
