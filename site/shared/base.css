@@ -104,6 +104,22 @@ button { font: inherit; color: inherit; }
 .toggle-icons { width: 30px; height: 30px; display: grid; }
 .toggle-icons svg { grid-area: 1 / 1; width: 30px; height: 30px; overflow: visible; }
 
+/* Paints nothing itself: the background is clipped to an empty content box.
+   Safari colours the iPhone status bar with the background colour of a fixed
+   element along the top edge, if it's a real element (not ::before), over 10px
+   tall, as wide as the screen and above everything else. theme.js makes Safari
+   look again when the theme changes. */
+.status-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 12px;
+  padding-top: 12px;
+  z-index: 100;
+  pointer-events: none;
+  background-color: var(--sky-top);
+  background-clip: content-box;
+}
+
 /* decorative layers */
 
 .sky, .fx {
