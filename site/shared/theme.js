@@ -71,10 +71,12 @@ export function initThemeToggle(button) {
         // Safari fills the area behind its toolbar with this colour, so hold the
         // old one until the new theme gets down there. The page covers the rest.
         root.style.backgroundColor = getComputedStyle(root).getPropertyValue('--page');
+        root.dataset.switching = '';
         apply();
       });
       transition.finished.then(() => {
         root.style.backgroundColor = '';
+        delete root.dataset.switching;
         colourStatusBar(); // in case Safari lost it
       }, () => {});
       transition.ready.then(() => {
