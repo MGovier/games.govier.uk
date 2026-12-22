@@ -12,6 +12,17 @@ export function currentTheme() {
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
 }
 
+/**
+ * Safari only looks again at the status bar's colour when a fixed element comes
+ * or goes, so swap the strip it reads for a copy.
+ */
+function refreshStatusBar() {
+  const strip = document.querySelector('.status-bar');
+  strip?.replaceWith(strip.cloneNode(true));
+}
+
+document.addEventListener('themechange', refreshStatusBar);
+
 function label(button) {
   button.setAttribute('aria-label', currentTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
 }
@@ -37,7 +48,10 @@ export function initThemeToggle(button) {
     const x = e.clientX || rect.left + rect.width / 2;
     const y = e.clientY || rect.top + rect.height / 2;
     const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    document.startViewTransition(apply).ready.then(() => {
+    const transition = document.startViewTransition(apply);
+    // While it plays, the transition covers the strip and Safari holds the old colour.
+    transition.finished.then(refreshStatusBar, () => {});
+    transition.ready.then(() => {
       document.documentElement.animate(
         { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
         { duration: 700, easing: 'cubic-bezier(.6,0,.3,1)', pseudoElement: '::view-transition-new(root)' },

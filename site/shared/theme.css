@@ -8,6 +8,7 @@ html.light {
   --ink: #2b2b2b;
   --muted: #5d574d;
   --page: #fbf6ea;
+  --sky-top: var(--page);
   --card: #fffdf7;
   --card-alt: #fff5c9;
   --accent: #ff8a65;
@@ -148,21 +149,6 @@ html.dark body::before {
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(var(--sky-top) 0%, #14173d 50%, var(--page) 90%);
-}
-
-/* Paints nothing itself: the background is clipped to an empty content box.
-   Safari colours the iPhone status bar with the background colour of a fixed
-   element along the top edge, if it's a real element (not ::before), over 10px
-   tall, as wide as the screen and above everything else. */
-.dark .status-bar {
-  position: fixed;
-  inset: 0 0 auto;
-  height: 12px;
-  padding-top: 12px;
-  z-index: 100;
-  pointer-events: none;
-  background-color: var(--sky-top);
-  background-clip: content-box;
 }
 
 .dark .doodle { display: none; }
