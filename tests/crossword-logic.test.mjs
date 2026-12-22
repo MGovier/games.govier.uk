@@ -128,6 +128,15 @@ test('a revealed square is right and cannot change', () => {
   assert.deepEqual(reveal(puzzle, g, across(2)).revealed, [2]);
 });
 
+test('revealing a letter moves the cursor on as typing it would', () => {
+  // 2, 3 and 4 are SOB: to the next gap, then on to the next word once it is full.
+  assert.deepEqual(reveal(puzzle, game(), across(2)).cursor, across(3));
+  assert.deepEqual(reveal(puzzle, game(without(4, 6)), across(4)).cursor, across(6));
+  const wrong = game(solved.with(3, 'X'));
+  assert.deepEqual(reveal(puzzle, wrong, across(3)).letters, solved);
+  assert.deepEqual(reveal(puzzle, wrong, across(3)).cursor, across(4));
+});
+
 test('bad saved games are cleaned up', () => {
   for (const bad of [null, {}, { letters: 'x', revealed: 'y' }, { letters: [1, null, '<b>'], revealed: [0, 99, 'a', 2.5] }]) {
     assert.deepEqual(validGame(puzzle, bad), game());

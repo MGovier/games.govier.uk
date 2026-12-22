@@ -174,11 +174,11 @@ async function handle(key) {
       celebrate(document.querySelector('.fx'), theme, board);
       toast(WIN_MESSAGES[game.guesses.length - 1], 2200);
       announce(`Solved in ${game.guesses.length}.`);
-      setTimeout(() => openResults(), motionOK() ? 1700 : 600);
+      setTimeout(showResults, motionOK() ? 1700 : 600);
     } else if (event === 'lost') {
       toast(game.answer.toUpperCase(), 3500);
       announce(`Out of guesses. The word was ${game.answer.toUpperCase()}.`);
-      setTimeout(() => openResults(), 1300);
+      setTimeout(showResults, 1300);
     }
   }
 }
@@ -195,7 +195,9 @@ document.addEventListener('keydown', e => {
 keyboard.addEventListener('click', e => {
   const b = e.target.closest('.key');
   if (!b) return;
-  b.blur();
+  // So that Enter doesn't press it again after a mouse click. `detail` is 0 if
+  // it was pressed from the keyboard, which must keep its place.
+  if (e.detail) b.blur();
   handle(b.dataset.key);
 });
 
@@ -203,6 +205,11 @@ keyboard.addEventListener('click', e => {
 
 function openDialog(d) {
   if (!d.open) d.showModal();
+}
+
+/** The results after a game ends, unless the player has already opened something else. */
+function showResults() {
+  if (!document.querySelector('dialog[open]')) openResults();
 }
 
 for (const d of document.querySelectorAll('dialog')) {
@@ -316,7 +323,7 @@ $('past').hidden = day === today;
 drawAll();
 
 if (game.status !== 'playing') {
-  setTimeout(openResults, 350);
+  setTimeout(showResults, 350);
 } else if (!store.get('five-letters:seen-help', false)) {
   store.set('five-letters:seen-help', true);
   openDialog($('help'));

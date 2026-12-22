@@ -195,7 +195,7 @@ function win() {
   const { size } = game.puzzle;
   squares.forEach((b, c) => play(b, theme, 'win', Math.floor(c / size) + (c % size)));
   celebrate(document.querySelector('.fx'), theme, board);
-  setTimeout(openResults, motionOK() ? 1700 : 600);
+  setTimeout(showResults, motionOK() ? 1700 : 600);
 }
 
 function press(key) {
@@ -236,12 +236,10 @@ function check() {
 
 function revealLetter() {
   if (done() || game.revealed.includes(cursor.cell)) return;
-  const { letters, revealed } = reveal(game.puzzle, game, cursor);
+  const { letters, revealed, cursor: next } = reveal(game.puzzle, game, cursor);
   wrong.delete(cursor.cell);
   game.revealed = revealed;
   announce(`${letters[cursor.cell]} revealed.`);
-  // Typing the letter that is now there moves the cursor on as usual.
-  const { cursor: next } = type(game.puzzle, { ...game, revealed }, cursor, letters[cursor.cell]);
   fill(letters, next);
 }
 
@@ -249,6 +247,11 @@ function revealLetter() {
 
 function openDialog(d) {
   if (!d.open) d.showModal();
+}
+
+/** The results after a game ends, unless the player has already opened something else. */
+function showResults() {
+  if (!document.querySelector('dialog[open]')) openResults();
 }
 
 for (const d of document.querySelectorAll('dialog')) {
@@ -381,9 +384,16 @@ if (!game) {
   $('next-clue').addEventListener('click', () => moveTo(stepEntry(game.puzzle, game.letters, cursor, 1)));
   $('check').addEventListener('click', check);
   $('reveal').addEventListener('click', revealLetter);
+  // A button clicked with the mouse would keep the focus, and with it the Enter
+  // and arrow keys. `detail` is 0 if it was pressed from the keyboard.
+  $('play').addEventListener('click', e => {
+    if (e.detail && !board.contains(e.target)) e.target.closest('button')?.blur();
+  });
 
   // The clues can be read from the start, so the clock runs from then, but
   // only while the page is in view and not behind the first visit's help.
+  // Coming back to the page with the help open leaves it stopped, too.
+  $('help').addEventListener('close', startClock);
   setInterval(drawTime, 250);
   const leave = () => {
     if (!runningSince) return;
@@ -397,10 +407,9 @@ if (!game) {
   window.addEventListener('pagehide', leave);
 
   if (done()) {
-    setTimeout(openResults, 350);
+    setTimeout(showResults, 350);
   } else if (!store.get('mini-crossword:seen-help', false)) {
     store.set('mini-crossword:seen-help', true);
-    $('help').addEventListener('close', startClock, { once: true });
     openDialog($('help'));
   } else {
     startClock();

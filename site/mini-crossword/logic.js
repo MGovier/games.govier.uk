@@ -132,12 +132,11 @@ export function rubOut(puzzle, { letters, revealed }, cursor) {
   return { letters: next, cursor: { ...cursor, cell } };
 }
 
-/** Fill in the right letter at the cursor for good. */
-export function reveal(puzzle, { letters, revealed }, { cell }) {
-  if (revealed.includes(cell)) return { letters, revealed };
-  const next = [...letters];
-  next[cell] = puzzle.solution[cell];
-  return { letters: next, revealed: [...revealed, cell] };
+/** Fill in the right letter at the cursor for good. The cursor moves on as if it had been typed. */
+export function reveal(puzzle, { letters, revealed }, cursor) {
+  const { cell } = cursor;
+  if (revealed.includes(cell)) return { letters, revealed, cursor };
+  return { ...type(puzzle, { letters, revealed }, cursor, puzzle.solution[cell]), revealed: [...revealed, cell] };
 }
 
 /** Saved letters and revealed squares, with anything that can't be right for this puzzle dropped. */
