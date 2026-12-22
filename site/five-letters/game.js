@@ -2,8 +2,9 @@
 // animations and shows the results. The rules live in logic.js.
 
 import {
-  press, keyFromEvent, scoreGuess, keyStates, shareText, WIN_MESSAGES, LENGTH, MAX_GUESSES,
+  keyFromEvent, scoreGuess, keyStates, shareText, WIN_MESSAGES, LENGTH, MAX_GUESSES,
 } from './logic.js';
+import { press } from './press.js';
 import { loadDay, saveDay, loadStats, dayState, dayKey } from './state.js';
 import { createStore } from '../shared/storage.js';
 import {
