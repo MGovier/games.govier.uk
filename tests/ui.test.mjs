@@ -181,6 +181,18 @@ test("the calendar marks the puzzle being shown as this page, not as today's dat
   assert.match(read('shared/calendar.js'), /setAttribute\('aria-current', 'page'\)/);
 });
 
+for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword']) {
+  test(`${game}: the results never open by themselves over another panel`, () => {
+    const js = read(`${game}/game.js`);
+    assert.match(js, /function showResults\(\) \{\n  if \(!document\.querySelector\('dialog\[open\]'\)\) openResults\(\);/);
+    assert.doesNotMatch(js, /setTimeout\((\(\) => )?openResults/);
+  });
+}
+
+test('the homepage catches up with games played in other tabs', () => {
+  assert.match(read('home.js'), /addEventListener\('storage', \(\) => \{ stale = true; refresh\(\); \}\);/);
+});
+
 // ---- One Line ----
 
 test('drawing a line never scrolls the page or selects anything', () => {
@@ -212,6 +224,10 @@ test('Mini Crossword reloads when out of date, without saving over the other tab
   assert.ok(stale > 0);
   assert.ok(stale < js.indexOf('if (day === today) watchForNewDay('));
   assert.match(js, /if \(!stale\) saveDay\(/);
+});
+
+test('Mini Crossword starts the clock whenever its help closes', () => {
+  assert.match(read('mini-crossword/game.js'), /\$\('help'\)\.addEventListener\('close', startClock\);/);
 });
 
 test('Mini Crossword squares and keys cannot be selected or long-pressed on iOS', () => {

@@ -42,6 +42,6 @@ export function initThemeToggle(button) {
         { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
         { duration: 700, easing: 'cubic-bezier(.6,0,.3,1)', pseudoElement: '::view-transition-new(root)' },
       );
-    });
+    }, () => {}); // the browser skipped it; the theme still changes
   });
 }

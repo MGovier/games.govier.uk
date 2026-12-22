@@ -157,7 +157,7 @@ function win() {
   describe();
   announce(`Solved in ${clock(game.ms)}.`);
   celebrate(document.querySelector('.fx'), currentTheme(), board);
-  setTimeout(openResults, motionOK() ? 1700 : 600);
+  setTimeout(showResults, motionOK() ? 1700 : 600);
 }
 
 /** The square at a point on the page, or null outside the board or near a square's edge. */
@@ -206,8 +206,11 @@ for (const type of ['pointerup', 'pointercancel']) {
   });
 }
 
-board.addEventListener('keydown', e => {
-  if (drag || e.altKey) return;
+document.addEventListener('keydown', e => {
+  if (!game || isDone(game.path) || drag || e.altKey || document.querySelector('dialog[open]')) return;
+  // Elsewhere on the page the arrow keys scroll.
+  const focus = document.activeElement;
+  if (focus !== document.body && focus !== board && !$('controls').contains(focus)) return;
   if (e.ctrlKey || e.metaKey) {
     if (e.key === 'z') { e.preventDefault(); undo(); }
     return;
@@ -262,6 +265,11 @@ $('hint').addEventListener('click', () => {
 
 function openDialog(d) {
   if (!d.open) d.showModal();
+}
+
+/** The results after a game ends, unless the player has already opened something else. */
+function showResults() {
+  if (!document.querySelector('dialog[open]')) openResults();
 }
 
 for (const d of document.querySelectorAll('dialog')) {
@@ -389,7 +397,7 @@ if (!game) {
   window.addEventListener('pagehide', leave);
 
   if (isDone(game.path)) {
-    setTimeout(openResults, 350);
+    setTimeout(showResults, 350);
   } else if (!store.get('one-line:seen-help', false)) {
     store.set('one-line:seen-help', true);
     openDialog($('help'));

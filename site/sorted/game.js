@@ -227,7 +227,7 @@ async function onSubmit() {
     toast(WIN_MESSAGES[game.mistakes], 2200);
     announce(`Sorted with ${game.mistakes} ${game.mistakes === 1 ? 'mistake' : 'mistakes'}.`);
     drawAll();
-    setTimeout(openResults, motionOK() ? 1700 : 600);
+    setTimeout(showResults, motionOK() ? 1700 : 600);
   } else if (event === 'lost') {
     selection = [];
     for (const b of grid.children) b.setAttribute('aria-pressed', 'false');
@@ -235,7 +235,7 @@ async function onSubmit() {
     announce('Out of lives. Here are the groups.');
     await revealRest();
     drawAll();
-    setTimeout(openResults, 900);
+    setTimeout(showResults, 900);
   }
   busy = false;
   if (game.status === 'playing') drawGrid();
@@ -266,9 +266,12 @@ $('submit').addEventListener('click', onSubmit);
 
 $('deselect').addEventListener('click', () => {
   if (busy) return;
+  // Deselect is disabled once nothing is selected, which drops its focus.
+  const hadFocus = document.activeElement === $('deselect');
   selection = [];
   drawGrid();
   drawControls();
+  if (hadFocus) grid.firstElementChild?.focus();
 });
 
 $('shuffle').addEventListener('click', () => {
@@ -286,6 +289,11 @@ $('shuffle').addEventListener('click', () => {
 
 function openDialog(d) {
   if (!d.open) d.showModal();
+}
+
+/** The results after a game ends, unless the player has already opened something else. */
+function showResults() {
+  if (!document.querySelector('dialog[open]')) openResults();
 }
 
 for (const d of document.querySelectorAll('dialog')) {
@@ -421,7 +429,7 @@ if (!game) {
 } else {
   drawAll();
   if (game.status !== 'playing') {
-    setTimeout(openResults, 350);
+    setTimeout(showResults, 350);
   } else if (!store.get('sorted:seen-help', false)) {
     store.set('sorted:seen-help', true);
     openDialog($('help'));
