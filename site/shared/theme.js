@@ -25,7 +25,12 @@ function colourStatusBar(theme) {
   strip.replaceWith(copy);
 }
 
-document.addEventListener('themechange', () => colourStatusBar(currentTheme()));
+// Leave a strip that already has the colour: swapping it while a transition
+// plays makes Safari drop to the page's background colour, too dark for the sky.
+document.addEventListener('themechange', () => {
+  const theme = currentTheme();
+  if (document.querySelector('.status-bar')?.dataset.theme !== theme) colourStatusBar(theme);
+});
 
 function label(button) {
   button.setAttribute('aria-label', currentTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
