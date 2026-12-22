@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import worker, { GAMES, deviceOf } from '../worker/count.js';
+import worker from '../worker/index.js';
+import { GAMES, deviceOf } from '../worker/count.js';
 import { GAMES as SITE_GAMES } from '../site/games.js';
 import { createStore } from '../site/shared/storage.js';
 import { saveGame } from '../site/shared/game-stats.js';
@@ -38,7 +39,7 @@ function setUp({ allowed = true } = {}) {
 }
 
 test('the Worker counts every game on the site', () => {
-  assert.deepEqual([...GAMES].sort(), SITE_GAMES.map(g => g.path.replaceAll('/', '')).sort());
+  assert.deepEqual(GAMES, Object.fromEntries(SITE_GAMES.map(g => [g.path.replaceAll('/', ''), g.name])));
 });
 
 test('counts add up by day, game, event, device and country, and nothing else is kept', async () => {

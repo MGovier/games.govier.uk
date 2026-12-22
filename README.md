@@ -11,7 +11,8 @@ keeps nothing about who played.
 
 The site is hand-written HTML, CSS and JavaScript modules served as static
 files by Cloudflare Workers. There is no build step, and the only server-side
-code is `worker/count.js`, which keeps those daily totals.
+code is in `worker/`, which keeps those daily totals and shows them on a
+page nothing links to.
 
 ## Quick start
 
@@ -46,7 +47,7 @@ Run `make test` and `make check` before opening a pull request.
 | `tools/crosswords/` | `make crossword-grids`, which fills grids around a theme, and its word list |
 | `tools/one-line/` | `make one-line`, which generates, checks and grades One Line's puzzles |
 | `site/_headers` | Security headers, including the Content Security Policy |
-| `worker/` | `count.js`, which adds to the daily totals, and the table they are kept in |
+| `worker/` | `count.js`, which adds to the daily totals, `stats.js`, the page that shows them, and the table they are kept in |
 | `tests/` | Tests for the logic modules, run with Node's built-in test runner |
 | `tools/wordlists/` | The word-list generator, its exclusion list and the SCOWL licence |
 | `tools/answers-guard.mjs` | Stops a change to answers that have already been played |

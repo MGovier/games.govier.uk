@@ -167,7 +167,24 @@ database. Nothing else is stored. To set it up, before merging it:
 4. If the deployment then fails with a permissions error for D1, add D1 to the
    deploy token, for this account only.
 
-To read the totals, run a query in the same Console. For each day and game:
+### The stats page
+
+<https://games.govier.uk/stats> shows the totals for the last 7, 30 or 90 days.
+Nothing links to it and search engines are told to leave it out, but it has no
+password and this repository is public, so anyone could find it. It must only
+ever show totals.
+
+Each view is kept for 10 minutes, so the numbers can be that old. That stops
+anyone using up the database's daily allowance, which counting shares, by
+loading the page over and over.
+
+`make serve` serves only the static files. To try the page on your own computer,
+run `deploy/node_modules/.bin/wrangler dev`.
+
+### Other questions
+
+To ask anything else, run a query in the database's Console. For each day and
+game:
 
 ```sql
 SELECT day, game,

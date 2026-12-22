@@ -3,13 +3,19 @@
 //
 // Only totals are kept. The IP address is used to limit how fast one address
 // can add to them, and the user agent to tell phones from computers; neither is
-// stored or logged. Everything outside /count/ is served as a static file
-// without running this.
+// stored or logged.
 
 import { ukDate } from '../site/shared/day.js';
 
-// The games' folders. tests/count.test.mjs checks them against site/games.js.
-export const GAMES = ['five-letters', 'sorted', 'one-line', 'mini-crossword', 'ten-stories'];
+// Each game's folder and name. tests/count.test.mjs checks them against
+// site/games.js, which would bring every puzzle with it if it were imported.
+export const GAMES = {
+  'five-letters': 'Five Letters',
+  sorted: 'Sorted',
+  'one-line': 'One Line',
+  'mini-crossword': 'Mini Crossword',
+  'ten-stories': 'Ten Stories',
+};
 const EVENTS = ['started', 'completed'];
 
 const ADD = `INSERT INTO tally (day, game, event, device, country, total) VALUES (?, ?, ?, ?, ?, 1)
@@ -22,21 +28,20 @@ export const deviceOf = userAgent => (/Mobi|Android|iPhone|iPad/i.test(userAgent
 
 const isBot = userAgent => !userAgent || /bot\b|crawl|spider|headless/i.test(userAgent);
 
-export default {
-  async fetch(request, env) {
-    const { pathname, origin } = new URL(request.url);
-    const [, root, game, event, ...rest] = pathname.split('/');
-    if (root !== 'count' || rest.length || !GAMES.includes(game) || !EVENTS.includes(event)) return reply(404);
-    if (request.method !== 'POST') return reply(405);
-    if (request.headers.get('Origin') !== origin) return reply(403);
+/** The reply to a request for anything under /count/. */
+export async function count(request, env) {
+  const { pathname, origin } = new URL(request.url);
+  const [, root, game, event, ...rest] = pathname.split('/');
+  if (root !== 'count' || rest.length || !Object.hasOwn(GAMES, game) || !EVENTS.includes(event)) return reply(404);
+  if (request.method !== 'POST') return reply(405);
+  if (request.headers.get('Origin') !== origin) return reply(403);
 
-    const userAgent = request.headers.get('User-Agent') ?? '';
-    if (isBot(userAgent)) return reply(204);
-    const { success } = await env.LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? '' });
-    if (!success) return reply(429);
+  const userAgent = request.headers.get('User-Agent') ?? '';
+  if (isBot(userAgent)) return reply(204);
+  const { success } = await env.LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? '' });
+  if (!success) return reply(429);
 
-    const country = /^[A-Z]{2}$/.test(request.cf?.country) ? request.cf.country : 'XX';
-    await env.DB.prepare(ADD).bind(ukDate(new Date()), game, event, deviceOf(userAgent), country).run();
-    return reply(204);
-  },
-};
+  const country = /^[A-Z]{2}$/.test(request.cf?.country) ? request.cf.country : 'XX';
+  await env.DB.prepare(ADD).bind(ukDate(new Date()), game, event, deviceOf(userAgent), country).run();
+  return reply(204);
+}
