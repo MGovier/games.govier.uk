@@ -113,7 +113,8 @@ button { font: inherit; color: inherit; }
   overflow: hidden;
 }
 
-.sky { z-index: 0; }
+/* A constant height, so the stars stay put when a phone's toolbar shows or hides. */
+.sky { z-index: 0; bottom: auto; height: 100vh; height: 100lvh; }
 .fx { z-index: 50; }
 .fx span { position: absolute; display: block; }
 

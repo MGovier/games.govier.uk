@@ -132,8 +132,20 @@ html.light body {
 
 /* Safari fills the areas behind its toolbar and the status bar with the plain
    background colour, so it has to match the bottom of the gradient. */
-html.dark body {
-  background: var(--page) radial-gradient(120% 90% at 50% 0%, #2a2f6e 0%, #14173d 55%, #0a0c24 100%) fixed;
+html.dark body { background: var(--page); }
+
+/* The gradient has its own layer because iPhones don't hold a fixed background
+   still. The layer is as tall as the screen with the toolbar hidden, so it
+   doesn't resize when scrolling shows or hides the toolbar. */
+html.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 0%, #2a2f6e 0%, #14173d 55%, #0a0c24 100%);
 }
 
 .dark .doodle { display: none; }
