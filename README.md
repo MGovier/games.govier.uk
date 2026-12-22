@@ -4,7 +4,7 @@ The source of [Daily Puzzles](https://games.govier.uk): small brain games
 with a new puzzle every day: Five Letters, a five-letter word game,
 Sorted, where you sort sixteen tiles into four hidden groups, One Line,
 where you fill a grid with a single line, and Mini Crossword, a six-by-six
-crossword. A calendar in each game shows the days you've finished and opens any you missed. Progress is
+crossword, and Ten Stories, a quick quiz on the news. A calendar in each game shows the days you've finished and opens any you missed. Progress is
 saved only in the visitor's browser.
 
 The site is hand-written HTML, CSS and JavaScript modules served as static
@@ -37,6 +37,8 @@ Run `make test` and `make check` before opening a pull request.
 | `site/sorted/` | The grouping game: `schedule.js`, `puzzles/` (hand-written, a file for each month), `logic.js`, `state.js`, `game.js` |
 | `site/one-line/` | The path game: `puzzles.js` (the generated schedule), `logic.js`, `state.js`, `game.js` |
 | `site/mini-crossword/` | The crossword: `schedule.js`, `puzzles/` (hand-written, a file for each month), `logic.js`, `state.js`, `game.js` |
+| `site/ten-stories/` | The news quiz: `quizzes.js`, `quizzes/` (a JSON file for each day), `logic.js`, `state.js`, `game.js` |
+| `tools/quizzes/` | Checks Ten Stories' quizzes, and that a change to one changes nothing else |
 | `tools/puzzles/` | `make puzzles` and `make crosswords`, which print Sorted puzzles and crosswords for review |
 | `tools/crosswords/` | `make crossword-grids`, which fills grids around a theme, and its word list |
 | `tools/one-line/` | `make one-line`, which generates, checks and grades One Line's puzzles |
@@ -101,6 +103,8 @@ runs it again, then the `deploy` job uploads that exact `site/` to Cloudflare.
   [Sorted puzzles](docs/setup.md#sorted-puzzles),
   [One Line puzzles](docs/setup.md#one-line-puzzles) and
   [crosswords](docs/setup.md#crosswords).
+- **A quiz changes on its own.** A pull request that adds or corrects a Ten
+  Stories quiz may change nothing else. See [the news quiz](docs/setup.md#the-news-quiz).
 - **Assume everything is public.** This repository is public, including every
   pushed branch and the upcoming answers.
 

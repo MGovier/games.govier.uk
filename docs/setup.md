@@ -138,6 +138,22 @@ batch before then.
 The rules for [Sorted puzzles](#sorted-puzzles) apply here too: the list is
 append-only, clues included, and `CROSSWORD_LAUNCH` never changes.
 
+## The news quiz
+
+Ten Stories has a quiz for each day in `site/ten-stories/quizzes/`, written the
+night before from the news. [Writing a news quiz](quiz-guide.md) says how.
+Quiz *n* is counted from `TEN_STORIES_LAUNCH` (2026-12-22) in
+`site/ten-stories/quizzes.js`, which never changes.
+
+- **They are JSON**, so a quiz can only add words to the site, never code.
+- **A quiz changes on its own.** `tools/quizzes/check.mjs` fails a pull request
+  that changes a quiz and anything else. A new quiz must be for today or
+  tomorrow, UK time.
+- **A missed night is fine.** The page offers the latest quiz instead, and
+  streaks pass over the day. Don't fill the gap in later.
+- **A mistake can be corrected**, even in a quiz that has been played: saved
+  games keep the score they were given. A quiz can't be removed.
+
 ## Updates
 
 Dependabot proposes updates to the GitHub Actions, Wrangler and the checker's
@@ -156,5 +172,6 @@ HTML parser. Every month or two, check these by hand too:
   one and update the `production` secret. Check the Worker deployments of both
   games-govier-uk and govier-uk for any you do not recognise, because the token
   could change either.
-- **A wrong answer was published:** leave it. Changing a played puzzle breaks
+- **A wrong answer was published:** correct it if it's in the news quiz.
+  Otherwise leave it. Changing a played puzzle breaks
   everyone's saved games for that day.

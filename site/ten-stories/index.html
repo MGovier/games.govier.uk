@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ten Stories · Daily Puzzles</title>
+  <meta name="description" content="Ten quick questions on the news, from big headlines to silly stories. A new quiz every day.">
+  <meta property="og:title" content="Ten Stories">
+  <meta property="og:description" content="Ten quick questions on the news, from big headlines to silly stories. A new quiz every day.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://games.govier.uk/ten-stories/">
+  <meta property="og:image" content="https://games.govier.uk/og.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/shared/theme-init.js"></script>
+  <link rel="preload" href="/shared/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/shared/calendar.css">
+  <link rel="stylesheet" href="/ten-stories/game.css">
+  <!-- Everything the script imports; tests/preload.test.mjs checks the list. -->
+  <link rel="modulepreload" href="/ten-stories/logic.js">
+  <link rel="modulepreload" href="/ten-stories/quizzes.js">
+  <link rel="modulepreload" href="/ten-stories/state.js">
+  <link rel="modulepreload" href="/shared/storage.js">
+  <link rel="modulepreload" href="/shared/day.js">
+  <link rel="modulepreload" href="/shared/changes.js">
+  <link rel="modulepreload" href="/shared/new-day.js">
+  <link rel="modulepreload" href="/shared/calendar.js">
+  <link rel="modulepreload" href="/shared/theme.js">
+  <link rel="modulepreload" href="/shared/effects.js">
+  <link rel="modulepreload" href="/shared/game-stats.js">
+  <link rel="modulepreload" href="/shared/streak.js">
+  <script type="module" src="/ten-stories/game.js"></script>
+</head>
+<body class="game-page">
+  <div class="sky" aria-hidden="true"></div>
+  <main class="page game loading">
+    <div class="topbar">
+      <a class="back" href="/">← Daily Puzzles</a>
+      <div class="actions">
+        <button class="icon-button" id="help-open" type="button" aria-label="How to play">?</button>
+        <button class="icon-button" id="stats-open" type="button" aria-label="Statistics">
+          <svg class="stats-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20V15"/></svg>
+        </button>
+        <button class="icon-button" id="calendar-open" type="button" aria-label="Calendar">
+          <svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8.5 3v5M15.5 3v5"/></svg>
+        </button>
+        <button class="icon-button toggle" type="button" aria-label="Switch theme">
+          <span class="toggle-icons" aria-hidden="true">
+            <svg class="icon-moon" viewBox="0 0 32 32"><path d="M21 4a12 12 0 1 0 7 17A10 10 0 0 1 21 4z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><line x1="16" y1="25.5" x2="16" y2="29.5"/><line x1="2.5" y1="16" x2="6.5" y2="16"/><line x1="25.5" y1="16" x2="29.5" y2="16"/><line x1="6.5" y1="6.5" x2="9.3" y2="9.3"/><line x1="22.7" y1="22.7" x2="25.5" y2="25.5"/><line x1="6.5" y1="25.5" x2="9.3" y2="22.7"/><line x1="22.7" y1="9.3" x2="25.5" y2="6.5"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <header class="game-head">
+      <h1><span class="title-squiggle">Ten Stories</span></h1>
+      <p class="meta" id="meta"></p>
+    </header>
+    <p class="past" id="past" hidden>This is an earlier quiz. <a id="today-link" href="/ten-stories/">Play today&rsquo;s</a></p>
+
+    <div class="start" id="start" hidden>
+      <p class="lead" id="lead">Ten questions on the news, from big headlines to silly stories.</p>
+      <label class="extra"><input type="checkbox" id="extra"> <span>Extra time <span class="small">(30 seconds a question, not 15)</span></span></label>
+      <button class="button" id="begin" type="button">Start</button>
+    </div>
+
+    <div class="play" id="play" hidden>
+      <div class="status">
+        <span id="progress"></span>
+        <span class="time" role="timer" aria-label="Seconds left" id="time">15</span>
+      </div>
+      <div class="fuse" aria-hidden="true"><i id="fuse"></i></div>
+      <h2 class="question" id="question" tabindex="-1"></h2>
+      <div class="options" id="options" role="group" aria-labelledby="question"></div>
+      <div class="after" id="after" hidden>
+        <p><strong id="outcome"></strong> <span id="fact"></span></p>
+        <button class="button" id="next-question" type="button">Next question</button>
+      </div>
+    </div>
+
+    <section class="review" id="review" aria-labelledby="review-title" hidden>
+      <h2 id="review-title"></h2>
+      <ol id="stories"></ol>
+    </section>
+
+    <div class="no-puzzle" id="no-puzzle" hidden>
+      <h2 id="no-puzzle-title">No new quiz today</h2>
+      <p id="no-puzzle-text">Check back tomorrow.</p>
+      <a class="button" id="latest" hidden>Play the latest one</a>
+      <button class="button" id="retry" type="button" hidden>Try again</button>
+      <a class="button quiet" href="/">Back to Daily Puzzles</a>
+    </div>
+    <noscript><p>Ten Stories needs JavaScript to run.</p></noscript>
+  </main>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <p class="visually-hidden" id="announce" aria-live="polite"></p>
+  <div class="fx" aria-hidden="true"></div>
+
+  <dialog class="panel" id="help" aria-labelledby="help-title">
+    <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
+    <h2 id="help-title">How to play</h2>
+    <p>Answer ten questions about recent news: a few big headlines, and plenty of stories you may have missed.</p>
+    <p>You have 15 seconds for each. The clock starts when you see the question and keeps going if you leave or reload the page. It stops between questions, so take a break there.</p>
+    <p>Want longer? Tick <strong>Extra time</strong> before you start for 30 seconds a question.</p>
+    <p>At the end, you can read more about each story.</p>
+    <p class="small">There&rsquo;s a new quiz every day at midnight, UK time. Missed a day? Open the calendar to play it. Your progress is saved in this browser only.</p>
+    <p class="small">The questions are written by AI from the news stories they link to. If one looks wrong, trust the story.</p>
+    <button class="button" type="button" data-close autofocus>Got it</button>
+  </dialog>
+
+  <dialog class="panel" id="results" aria-labelledby="results-title">
+    <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
+    <h2 id="results-title">Statistics</h2>
+    <dl class="stats">
+      <div><dt>Played</dt><dd id="stat-played">0</dd></div>
+      <div><dt>Average</dt><dd id="stat-average">–</dd></div>
+      <div><dt>Streak</dt><dd id="stat-current">0</dd></div>
+      <div><dt>Best</dt><dd id="stat-best">0</dd></div>
+    </dl>
+    <h3>Scores</h3>
+    <ol class="dist" id="dist"></ol>
+    <div class="results-foot" id="results-foot" hidden>
+      <p class="next" id="next">Next quiz in <strong id="countdown">--:--:--</strong></p>
+      <button class="button" id="copy" type="button">Copy result</button>
+      <button class="button quiet" id="results-calendar" type="button" hidden>Open calendar</button>
+      <p class="copied" id="copied" role="status"></p>
+      <div class="copy-fallback" id="copy-fallback" hidden>
+        <label for="copy-text">Copy this text</label>
+        <textarea id="copy-text" rows="4" readonly></textarea>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="panel" id="calendar" aria-labelledby="calendar-heading">
+    <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
+    <h2 id="calendar-heading">Calendar</h2>
+  </dialog>
+</body>
+</html>

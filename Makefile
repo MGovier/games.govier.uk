@@ -1,4 +1,4 @@
-.PHONY: node test check serve words guard guard-sorted guard-sorted-first guard-one-line guard-one-line-first guard-crossword guard-crossword-first puzzles crosswords crossword-grids one-line
+.PHONY: node test check serve words guard guard-sorted guard-sorted-first guard-one-line guard-one-line-first guard-crossword guard-crossword-first guard-ten-stories puzzles crosswords crossword-grids one-line
 
 node:
 	tools/install-node.sh
@@ -36,6 +36,9 @@ guard-crossword:
 
 guard-crossword-first:
 	.bin/node tools/answers-guard.mjs --crossword-first site/mini-crossword
+
+guard-ten-stories:
+	.bin/node tools/quizzes/check.mjs "$(OLD_SITE)/ten-stories" site/ten-stories "$(CHANGES)"
 
 puzzles:
 	.bin/node tools/puzzles/review.mjs $(FROM) $(TO)
