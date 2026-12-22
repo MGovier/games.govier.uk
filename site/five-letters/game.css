@@ -1,8 +1,9 @@
 /* Five Letters: board, keyboard and dialogs. Sized to fit a small phone
-   without scrolling. */
+   without scrolling. On anything shorter the tiles stop shrinking at 36px, so
+   the letters stay readable, and the page scrolls instead. */
 
 .game {
-  --tile: min(62px, calc((100vw - 64px) / 5), calc((100dvh - 330px) / 6.4));
+  --tile: min(62px, calc((100vw - 64px) / 5), max(36px, calc((100dvh - 330px) / 6.4)));
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -27,7 +28,7 @@
 }
 
 /* Room for the "earlier puzzle" line on short screens. */
-.past:not([hidden]) ~ .board { --tile: min(62px, calc((100vw - 64px) / 5), calc((100dvh - 368px) / 6.4)); }
+.past:not([hidden]) ~ .board { --tile: min(62px, calc((100vw - 64px) / 5), max(36px, calc((100dvh - 368px) / 6.4))); }
 
 .row { display: grid; grid-template-columns: repeat(5, var(--tile)); gap: 7px; }
 
