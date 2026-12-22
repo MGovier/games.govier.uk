@@ -1,0 +1,155 @@
+{
+  "previous": "2026-12-22",
+  "questions": [
+    {
+      "kind": "light",
+      "question": "Jude Bellingham was given the freedom of Dudley. Who joined him for a drive in a vintage car?",
+      "answer": "His nan",
+      "wrong": [
+        "Harry Kane",
+        "Sir Lenny Henry",
+        "Father Christmas"
+      ],
+      "fact": "Pupils from his old primary school were there too. They chanted his name, then sang Hey Jude.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/ck0jjwgley8do"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "Andy Burnham said giving a primary school child a smartphone is like buying them what?",
+      "answer": "A pack of cigarettes",
+      "wrong": [
+        "A sports car",
+        "A pet crocodile",
+        "A chainsaw"
+      ],
+      "fact": "He told the Parenting Hell podcast that he plans “strong guidance”, not a ban. It will only apply in England.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/crkgg98k2j7eo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Seal pups keep wandering inland in Norfolk. Where does a rescuer say they’ve been queuing up?",
+      "answer": "The village post office",
+      "wrong": [
+        "The chip shop",
+        "The bus stop",
+        "The swimming pool"
+      ],
+      "fact": "They’ve also turned up on driveways, and even for tap dancing lessons at the village hall.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cm4gg52d28k4o"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "What did SpaceX manage for the first time on its latest Starship flight?",
+      "answer": "Catching both parts of the rocket",
+      "wrong": [
+        "Landing on the Moon",
+        "Flying around Mars",
+        "Docking with the space station"
+      ],
+      "fact": "It caught the booster minutes after lift-off on Monday, and the upper stage on Tuesday.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "The first trailer for the live-action Legend of Zelda film is out. Who’s the villain?",
+      "answer": "Ganondorf",
+      "wrong": [
+        "Bowser",
+        "Doctor Eggman",
+        "Donkey Kong"
+      ],
+      "fact": "It was filmed in New Zealand, and fans said the footage looked like The Lord of the Rings.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cx5yy8ep0plpo"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "The EU and UK have agreed to put off tariffs on each other’s exports of what?",
+      "answer": "Electric vehicles",
+      "wrong": [
+        "Cheese and butter",
+        "Smoked fish",
+        "Board games"
+      ],
+      "fact": "A 10% tariff was due to start on 1 January. It’s the second time it’s been put off.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/business/2026/dec/21/eu-uk-suspend-tariffs-ev-exports-car-industry-brexit"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "A Warwickshire farmer is keeping up the Christmas tradition of “nobbing”. What is it?",
+      "answer": "Cutting sprouts off stalks by hand",
+      "wrong": [
+        "Carving turnips into lanterns",
+        "Polishing parsnips for market",
+        "Singing carols to the carrots"
+      ],
+      "fact": "He’s picked sprouts for 65 Christmases. A linguist says it’s called nobbing because they look like doorknobs.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cmvggl5lpewko"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "Naga Munchetty has left BBC Breakfast after 17 years. Who’s been named as a new presenter?",
+      "answer": "Tina Daheley",
+      "wrong": [
+        "Clara Amfo",
+        "Stacey Dooley",
+        "Alison Hammond"
+      ],
+      "fact": "Leaving Radio 2’s breakfast show earlier this year had ended her 18-year run of early mornings.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cmy88x125nz7o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Bond game 007 First Light is getting a sequel. Which other series is its studio known for?",
+      "answer": "Hitman",
+      "wrong": [
+        "The Sims",
+        "Football Manager",
+        "Mario Kart"
+      ],
+      "fact": "First Light has sold five million copies since May. It took roughly seven years to make.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cxlyllyzmj93o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Regent Street’s Christmas lights began in 1954. What prompted them?",
+      "answer": "A newspaper called London drab",
+      "wrong": [
+        "A shop ordered too many bulbs",
+        "Santa complained about parking",
+        "A power station had a sale"
+      ],
+      "fact": "It had no display for most of the 1970s, because there wasn’t the money.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cmzx9907n96vo"
+      }
+    }
+  ]
+}
