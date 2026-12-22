@@ -76,6 +76,12 @@ html.light body {
   background-image: radial-gradient(#e3d9c4 1.1px, transparent 1.2px);
   background-size: 18px 18px;
 }
+/* While theme.js holds the old theme's colour on <html>, paint the page as an
+   image. Safari would see a background colour here in place of the held one. */
+html.light[data-switching] body {
+  background-color: transparent;
+  background-image: radial-gradient(#e3d9c4 1.1px, transparent 1.2px), linear-gradient(var(--page), var(--page));
+}
 
 .light .sky { display: none; }
 
