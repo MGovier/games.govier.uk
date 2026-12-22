@@ -50,6 +50,8 @@
   border-radius: 6px;
 }
 .six .board { --size: 6; --least: 32px; }
+/* An ink outline around the grid, with softer pencil lines inside it. */
+.light .board { padding: 0; border: 2px solid var(--ink); background: #958b79; }
 .dark .board { background: rgba(255, 255, 255, 0.28); }
 
 .cell {
@@ -69,8 +71,8 @@
   -webkit-touch-callout: none;
 }
 .dark .cell { background: #20244f; }
-/* Softer than the lines, so blocks side by side are not one heavy slab. */
-.black { border-radius: 2px; background: var(--absent); }
+/* Paler than the lines, so blocks side by side are not one heavy slab. */
+.black { border-radius: 2px; background: #ddd4c1; }
 .dark .black { background: #070819; }
 
 .letter { font-size: calc(var(--cell) * 0.54); line-height: 1; padding-top: calc(var(--cell) * 0.14); }
@@ -100,7 +102,11 @@
 }
 
 .over .cell { background: var(--correct); color: var(--on-correct); }
-.over .in-word { box-shadow: inset 0 0 0 3px var(--on-correct); }
+.dark .over .in-word { box-shadow: inset 0 0 0 3px var(--on-correct); }
+/* A whole grid of --correct is heavy on paper, so light has a paler green, and
+   a deeper one for the chosen word. */
+.light .over .cell { background: #c3e5b4; }
+.light .over .in-word { background: #8fcb7e; }
 
 /* ---- clues ---- */
 
