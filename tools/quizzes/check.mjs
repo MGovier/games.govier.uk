@@ -19,6 +19,7 @@ import { QUESTIONS } from '../../site/ten-stories/logic.js';
 export const HOSTS = [
   'bbc.co.uk', 'bbc.com', 'theguardian.com', 'news.sky.com', 'itv.com', 'channel4.com', 'reuters.com', 'apnews.com',
   'independent.co.uk', 'standard.co.uk', 'metoffice.gov.uk', 'gov.uk', 'nasa.gov', 'esa.int', 'nhm.ac.uk', 'guinnessworldrecords.com',
+  'eurogamer.net',
 ];
 export const LIMITS = { question: 130, option: 40, fact: 190 };
 const HEADLINES = [2, 5]; // the fewest and most questions on the day's major news
