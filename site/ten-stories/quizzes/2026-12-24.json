@@ -18,17 +18,17 @@
     },
     {
       "kind": "headline",
-      "question": "The US Congress has voted to tighten limits on overseas sales of what?",
-      "answer": "Advanced AI chips",
+      "question": "The King’s Christmas message features a choir of farmers and farm workers. Who formed it?",
+      "answer": "Jeremy Clarkson",
       "wrong": [
-        "Weight-loss drugs",
-        "Electric car batteries",
-        "Satellite launchers"
+        "Gareth Malone",
+        "Gary Barlow",
+        "Alan Titchmarsh"
       ],
-      "fact": "The House of Representatives voted 331-0. The bill would also make companies track their chips, to stop smuggling.",
+      "fact": "The choir won Britain’s Got Talent this year. The King filmed his message at Highgrove, in front of a bust of Marcus Aurelius.",
       "source": {
         "name": "BBC News",
-        "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o"
+        "url": "https://www.bbc.co.uk/news/articles/c3x22ller1dno"
       }
     },
     {
@@ -47,6 +47,21 @@
       }
     },
     {
+      "kind": "light",
+      "question": "Why did vets give a monkey from Edinburgh Zoo a bright pink manicure?",
+      "answer": "To stop her picking at her stitches",
+      "wrong": [
+        "To match the zoo’s flamingos",
+        "To impress a male monkey",
+        "To hide the evidence of a jam theft"
+      ],
+      "fact": "Kibanzi had broken her arm, and is now fully recovered. Her surgeon said: “I never imagined I would be painting a monkey’s toenails.”",
+      "source": {
+        "name": "BBC Newsround",
+        "url": "https://www.bbc.co.uk/newsround/articles/cm200r3vye9yo"
+      }
+    },
+    {
       "kind": "headline",
       "question": "What must large vet practices in the UK now publish, under new rules?",
       "answer": "Prices for common treatments",
@@ -55,25 +70,10 @@
         "Customer complaint figures",
         "Salaries of senior vets"
       ],
-      "fact": "The rules cover vet businesses with 15 practices or more. Smaller firms have until March to make the same changes.",
+      "fact": "The watchdog had found that vet prices were rising at nearly twice the rate of inflation. About 60% of UK households own a pet.",
       "source": {
         "name": "BBC News",
         "url": "https://www.bbc.co.uk/news/articles/c6p33w0xkvw1o"
-      }
-    },
-    {
-      "kind": "light",
-      "question": "Which Christmas plant has set a world record for the largest genome ever fully sequenced?",
-      "answer": "Mistletoe",
-      "wrong": [
-        "Holly",
-        "Ivy",
-        "Poinsettia"
-      ],
-      "fact": "It has 94 billion “letters” of DNA, about 30 times as many as a human. Much of it is “junk DNA”, with no known function.",
-      "source": {
-        "name": "BBC News",
-        "url": "https://www.bbc.co.uk/news/articles/c8r4gyq79eygo"
       }
     },
     {
@@ -93,17 +93,17 @@
     },
     {
       "kind": "headline",
-      "question": "Which US city has been awarded a new NBA basketball team, the league’s 31st?",
-      "answer": "Las Vegas",
+      "question": "Many cinemas weren’t given the Avengers: Doomsday post-credits scene. What did one in New York do?",
+      "answer": "Made its own version by hand",
       "wrong": [
-        "Nashville",
-        "Pittsburgh",
-        "San Diego"
+        "Gave everyone their money back",
+        "Read the script out loud",
+        "Showed an older film’s scene"
       ],
-      "fact": "The team is due to start playing in the 2029-30 season. The city already has NHL, NFL and WNBA teams.",
+      "fact": "Disney has now let every cinema show the real one. One fan wrote: “Great. Now everyone can be disappointed with it!”",
       "source": {
-        "name": "The Guardian",
-        "url": "https://www.theguardian.com/sport/2026/dec/23/las-vegas-expansion-team-to-join-nba-2029-30-season-basketball"
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cwy7780gjj2do"
       }
     },
     {
@@ -115,7 +115,7 @@
         "A bake sale",
         "A school reunion"
       ],
-      "fact": "They also wrote songs and poems. They trained another AI model on their poetry, and called it their “daughter”.",
+      "fact": "The lead agent put off its real work until after the wedding. They also trained an AI on their own poems, and called it their “daughter”.",
       "source": {
         "name": "BBC News",
         "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o"
