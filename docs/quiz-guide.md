@@ -45,11 +45,22 @@ start:
 
 - `https://feeds.bbci.co.uk/news/rss.xml`, and the same address with
   `/news/science_and_environment/`, `/news/entertainment_and_arts/`,
-  `/news/england/`, `/newsround/` or `/sport/` in place of `/news/`
-- `https://www.theguardian.com/uk-news/rss` and
-  `https://www.theguardian.com/world/animals/rss`
+  `/news/technology/`, `/news/england/`, `/newsround/` or `/sport/` in place of
+  `/news/`
+- `https://www.theguardian.com/uk-news/rss`, and the same address with
+  `/world/animals/`, `/games/`, `/culture/` or `/science/` in place of
+  `/uk-news/`
 - `https://feeds.skynews.com/feeds/rss/home.xml` and
-  `https://feeds.skynews.com/feeds/rss/strange.xml`
+  `https://feeds.skynews.com/feeds/rss/strange.xml`, which isn't updated often
+- `https://www.eurogamer.net/feed` for games
+- `https://www.nasa.gov/feed/` for space
+- For ideas only, `https://rss.upi.com/news/odd_news.rss` and
+  `https://www.smithsonianmag.com/rss/smart-news/` (odd history and science).
+  Their articles can't be opened, so find the same story on a site a source may
+  link to, or leave it out.
+
+If a feed won't load, carry on with the others. Skip reviews, opinion, adverts
+and guides: a question needs something that happened.
 
 Lean towards the UK, with some world news. Vary the subjects: no more than two
 questions on any one of sport, politics, animals, film and TV, or science. Read
