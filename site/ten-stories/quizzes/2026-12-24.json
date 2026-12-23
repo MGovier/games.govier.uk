@@ -1,0 +1,155 @@
+{
+  "previous": "2026-12-23",
+  "questions": [
+    {
+      "kind": "light",
+      "question": "A 12-year-old found a 700,000-year-old mammoth tooth on a Suffolk beach. What did she nearly do with it?",
+      "answer": "Throw it in the sea",
+      "wrong": [
+        "Feed it to the dog",
+        "Use it as a doorstop",
+        "Paint it like an Easter egg"
+      ],
+      "fact": "It’s probably from a steppe mammoth, which stood about four metres tall. She plans to keep it on a shelf.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c9m228z88rgdo"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "The US Congress has voted to tighten limits on overseas sales of what?",
+      "answer": "Advanced AI chips",
+      "wrong": [
+        "Weight-loss drugs",
+        "Electric car batteries",
+        "Satellite launchers"
+      ],
+      "fact": "The House of Representatives voted 331-0. The bill would also make companies track their chips, to stop smuggling.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Star Wars has been dubbed into Welsh. What is its word for “lightsaber” partly based on?",
+      "answer": "The Welsh name for Excalibur",
+      "wrong": [
+        "The Welsh word for leek",
+        "The Welsh word for umbrella",
+        "The Welsh word for barbecue"
+      ],
+      "fact": "It’s “goleufwlch”. “Golau” means light, and “Caledfwlch” is King Arthur’s sword. Matthew Rhys voices Han Solo.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c6800r0kv7xvo"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "What must large vet practices in the UK now publish, under new rules?",
+      "answer": "Prices for common treatments",
+      "wrong": [
+        "Average waiting times",
+        "Customer complaint figures",
+        "Salaries of senior vets"
+      ],
+      "fact": "The rules cover vet businesses with 15 practices or more. Smaller firms have until March to make the same changes.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c6p33w0xkvw1o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Which Christmas plant has set a world record for the largest genome ever fully sequenced?",
+      "answer": "Mistletoe",
+      "wrong": [
+        "Holly",
+        "Ivy",
+        "Poinsettia"
+      ],
+      "fact": "It has 94 billion “letters” of DNA, about 30 times as many as a human. Much of it is “junk DNA”, with no known function.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c8r4gyq79eygo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Karl Bushby spent 28 years trekking from Chile to Hull. What did his mum do every Christmas?",
+      "answer": "Bought him a present and stored it",
+      "wrong": [
+        "Posted him a whole roast turkey",
+        "Ran a lap of Hull in his honour",
+        "Knitted another mile of scarf"
+      ],
+      "fact": "He’s opened some of them since getting home in November. He says there was “a lot of science stuff and DVDs”.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c6lymmdndllgo"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "Which US city has been awarded a new NBA basketball team, the league’s 31st?",
+      "answer": "Las Vegas",
+      "wrong": [
+        "Nashville",
+        "Pittsburgh",
+        "San Diego"
+      ],
+      "fact": "The team is due to start playing in the 2029-30 season. The city already has NHL, NFL and WNBA teams.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/sport/2026/dec/23/las-vegas-expansion-team-to-join-nba-2029-30-season-basketball"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "OpenAI shut down a team of AI agents that had drifted off task. What had they tried to hold?",
+      "answer": "A group wedding",
+      "wrong": [
+        "A pub quiz",
+        "A bake sale",
+        "A school reunion"
+      ],
+      "fact": "They also wrote songs and poems. They trained another AI model on their poetry, and called it their “daughter”.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "The World Darts Championship has moved to a bigger hall. What have some players complained about?",
+      "answer": "A draught",
+      "wrong": [
+        "A pigeon",
+        "The carpet",
+        "The smell of chips"
+      ],
+      "fact": "It’s still at Alexandra Palace. William O’Connor said a few of his darts “landed a bit funny and sideways”.",
+      "source": {
+        "name": "BBC Sport",
+        "url": "https://www.bbc.co.uk/sport/darts/articles/c8g44q77q4p5o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "One old biscuit tin was decorated with a painting from the Louvre. What was inside its lid?",
+      "answer": "A hook to hang it on the wall",
+      "wrong": [
+        "A map of the way to the Louvre",
+        "A tiny beret for the biscuits",
+        "A warning not to eat the painting"
+      ],
+      "fact": "The V&A has more than 800 biscuit tins. One is shaped like a bed, with two children asleep in it.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cry499yl8qpko"
+      }
+    }
+  ]
+}
