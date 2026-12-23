@@ -48,17 +48,17 @@
     },
     {
       "kind": "light",
-      "question": "Why did vets give a monkey from Edinburgh Zoo a bright pink manicure?",
-      "answer": "To stop her picking at her stitches",
+      "question": "A football fan proposed on the pitch at Cambridge United. Where had he hidden the ring?",
+      "answer": "In a homemade advent calendar box",
       "wrong": [
-        "To match the zoo’s flamingos",
-        "To impress a male monkey",
-        "To hide the evidence of a jam theft"
+        "Inside the match ball",
+        "Under a half-time pie",
+        "In the goalkeeper’s glove"
       ],
-      "fact": "Kibanzi had broken her arm, and is now fully recovered. Her surgeon said: “I never imagined I would be painting a monkey’s toenails.”",
+      "fact": "He’d hidden the other boxes around their house. They’ve known each other since school, but she joked: “He was not my type at 14.”",
       "source": {
-        "name": "BBC Newsround",
-        "url": "https://www.bbc.co.uk/newsround/articles/cm200r3vye9yo"
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c67448zxjl4no"
       }
     },
     {
