@@ -1,0 +1,93 @@
+{
+  "previous": "2026-12-24",
+  "title": "Christmas Quiz",
+  "lead": "Ten festive questions from the UK and around Europe, with a few classic films to spot.",
+  "verdicts": ["Christmas cracker!", "Star of the tree!", "Merry and bright", "A few sprouts short", "Bah, humbug!"],
+  "questions": [
+    {
+      "question": "Tom Smith was a sweet-maker in Victorian London. What is said to have given him the idea for a cracker’s bang?",
+      "answer": "A crackling log fire",
+      "wrong": ["A burst hot-water bottle", "A dropped tray of toffee", "A sprout exploding in the oven"],
+      "fact": "Before the bang, he sold sweets in a twist of paper with a love motto inside. He patented his first cracker device in 1847.",
+      "source": { "name": "the V&A", "url": "https://www.vam.ac.uk/articles/the-christmas-cracker" }
+    },
+    {
+      "question": "Which classic Christmas film is this?",
+      "image": {
+        "file": "2026-12-25-a.jpg",
+        "alt": "A black and white still. Father Christmas leans down to talk to a young girl, while a worried-looking woman stands behind her.",
+        "credit": "20th Century-Fox, 1947"
+      },
+      "answer": "Miracle on 34th Street",
+      "wrong": ["The Bishop’s Wife", "Holiday Inn", "Christmas in Connecticut"],
+      "fact": "Edmund Gwenn won an Oscar for it. Accepting the award, he said: “Now I know there’s a Santa Claus.”",
+      "source": { "name": "TCM", "url": "https://www.tcm.com/articles/372714/trivia-miracle-on-34th-street-trivia-and-fun-facts-about-miracle-on-34th-street" }
+    },
+    {
+      "question": "In Catalonia, what do children beat with a stick at Christmas until it “poos” out presents?",
+      "answer": "A log wearing a blanket",
+      "wrong": ["A donkey made of nougat", "A giant stuffed sardine", "Their grandad’s armchair"],
+      "fact": "They feed it first, from early December. Their song asks it not to poo sardines, because they’re too salty.",
+      "source": { "name": "Barcelona City Council", "url": "https://www.barcelona.cat/nadal/en/traditions/christmas-traditions" }
+    },
+    {
+      "question": "At 3pm on Christmas Eve, over a third of Sweden sits down to watch the same TV show. Who is its star?",
+      "answer": "Donald Duck",
+      "wrong": ["Mr Bean", "Pippi Longstocking", "Paddington Bear"],
+      "fact": "It’s been on every Christmas Eve since 1960. Calls to the emergency services have dropped by up to a quarter while it’s on.",
+      "source": { "name": "The Local", "url": "https://www.thelocal.se/20191216/adventcalendar-the-strange-things-that-happen-in-sweden-at-3pm-on-christmas-eve" }
+    },
+    {
+      "question": "This 1901 British film is the oldest surviving version of which story?",
+      "image": {
+        "file": "2026-12-25-b.jpg",
+        "alt": "A blue-tinted still from a silent film. A man in a tall hat and cape recoils from a front door, where a face has appeared.",
+        "credit": "R. W. Paul, 1901"
+      },
+      "answer": "A Christmas Carol",
+      "wrong": ["The Snow Queen", "Babes in the Wood", "The Nutcracker"],
+      "fact": "It was made by a studio in Muswell Hill. Marley’s face on the door knocker was done with trick photography.",
+      "source": { "name": "Londonist", "url": "https://londonist.com/london/christmas-in-london/christmas-carol-earliest-film-muswell-hill" }
+    },
+    {
+      "question": "The Swedish city of Gävle builds a giant straw goat each Christmas. How did someone once try to kidnap it?",
+      "answer": "By helicopter",
+      "wrong": ["By hot-air balloon", "On a very long lead", "Inside an even bigger goat"],
+      "fact": "It’s also been rammed by a car, but mostly people set fire to it. The first one, in 1966, burned down on New Year’s Eve.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/world-europe-59696442" }
+    },
+    {
+      "question": "In Iceland, 13 mischievous Yule Lads visit one by one before Christmas. Which of these did we make up?",
+      "answer": "Gravy Guzzler",
+      "wrong": ["Spoon Licker", "Door Slammer", "Sausage Swiper"],
+      "fact": "Children leave a shoe on the windowsill for them. Good ones get a small gift, and naughty ones a rotten potato.",
+      "source": { "name": "Sky History", "url": "https://www.history.co.uk/articles/yule-lads-iceland-christmas" }
+    },
+    {
+      "question": "And which Christmas favourite is this?",
+      "image": {
+        "file": "2026-12-25-c.jpg",
+        "alt": "A black and white still. A smiling man in a scarf stands by a Christmas tree with his arm around a woman, holding a young girl.",
+        "credit": "Liberty Films, 1946"
+      },
+      "answer": "It’s a Wonderful Life",
+      "wrong": ["The Shop Around the Corner", "Meet Me in St. Louis", "Remember the Night"],
+      "fact": "It was filmed in a summer heatwave. The snow was water, soap flakes, sugar and foamite, as painted cornflakes were too noisy.",
+      "source": { "name": "Guinness World Records", "url": "https://www.guinnessworldrecords.com/news/2026/12/cornflakes-fake-snow-and-its-a-wonderful-life-how-the-holiday-classic-broke-a-record" }
+    },
+    {
+      "question": "Why, the story goes, did robins first appear on Victorian Christmas cards?",
+      "answer": "Postmen were nicknamed “robins”",
+      "wrong": ["Queen Victoria kept one as a pet", "They were nesting in post boxes", "Red ink was the cheapest"],
+      "fact": "Postmen wore bright red uniforms. Artists began to draw the bird delivering the letters instead.",
+      "source": { "name": "the Scottish Wildlife Trust", "url": "https://scottishwildlifetrust.org.uk/2019/12/why-do-we-associate-robins-with-christmas/" }
+    },
+    {
+      "question": "The first text message, sent in Berkshire in 1992, said “Merry Christmas”. Where was the man who got it?",
+      "answer": "At a Christmas party",
+      "wrong": ["Up a ladder with the fairy lights", "In a queue for a turkey", "Stuck in a chimney"],
+      "fact": "He didn’t reply. His phone weighed 2.1kg, about the same as 12 iPhone 14s.",
+      "source": { "name": "RNZ", "url": "https://www.rnz.co.nz/news/world/480033/merry-christmas-30-years-of-the-text-message" }
+    }
+  ]
+}

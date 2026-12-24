@@ -48,7 +48,7 @@ function card(game, status) {
   const mini = el('div', 'mini');
   const marks = status.marks.at(-1) ?? game.sample;
   for (const m of marks) mini.append(el('i', m));
-  a.append(mini, el('h2', '', game.name), el('p', 'blurb', game.blurb), el('p', 'status', status.label));
+  a.append(mini, el('h2', '', game.name), el('p', 'blurb', status.blurb ?? game.blurb), el('p', 'status', status.label));
   if (status.state === 'won' || status.state === 'lost') a.append(badge(status.state));
   return a;
 }

@@ -4,9 +4,9 @@ import { createStore } from '../site/shared/storage.js';
 import { siteStreak } from '../site/shared/streak.js';
 import { addDays } from '../site/shared/day.js';
 import * as L from '../site/ten-stories/logic.js';
-import { TEN_STORIES_LAUNCH as LAUNCH, dayOf, latestQuiz, loadQuiz, quizFor } from '../site/ten-stories/quizzes.js';
+import { TEN_STORIES_LAUNCH as LAUNCH, SPECIALS, dayOf, latestQuiz, loadQuiz, quizFor } from '../site/ten-stories/quizzes.js';
 import { barFor, dayKey, dayState, homeStatus, loadDay, loadStats, saveDay } from '../site/ten-stories/state.js';
-import { checkChanges, checkQuiz, checkQuizzes, readQuizzes } from '../tools/quizzes/check.mjs';
+import { checkChanges, checkQuiz, checkQuizzes, checkSpecial, readQuizzes } from '../tools/quizzes/check.mjs';
 import { fileURLToPath } from 'node:url';
 
 const QUIZZES = readQuizzes(fileURLToPath(new URL('../site/ten-stories', import.meta.url)));
@@ -25,6 +25,10 @@ function play(right, count = 10) {
 
 test('every quiz is well formed', () => {
   assert.deepEqual(checkQuizzes(QUIZZES, LAUNCH), []);
+});
+
+test('the special quizzes are the ones the page looks for', () => {
+  assert.deepEqual(QUIZZES.filter(q => q.pictures).map(q => q.day), SPECIALS);
 });
 
 // ---- rules ----
@@ -84,6 +88,19 @@ test('a day without a quiz is null, and a failure can be tried again', async () 
   assert.equal(quizFor(day(52)), null);
   assert.equal(await latestQuiz(day(70), get), null);
   assert.equal(await loadQuiz(day(-1), () => assert.fail('before the first')), null);
+});
+
+test('a special quiz takes the place of the news, and names itself on the homepage', async () => {
+  const [day] = SPECIALS;
+  const { quiz } = QUIZZES.find(q => q.day === day);
+  await loadQuiz(day, async url => {
+    assert.equal(url, `/ten-stories/specials/${day}.json`);
+    return { ok: true, status: 200, json: async () => quiz };
+  });
+  assert.deepEqual(homeStatus(store(), day), { state: 'unplayed', label: 'Play today →', marks: [], blurb: quiz.title });
+  assert.equal(L.verdict(10, quiz.verdicts), quiz.verdicts[0]);
+  assert.equal(L.verdict(0, quiz.verdicts), quiz.verdicts[4]);
+  assert.equal(L.verdict(10), 'Front-page stuff!');
 });
 
 // ---- progress ----
@@ -163,6 +180,26 @@ test('a badly made quiz is refused', () => {
   refuse(changed(2, link('http://www.bbc.co.uk/news')), /plain https/);
   refuse(changed(2, link('javascript:alert(1)')), /plain https/);
   assert.deepEqual(checkQuiz(changed(2, { wrong: ['£1', '1%', '1'] })), []);
+});
+
+test('a badly made special quiz is refused', () => {
+  const { quiz, pictures } = QUIZZES.find(q => q.pictures);
+  const i = quiz.questions.findIndex(q => q.image);
+  const refuse = (change, pattern) => {
+    const bad = structuredClone(quiz);
+    change(bad, bad.questions[i]);
+    assert.match(checkSpecial(bad, pictures).join(), pattern);
+  };
+  assert.deepEqual(checkSpecial(quiz, pictures), []);
+  refuse(b => { delete b.title; }, /nothing else/);
+  refuse(b => { b.verdicts.pop(); }, /five verdicts/);
+  refuse((b, q) => { q.kind = 'light'; }, /nothing else/);
+  refuse((b, q) => { q.source.url = 'http://example.com/'; }, /plain https/);
+  refuse((b, q) => { delete q.image.credit; }, /a credit/);
+  refuse((b, q) => { q.image.file = '../../../og.jpg'; }, /no picture/);
+  refuse((b, q) => { q.image.file = 'missing.jpg'; }, /no picture/);
+  refuse((b, q) => { q.image.alt = `A still from ${q.answer}.`; }, /gives its answer away/);
+  assert.match(checkQuiz(quiz).join(), /nothing else/, 'the nightly quiz can have no pictures');
 });
 
 test('quizzes must follow on, and not repeat a question or story', () => {
