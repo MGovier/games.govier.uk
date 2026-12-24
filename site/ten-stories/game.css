@@ -37,6 +37,11 @@
 .question { margin: 18px 2px 16px; font-size: 22px; line-height: 1.25; text-wrap: pretty; }
 .question:focus { outline: none; }
 
+.picture { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
+.light .picture { border: 2.5px solid var(--ink); }
+.play .picture { max-height: 34svh; margin-bottom: 16px; }
+.story .picture { max-width: 300px; margin-top: 8px; }
+
 .options { display: grid; gap: 10px; }
 .option {
   display: flex;
@@ -114,6 +119,7 @@ dialog.panel h3 { font-size: 16px; margin: 0 0 8px; }
 @media (max-height: 740px) {
   .status { margin-top: 4px; }
   .question { margin: 12px 2px; font-size: 19px; }
+  .play .picture { max-height: 24svh; margin-bottom: 10px; }
   .options { gap: 8px; }
   .option { min-height: 44px; padding: 7px 14px; font-size: 16px; }
   .after { margin-top: 12px; }

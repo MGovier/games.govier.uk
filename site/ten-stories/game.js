@@ -75,6 +75,37 @@ function showStart() {
   show('start');
 }
 
+// A special quiz can have pictures, which are fetched while the start screen shows.
+const pictureUrl = file => `/ten-stories/specials/pictures/${file}`;
+const PATIENCE = 4000; // ms to wait for a picture before asking its question without it
+const pictures = (quiz?.questions ?? []).map(q => {
+  if (!q.image) return null;
+  const img = new Image();
+  img.src = pictureUrl(q.image.file);
+  return img.decode().catch(() => {});
+});
+
+let waiting = false;
+
+/** Show the next question once its picture is ready, as its clock starts straight away. */
+async function askNext() {
+  if (waiting) return;
+  const picture = pictures[game.answers.length];
+  if (picture) {
+    waiting = true;
+    await Promise.race([picture, new Promise(r => setTimeout(r, PATIENCE))]);
+    waiting = false;
+  }
+  if (!stale) showQuestion();
+}
+
+function showPicture(image) {
+  $('picture').hidden = !image;
+  $('picture').alt = image?.alt ?? '';
+  if (image) $('picture').src = pictureUrl(image.file);
+  else $('picture').removeAttribute('src');
+}
+
 /** Put the next question on the page, and start its clock if it isn't already running. */
 function showQuestion() {
   const i = game.answers.length;
@@ -84,6 +115,7 @@ function showQuestion() {
   }
   $('progress').textContent = `Question ${i + 1} of ${QUESTIONS}`;
   $('question').textContent = quiz.questions[i].question;
+  showPicture(quiz.questions[i].image);
   $('options').replaceChildren(...optionsFor(quiz, n, i).map(option => {
     const b = el('button', 'option');
     b.type = 'button';
@@ -155,7 +187,14 @@ function showReview() {
     mark.setAttribute('role', 'img');
     mark.setAttribute('aria-label', right ? 'Right' : 'Wrong');
     const about = el('div');
-    about.append(el('h3', '', q.question), el('p', '', q.answer));
+    about.append(el('h3', '', q.question));
+    if (q.image) {
+      const img = el('img', 'picture');
+      img.src = pictureUrl(q.image.file);
+      img.alt = q.image.alt;
+      about.append(img, el('p', 'small', `Picture: ${q.image.credit}`));
+    }
+    about.append(el('p', '', q.answer));
     if (!right) about.append(el('p', 'yours', game.answers[i] === null ? 'You ran out of time' : `You said: ${game.answers[i]}`));
     about.append(el('p', 'small', q.fact));
     const link = el('a', '', `Read more at ${q.source.name}`);
@@ -173,19 +212,19 @@ function showReview() {
 function finish() {
   showReview();
   if (score(game) >= 5) celebrate(document.querySelector('.fx'), currentTheme(), $('review-title'));
-  toast(verdict(score(game)), 2000);
+  toast(verdict(score(game), quiz.verdicts), 2000);
   setTimeout(showResults, motionOK() ? 1500 : 600);
 }
 
 $('begin').addEventListener('click', () => {
   store.set(EXTRA_KEY, $('extra').checked);
-  showQuestion();
+  askNext();
 });
 $('options').addEventListener('click', e => {
   const b = e.target.closest('.option');
   if (b && !b.disabled) choose(b.dataset.option);
 });
-$('next-question').addEventListener('click', () => (isDone(game) ? finish() : showQuestion()));
+$('next-question').addEventListener('click', () => (isDone(game) ? finish() : askNext()));
 
 // The keys 1 to 4 pick an option.
 document.addEventListener('keydown', e => {
@@ -237,7 +276,7 @@ async function openResults() {
   const now = ukDate(new Date());
   const stats = loadStats(store, now, await latestQuiz(now).catch(() => null));
   const done = quiz && isDone(game);
-  $('results-title').textContent = done ? verdict(score(game)) : 'Statistics';
+  $('results-title').textContent = done ? verdict(score(game), quiz.verdicts) : 'Statistics';
 
   $('stat-played').textContent = stats.played;
   $('stat-average').textContent = stats.average === null ? '–' : Number(stats.average.toFixed(1));
@@ -313,6 +352,10 @@ initSky();
 initThemeToggle(document.querySelector('.toggle'));
 $('meta').textContent = `${quiz ? `#${n} · ` : ''}${shortDate(day)}`;
 $('past').hidden = day === today;
+if (quiz?.title) {
+  $('title').textContent = quiz.title;
+  $('lead').textContent = quiz.lead;
+}
 $('extra').checked = store.get(EXTRA_KEY, false) === true;
 
 async function showNoQuiz() {

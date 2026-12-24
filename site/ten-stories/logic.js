@@ -75,13 +75,15 @@ export function answer(game, quiz, option, now) {
   return { ...game, answers: [...game.answers, chosen], correct: [...game.correct, right], asked: null };
 }
 
-/** What to say about a final score. */
-export function verdict(points) {
-  if (points === QUESTIONS) return 'Front-page stuff!';
-  if (points >= 8) return 'Well read!';
-  if (points >= 5) return 'Keeping up nicely';
-  if (points >= 3) return 'Skimmed the headlines';
-  return 'No news is good news';
+const VERDICTS = ['Front-page stuff!', 'Well read!', 'Keeping up nicely', 'Skimmed the headlines', 'No news is good news'];
+
+/** What to say about a final score. A special quiz has its own `verdicts`, best first. */
+export function verdict(points, verdicts = VERDICTS) {
+  if (points === QUESTIONS) return verdicts[0];
+  if (points >= 8) return verdicts[1];
+  if (points >= 5) return verdicts[2];
+  if (points >= 3) return verdicts[3];
+  return verdicts[4];
 }
 
 /** The text that "Copy result" puts on the clipboard. */

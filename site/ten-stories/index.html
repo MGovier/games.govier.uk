@@ -60,7 +60,7 @@
     </div>
 
     <header class="game-head">
-      <h1><span class="title-squiggle">Ten Stories</span></h1>
+      <h1><span class="title-squiggle" id="title">Ten Stories</span></h1>
       <p class="meta" id="meta"></p>
     </header>
     <p class="past" id="past" hidden>This is an earlier quiz. <a id="today-link" href="/ten-stories/">Play today&rsquo;s</a></p>
@@ -78,6 +78,7 @@
       </div>
       <div class="fuse" aria-hidden="true"><i id="fuse"></i></div>
       <h2 class="question" id="question" tabindex="-1"></h2>
+      <img class="picture" id="picture" alt="" hidden>
       <div class="options" id="options" role="group" aria-labelledby="question"></div>
       <div class="after" id="after" hidden>
         <p><strong id="outcome"></strong> <span id="fact"></span></p>
@@ -107,7 +108,7 @@
   <dialog class="panel" id="help" aria-labelledby="help-title">
     <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
     <h2 id="help-title" tabindex="-1" autofocus>How to play</h2>
-    <p>Answer ten questions about recent news, with 15 seconds for each. For 30 seconds, tick <strong>Extra time</strong> before you start.</p>
+    <p>Answer ten questions, usually about recent news, with 15 seconds for each. For 30 seconds, tick <strong>Extra time</strong> before you start.</p>
     <p>The clock keeps going if you leave mid-question, so take breaks between questions.</p>
     <p class="small">There&rsquo;s a new quiz at midnight, UK time. Missed a day? Open the calendar to play it. Progress is saved only in this browser.</p>
     <p class="small">AI writes the questions from the news stories they link to. If one looks wrong, trust the story.</p>

@@ -41,7 +41,7 @@ Run `make test` and `make check` before opening a pull request.
 | `site/sorted/` | The grouping game: `schedule.js`, `puzzles/` (hand-written, a file for each month), `logic.js`, `state.js`, `game.js` |
 | `site/one-line/` | The path game: `puzzles.js` (the generated schedule), `logic.js`, `state.js`, `game.js` |
 | `site/mini-crossword/` | The crossword: `schedule.js`, `puzzles/` (hand-written, a file for each month), `logic.js`, `state.js`, `game.js` |
-| `site/ten-stories/` | The news quiz: `quizzes.js`, `quizzes/` (a JSON file for each day), `logic.js`, `state.js`, `game.js` |
+| `site/ten-stories/` | The news quiz: `quizzes.js`, `quizzes/` (a JSON file for each day), `specials/` (hand-written quizzes for days like Christmas), `logic.js`, `state.js`, `game.js` |
 | `site/stats/` | The page that shows the daily totals, which nothing links to |
 | `tools/quizzes/` | Checks Ten Stories' quizzes, and that a change to one changes nothing else |
 | `tools/puzzles/` | `make puzzles` and `make crosswords`, which print Sorted puzzles and crosswords for review |

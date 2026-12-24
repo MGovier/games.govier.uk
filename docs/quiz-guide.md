@@ -9,6 +9,9 @@ The players are friends aged 30–40 in the UK. They like games, technology, big
 cultural moments and a bit of sport. They play for fun, over a coffee: the quiz
 should make them smile, and leave them with something to tell someone else.
 
+If `site/ten-stories/specials/` has a quiz for the day, it replaces the news
+quiz: write nothing for that day.
+
 ## What a quiz is
 
 `site/ten-stories/quizzes/2026-12-23.json` is the quiz played on 23 December,
@@ -31,7 +34,7 @@ UK time:
 ```
 
 - `previous` is the day of the latest quiz already there, which may not be the
-  day before.
+  day before. Special quizzes count: on 26 December 2026 it's `2026-12-25`.
 - There are ten questions. Three or four are a `headline`, the day's major
   news, and the rest are `light`. Mix the two, and start and end on a light one.
 - The game shuffles the options, so don't refer to their order.

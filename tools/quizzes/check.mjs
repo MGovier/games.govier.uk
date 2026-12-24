@@ -7,9 +7,12 @@
 // --no-renames`. A change to a quiz must change nothing else, so that a night's
 // quiz, written from other people's web pages, can't bring anything with it.
 //
+// Special quizzes, in specials/, are written by hand and reviewed like any other
+// change, so they may cite any site and have pictures. checkSpecial covers them.
+//
 // It can't tell whether an answer is true. docs/quiz-guide.md covers that.
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { addDays, ukDate } from '../../site/shared/day.js';
@@ -30,45 +33,73 @@ const isText = (x, most) => typeof x === 'string' && x.length > 0 && x.length <=
 const keys = x => (x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().join() : '');
 const plain = s => String(s).toLowerCase().replace(/[^\p{L}\p{N}£$%]+/gu, ' ').trim();
 
-function checkSource(source) {
+function checkSource(source, anywhere) {
   if (keys(source) !== 'name,url' || !isText(source.name, 40)) return 'needs a source with a name and a url';
   let url;
   try { url = new URL(source.url); } catch { return `"${source.url}" is not a web address`; }
   if (url.protocol !== 'https:' || url.username || url.port) return `${source.url} must be a plain https address`;
-  if (!HOSTS.some(h => url.hostname === h || url.hostname.endsWith(`.${h}`))) return `${url.hostname} is not one of the allowed sources`;
+  if (!anywhere && !HOSTS.some(h => url.hostname === h || url.hostname.endsWith(`.${h}`))) return `${url.hostname} is not one of the allowed sources`;
   return null;
 }
 
-/** Problems with one `quiz`; empty if none. */
-export function checkQuiz(quiz) {
-  if (keys(quiz) !== 'previous,questions' || !Array.isArray(quiz.questions)) return ['It should have "previous" and "questions", and nothing else.'];
+/** Problems with a quiz's `questions`, each of which should have the keys `wanted`. */
+function checkQuestions(questions, wanted, anywhere) {
   const problems = [];
-  if (quiz.questions.length !== QUESTIONS) problems.push(`It has ${quiz.questions.length} questions, not ${QUESTIONS}.`);
-  quiz.questions.forEach((q, i) => {
+  if (questions.length !== QUESTIONS) problems.push(`It has ${questions.length} questions, not ${QUESTIONS}.`);
+  questions.forEach((q, i) => {
     const bad = text => problems.push(`Question ${i + 1} ${text}.`);
-    if (keys(q) !== 'answer,fact,kind,question,source,wrong') return bad('should have kind, question, answer, wrong, fact and source, and nothing else');
-    if (!['light', 'headline'].includes(q.kind)) bad('should be "light" or "headline"');
+    if (keys(q) !== [...wanted(q)].sort().join()) return bad(`should have ${wanted(q).join(', ')}, and nothing else`);
     if (!isText(q.question, LIMITS.question) || !q.question.endsWith('?')) bad(`should be a question of up to ${LIMITS.question} characters`);
     if (!isText(q.fact, LIMITS.fact)) bad(`needs a fact of up to ${LIMITS.fact} characters`);
     const options = [q.answer, ...(Array.isArray(q.wrong) ? q.wrong : [])];
     if (options.length !== 4 || !options.every(o => isText(o, LIMITS.option))) bad(`needs an answer and three wrong ones of up to ${LIMITS.option} characters`);
     else if (new Set(options.map(plain)).size !== 4) bad('has the same option twice');
-    const source = checkSource(q.source);
+    const source = checkSource(q.source, anywhere);
     if (source) bad(source);
+  });
+  return problems;
+}
+
+const PARTS = ['question', 'answer', 'wrong', 'fact', 'source'];
+
+/** Problems with one news `quiz`; empty if none. */
+export function checkQuiz(quiz) {
+  if (keys(quiz) !== 'previous,questions' || !Array.isArray(quiz.questions)) return ['It should have "previous" and "questions", and nothing else.'];
+  const problems = checkQuestions(quiz.questions, () => ['kind', ...PARTS], false);
+  quiz.questions.forEach((q, i) => {
+    if (!['light', 'headline'].includes(q?.kind)) problems.push(`Question ${i + 1} should be "light" or "headline".`);
   });
   const headlines = quiz.questions.filter(q => q?.kind === 'headline').length;
   if (headlines < HEADLINES[0] || headlines > HEADLINES[1]) problems.push(`It has ${headlines} headline questions, not ${HEADLINES.join(' to ')}.`);
   return problems;
 }
 
-/** Problems with all the `quizzes`, each { day, quiz }, in order; empty if none. */
+/** Problems with one special `quiz`, whose pictures are in the folder `pictures`; empty if none. */
+export function checkSpecial(quiz, pictures) {
+  if (keys(quiz) !== 'lead,previous,questions,title,verdicts' || !Array.isArray(quiz.questions)) return ['It should have "previous", "title", "lead", "verdicts" and "questions", and nothing else.'];
+  const problems = checkQuestions(quiz.questions, q => (q?.image ? [...PARTS, 'image'] : PARTS), true);
+  if (!isText(quiz.title, 24)) problems.push('It needs a title of up to 24 characters.');
+  if (!isText(quiz.lead, 120)) problems.push('It needs a lead of up to 120 characters.');
+  if (!Array.isArray(quiz.verdicts) || quiz.verdicts.length !== 5 || !quiz.verdicts.every(v => isText(v, 30))) problems.push('It needs five verdicts of up to 30 characters, best first.');
+  quiz.questions.forEach((q, i) => {
+    if (!q?.image) return;
+    const { file, alt, credit } = q.image;
+    if (keys(q.image) !== 'alt,credit,file' || !isText(alt, 160) || !isText(credit, 60)) problems.push(`Question ${i + 1} needs a picture with a file, an alt and a credit.`);
+    else if (!/^[a-z0-9-]+\.jpg$/.test(file) || !existsSync(join(pictures, file))) problems.push(`Question ${i + 1} has no picture called ${file}.`);
+    else if (plain(alt).includes(plain(q.answer))) problems.push(`Question ${i + 1} gives its answer away in the picture's alt text.`);
+  });
+  return problems;
+}
+
+/** Problems with all the `quizzes`, as readQuizzes gives them; empty if none. */
 export function checkQuizzes(quizzes, launch) {
   const problems = [];
   if (quizzes[0]?.day !== launch) problems.push(`The first quiz should be for ${launch}.`);
   const asked = new Map(); // question to its day
   const used = new Map(); // story to the index of the last quiz with it
-  quizzes.forEach(({ day, quiz }, i) => {
-    const own = checkQuiz(quiz);
+  quizzes.forEach(({ day, quiz, pictures, replaced }, i) => {
+    const own = pictures ? checkSpecial(quiz, pictures) : checkQuiz(quiz);
+    if (replaced) own.push(...checkQuiz(replaced));
     problems.push(...own.map(p => `${day}: ${p}`));
     if (own.length) return;
     const previous = quizzes[i - 1]?.day ?? null;
@@ -86,13 +117,25 @@ export function checkQuizzes(quizzes, launch) {
   return problems;
 }
 
-/** Every quiz in the game's folder `dir`, as { day, quiz }, in order. Throws if a file isn't one. */
-export function readQuizzes(dir) {
-  return readdirSync(join(dir, 'quizzes')).sort().map(file => {
+function readFolder(dir) {
+  return readdirSync(dir).filter(file => file !== 'pictures').map(file => {
     const day = file.replace(/\.json$/, '');
     if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(file) || addDays(day, 0) !== day) throw new Error(`${file} is not named after a day`);
-    return { day, quiz: JSON.parse(readFileSync(join(dir, 'quizzes', file), 'utf8')) };
+    return { day, quiz: JSON.parse(readFileSync(join(dir, file), 'utf8')) };
   });
+}
+
+/**
+ * Every quiz in the game's folder `dir`, as { day, quiz }, in order. A special
+ * one also has `pictures`, the folder they are in, and `replaced`, the news quiz
+ * for its day if there is one. Throws if a file isn't a quiz.
+ */
+export function readQuizzes(dir) {
+  const byDay = new Map(readFolder(join(dir, 'quizzes')).map(q => [q.day, q]));
+  for (const { day, quiz } of readFolder(join(dir, 'specials'))) {
+    byDay.set(day, { day, quiz, pictures: join(dir, 'specials', 'pictures'), replaced: byDay.get(day)?.quiz });
+  }
+  return [...byDay.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
 }
 
 /** Problems with `changes`, the lines of `git diff --name-status --no-renames`, made on `today`. */

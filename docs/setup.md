@@ -159,6 +159,24 @@ Quiz *n* is counted from `TEN_STORIES_LAUNCH` (2026-12-22) in
 - **A mistake can be corrected**, even in a quiz that has been played: saved
   games keep the score they were given. A quiz can't be removed.
 
+### Special quizzes
+
+A day can have a special quiz instead, such as Christmas Day's. It is written by
+hand and isn't about the news. To add one:
+
+1. Write `site/ten-stories/specials/<day>.json`. Copy
+   `2026-12-25.json`: it has a `title`, a `lead` for the start screen and five
+   `verdicts`, best first, and its questions have no `kind`. Its sources can be on
+   any site. Check each answer against its source, as for a news quiz.
+2. For a picture question, put a 3:2 JPEG in `specials/pictures/` and give the
+   question an `image` with its `file`, an `alt` that doesn't give the answer
+   away, and a `credit`. Use pictures that are out of copyright or that you may
+   use.
+3. Add the day to `SPECIALS` in `site/ten-stories/quizzes.js`.
+
+It needs a pull request that a person merges. If there is a news quiz for the
+same day, the special one is shown.
+
 ## Daily totals
 
 `worker/count.js` keeps a total of the games started and finished each day, by

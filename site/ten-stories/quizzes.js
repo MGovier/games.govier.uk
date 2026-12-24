@@ -6,11 +6,18 @@
 //
 // A night can be missed, so a day may have no quiz. Each quiz names the day of
 // the one before it, so that a day nobody could play doesn't end a streak.
+//
+// A special, such as Christmas Day's, is written by hand, isn't about the news
+// and may have pictures. It is in specials/ and takes the place of any news
+// quiz for that day.
 
 import { addDays, puzzleNumber } from '../shared/day.js';
 
 // The UK date of quiz #1. Never change it: it would renumber every quiz.
 export const TEN_STORIES_LAUNCH = '2026-12-22';
+
+// The days with a special quiz.
+export const SPECIALS = ['2026-12-25'];
 
 const LOOK_BACK = 7; // days to look for the latest quiz when today has none
 
@@ -29,7 +36,7 @@ export const quizFor = day => (day < TEN_STORIES_LAUNCH ? null : known.get(day))
 export async function loadQuiz(day, get = fetch) {
   if (day < TEN_STORIES_LAUNCH) return null;
   if (!known.has(day)) {
-    const response = await get(`/ten-stories/quizzes/${day}.json`);
+    const response = await get(`/ten-stories/${SPECIALS.includes(day) ? 'specials' : 'quizzes'}/${day}.json`);
     if (response.status !== 404 && !response.ok) throw new Error(`${response.status} for the quiz of ${day}`);
     known.set(day, response.status === 404 ? null : await response.json());
   }

@@ -70,8 +70,10 @@ export function homeStatus(store, today) {
   if (n < 1) return { state: 'unplayed', label: `Starts ${longDate(TEN_STORIES_LAUNCH)}`, marks: [] };
   const state = dayState(store, n);
   const game = loadDay(store, n);
+  const title = quizFor(today)?.title; // only a special quiz has one
+  const special = title ? { blurb: title } : {};
   const squares = (count, mark) => [[1, 2, 3, 4, 5].map(i => (count >= i * 2 ? mark : ''))];
-  if (state === 'won') return { state, label: `${score(game)} out of ${QUESTIONS}`, marks: squares(score(game), 'correct') };
-  if (state === 'playing') return { state, label: 'In progress', marks: squares(game.answers.length, 'track') };
-  return { state, label: quizFor(today) === null ? 'No new quiz today' : 'Play today →', marks: [] };
+  if (state === 'won') return { state, label: `${score(game)} out of ${QUESTIONS}`, marks: squares(score(game), 'correct'), ...special };
+  if (state === 'playing') return { state, label: 'In progress', marks: squares(game.answers.length, 'track'), ...special };
+  return { state, label: quizFor(today) === null ? 'No new quiz today' : 'Play today →', marks: [], ...special };
 }

@@ -1,6 +1,7 @@
 // The games on the homepage. To add one, give it a folder under site/ and an
 // entry here. status(store, today) returns { state, label, marks }; `sample`
-// is what the card's mini preview shows when today has no marks yet. A game
+// is what the card's mini preview shows when today has no marks yet. A status
+// may also have a `blurb` to show in place of the game's, for a special day. A game
 // whose puzzles are in a file for each month also has its `schedule`, so that
 // the homepage can load today's; one with a file for each day has `load(today)`.
 
