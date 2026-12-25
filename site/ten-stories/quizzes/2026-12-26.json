@@ -1,0 +1,155 @@
+{
+  "previous": "2026-12-25",
+  "questions": [
+    {
+      "kind": "light",
+      "question": "At an England cricket tour party, costumes had to start with your surname’s first letter. What was Geoffrey Boycott?",
+      "answer": "A baby, in just a towel",
+      "wrong": [
+        "A banana, in a sleeping bag",
+        "A bishop, in hotel curtains",
+        "Batman, in borrowed tights"
+      ],
+      "fact": "The party was on Christmas Day in Pakistan. On another tour, after dropping a couple of catches, Boycott was given a set of prosthetic hands.",
+      "source": {
+        "name": "BBC Sport",
+        "url": "https://www.bbc.co.uk/sport/cricket/articles/cq622m64gd85o"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "Christmas Day 2026 nearly beat the UK’s record high for the day, set in 1920. By how much did it miss?",
+      "answer": "0.1C",
+      "wrong": [
+        "0.5C",
+        "1C",
+        "2C"
+      ],
+      "fact": "It reached 15.5C in Topcliffe, North Yorkshire. One record did go: the temperature into the morning never fell below 12.8C in Abergwyngregyn, Gwynedd.",
+      "source": {
+        "name": "BBC Weather",
+        "url": "https://www.bbc.co.uk/weather/articles/cq74482xkpgzo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "A Hertfordshire hair salon was made over for the new Harry Potter series. What did people think it was turning into?",
+      "answer": "A cake shop",
+      "wrong": [
+        "A wand shop",
+        "An owl sanctuary",
+        "A haunted house"
+      ],
+      "fact": "It was playing a bakery. The cakes all disappeared after filming, and the husband of the salon’s Clare Oakman was “quite gutted”.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/crwy4kdd317qo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "A wild, all-white panda in China has survived to the age of about nine. How do scientists hope to get its DNA?",
+      "answer": "By collecting its poo",
+      "wrong": [
+        "By plucking its eyebrows",
+        "By stealing its toothbrush",
+        "By asking it to spit in a tube"
+      ],
+      "fact": "It’s the first all-white panda known to science. Its fur has become slightly darker over time.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/world/2026/dec/25/rare-all-white-giant-panda-china-survival-adulthood"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "Wham!’s Last Christmas is the UK’s Christmas number one again. Which song was the runner-up?",
+      "answer": "Step Into Christmas",
+      "wrong": [
+        "Fairytale of New York",
+        "Merry Xmas Everybody",
+        "All I Want for Christmas Is You"
+      ],
+      "fact": "Elton John’s song was back with new vocals from CMAT. Wham!’s was re-released on vinyl filled with snowflake sequins.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cqy778zkn448o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "NASA’s Curiosity rover has set a record for the longest mission on the surface of Mars. How did it celebrate?",
+      "answer": "It took a selfie",
+      "wrong": [
+        "It waved at Earth",
+        "It spun in a circle",
+        "It drew a cake in the dust"
+      ],
+      "fact": "It was the rover’s first selfie in five years. It began with 57 images, and the robotic arm had to move for each one.",
+      "source": {
+        "name": "NASA",
+        "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Milly Dunne spent Christmas working in Antarctica. Which taste of home did she say she was missing?",
+      "answer": "Tomato ketchup",
+      "wrong": [
+        "Baked beans",
+        "Crumpets",
+        "Pickled onion crisps"
+      ],
+      "fact": "It takes four flights and three days to get to her base. The sun never goes down there, so the team saves its Christmas Day walk for the evening.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cr3wg7yq36x7o"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "Mistletoe has broken a world record for DNA. Stretched out, the DNA from one cell would be taller than what?",
+      "answer": "Nelson’s Column",
+      "wrong": [
+        "Blackpool Tower",
+        "The Shard",
+        "The Eiffel Tower"
+      ],
+      "fact": "It has the largest genome ever sequenced and assembled, about 30 times bigger than ours. The previous record holder was a lungfish.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/science/2026/dec/23/mistletoe-claims-the-world-record-for-largest-genome-ever-assembled"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "What did the Romans see as a sign of good luck, according to a member of a Lincolnshire history group?",
+      "answer": "Being licked by a dog",
+      "wrong": [
+        "Wearing odd sandals",
+        "Sharing a bath with a duck",
+        "Swallowing an olive stone"
+      ],
+      "fact": "A puppy’s skeleton found in the county, about 2,000 years old, is thought to be a pet. It’s been likened to a Maltese or a Pomeranian.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/ck987z0rrmezo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Just over a month after GTA 6 came out, what had around 5% of its PlayStation players still not done?",
+      "answer": "Finished the opening mission",
+      "wrong": [
+        "Stopped at a red light",
+        "Told their boss they weren’t ill",
+        "Found the brake button"
+      ],
+      "fact": "Trophy trackers say only a little over 11% had finished the main story. Around 0.1% had done absolutely everything.",
+      "source": {
+        "name": "Eurogamer",
+        "url": "https://www.eurogamer.net/grand-theft-auto-6-gta-6-completion-rate-main-story-achievements-trophies"
+      }
+    }
+  ]
+}
