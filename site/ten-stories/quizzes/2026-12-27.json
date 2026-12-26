@@ -3,11 +3,11 @@
   "questions": [
     {
       "kind": "light",
-      "question": "In 1876, a British naturalist had a theory about where migrating lemmings were trying to go. Where?",
-      "answer": "Atlantis",
-      "wrong": ["The Moon", "The North Pole", "Stonehenge"],
-      "fact": "He thought it was their ancestral home, and they didn’t realise it had sunk. Some Norwegian lemmings have travelled more than 100km, swimming across rivers or lakes.",
-      "source": { "name": "The Guardian", "url": "https://www.theguardian.com/world/2026/dec/24/lemmings-cliffs-could-air-be-driving-them-out-snow" }
+      "question": "The UK’s last dedicated cassette shop, in Manchester, is booming. Who are its main customers?",
+      "answer": "Teenagers and people in their early 20s",
+      "wrong": ["People in their 30s", "People in their 40s and 50s", "People over 60"],
+      "fact": "When Oasis played their reunion gigs, every Oasis tape in the shop sold out. Its most expensive item is a £250 DJ Shadow album.",
+      "source": { "name": "The Guardian", "url": "https://www.theguardian.com/uk-news/2026/dec/24/mars-tapes-manchester-uk-music-cassette-shop" }
     },
     {
       "kind": "headline",
