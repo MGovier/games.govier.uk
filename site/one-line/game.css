@@ -52,6 +52,12 @@
 .over .board .line { stroke: var(--correct); }
 .over .board { cursor: default; }
 
+/* A bridge. Its deck hides the line passing under it, so it can't be see-through. */
+.deck { fill: var(--card-alt); }
+.dark .deck { fill: #39407a; }
+.rail { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.flat { stroke-linecap: butt; }
+
 .dot circle { fill: var(--ink); }
 .dot text {
   fill: var(--page);
@@ -83,6 +89,7 @@
 /* ---- dialogs ---- */
 
 .example { display: block; width: 86px; margin: 0 auto 8px; }
+#help-bridges .example { width: 116px; }
 @media (hover: none) and (pointer: coarse) { .keys-help { display: none; } }
 .small { font-size: 14px; color: var(--muted); }
 dialog.panel .button { width: 100%; margin-top: 6px; }

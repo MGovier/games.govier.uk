@@ -77,6 +77,17 @@ test('stats count by level, and hints or later days earn less', () => {
   assert.equal(siteStreak(late, DAY2), 1);
 });
 
+test('a bridge puzzle is won at its full length, and the homepage names the day', () => {
+  const s = store();
+  const day = '2026-12-31';
+  assert.match(homeStatus(s, day).blurb, /Bridge Thursday/);
+  saveDay(s, 18, part(18, 36), day);
+  assert.equal(dayState(s, 18), 'playing');
+  saveDay(s, 18, part(18, 99), day);
+  assert.equal(dayState(s, 18), 'won');
+  assert.deepEqual(loadDay(s, 18).path, puzzleFor(18).path);
+});
+
 test('homeStatus covers each state, before launch and after the end', () => {
   const s = store();
   assert.deepEqual(homeStatus(s, DAY1), { state: 'unplayed', label: 'Play today →', marks: [] });
