@@ -118,6 +118,13 @@ only solution. It picks each day's level at random, and grades puzzles by
 solving them step by step (`grade` in `tools/one-line/solver.mjs`): the more
 "what if" steps it takes, the harder the puzzle. `BANDS` in
 `tools/one-line/generate.mjs` sets which grades count as Easy, Medium and Hard.
+From 2026-12-31 (#18) each level is a step harder: Easy is what Medium was,
+Medium is much like the old Hard, and Hard is on a 7 by 7 grid instead of 6 by
+6. Hard puzzles are rare, so making a long batch takes several minutes.
+
+Every Thursday from 2026-12-31 (#18) is **Bridge Thursday**. Its puzzle has one
+or two bridges, squares the line crosses twice, and is Medium or Hard, never
+Easy. `hasBridges` in `tools/one-line/generate.mjs` picks the days.
 
 The rules for [Sorted puzzles](#sorted-puzzles) apply here too: the list is
 append-only, and `ONE_LINE_LAUNCH` never changes. A new game may first merge on

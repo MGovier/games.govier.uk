@@ -1,7 +1,7 @@
 // One Line progress: each day's line, time, rewinds and hints, the player's
 // stats, and the status the homepage shows.
 
-import { puzzleFor, validPath, isDone, CELLS, LEVEL_NAMES } from './logic.js';
+import { puzzleFor, validPath, isDone, lengthOf, LEVEL_NAMES } from './logic.js';
 import { ONE_LINE_LAUNCH } from './puzzles.js';
 import { clock } from '../shared/clock.js';
 import { saveGame, finishDate, summarise } from '../shared/game-stats.js';
@@ -36,15 +36,16 @@ export function loadDay(store, n) {
  * finished puzzle stays as it was, whatever an out-of-date page tries to save.
  */
 export function saveDay(store, n, { path, ms, rewinds, hints }, today) {
-  if (isDone(loadDay(store, n).path)) return;
-  saveGame(store, dayKey(n), { path, ms, rewinds, hints }, { over: isDone(path), ownDay: dayOf(n), today, stateNow: () => dayState(store, n) });
+  const { puzzle, path: old } = loadDay(store, n);
+  if (isDone(puzzle, old)) return;
+  saveGame(store, dayKey(n), { path, ms, rewinds, hints }, { over: isDone(puzzle, path), ownDay: dayOf(n), today, stateNow: () => dayState(store, n) });
 }
 
 /** How puzzle `n` stands: 'none' (no such puzzle), 'unplayed', 'playing' or 'won'. */
 export function dayState(store, n) {
   const game = loadDay(store, n);
   if (!game) return 'none';
-  if (isDone(game.path)) return 'won';
+  if (isDone(game.puzzle, game.path)) return 'won';
   // Time only counts from the first move, so a rubbed-out line is still a start.
   return game.path.length > 1 || game.ms ? 'playing' : 'unplayed';
 }
@@ -60,7 +61,7 @@ export function loadStats(store, today) {
   const todayN = oneLineNumber(today);
   for (let n = 1; n <= todayN; n++) {
     const game = loadDay(store, n);
-    if (!game || !isDone(game.path)) continue;
+    if (!game || !isDone(game.puzzle, game.path)) continue;
     const bucket = game.puzzle.level - 1;
     results.push({ n, won: true, bucket, onDay: finishDate(store.get(dayKey(n), null)) === dayOf(n) });
     if (!game.hints) times[bucket] = Math.min(times[bucket] ?? Infinity, game.ms);
@@ -78,10 +79,11 @@ export function homeStatus(store, today) {
     return { state: 'unplayed', label, marks: [] };
   }
   const state = dayState(store, n);
-  if (state === 'won') return { state, label: `Solved in ${clock(game.ms)}`, marks: [Array(5).fill('correct')] };
+  const special = game.puzzle.bridges.length ? { blurb: 'Bridge Thursday: the line can cross' } : {};
+  if (state === 'won') return { ...special, state, label: `Solved in ${clock(game.ms)}`, marks: [Array(5).fill('correct')] };
   if (state === 'playing') {
-    const filled = Math.floor((game.path.length / CELLS) * 5);
-    return { state, label: 'In progress', marks: [[0, 1, 2, 3, 4].map(i => (i < filled ? 'track' : ''))] };
+    const filled = Math.floor((game.path.length / lengthOf(game.puzzle)) * 5);
+    return { ...special, state, label: 'In progress', marks: [[0, 1, 2, 3, 4].map(i => (i < filled ? 'track' : ''))] };
   }
-  return { state, label: 'Play today →', marks: [] };
+  return { ...special, state, label: 'Play today →', marks: [] };
 }

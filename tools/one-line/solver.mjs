@@ -1,8 +1,14 @@
 // Solves and grades One Line puzzles, for the generator and the tests. Cells
 // count from 0, left to right then down; `dots` are the numbered cells in order.
+//
+// `bridges` are the cells the line crosses twice, once along the row and once
+// along the column. The solver treats each as two cells: the bridge's own number
+// is the way along the row, and a number after the grid's last is the way along
+// the column. Each has just two neighbours, so the line can only go straight
+// over. Bridges are never on the edge or side by side.
 
-export function neighbours(size) {
-  return Array.from({ length: size * size }, (_, i) => {
+export function neighbours(size, bridges = []) {
+  const near = Array.from({ length: size * size }, (_, i) => {
     const r = Math.floor(i / size);
     const c = i % size;
     return [
@@ -10,12 +16,23 @@ export function neighbours(size) {
       ...(c > 0 ? [i - 1] : []), ...(c < size - 1 ? [i + 1] : []),
     ];
   });
+  for (const b of bridges) {
+    const column = near.length;
+    const upDown = [b - size, b + size];
+    near[b] = [b - 1, b + 1];
+    near.push(upDown);
+    for (const x of upDown) near[x][near[x].indexOf(b)] = column;
+  }
+  return near;
 }
 
+/** The cell a solver's cell stands for: itself, or the bridge it is half of. */
+export const cellOf = (size, bridges, x) => (x < size * size ? x : bridges[x - size * size]);
+
 /** Up to `max` solutions, or null if the search passes `cap` steps. */
-export function solutions(size, dots, max = 2, cap = Infinity) {
-  const near = neighbours(size);
-  const total = size * size;
+export function solutions(size, dots, bridges = [], max = 2, cap = Infinity) {
+  const near = neighbours(size, bridges);
+  const total = near.length;
   const number = new Map(dots.map((d, i) => [d, i]));
   const end = dots.at(-1);
   const used = new Uint8Array(total);
@@ -49,7 +66,7 @@ export function solutions(size, dots, max = 2, cap = Infinity) {
   // Returns false to stop the whole search.
   function go(head, next) {
     if (++steps > cap) return false;
-    if (path.length === total) return found.push([...path]) < max;
+    if (path.length === total) return found.push(path.map(x => cellOf(size, bridges, x))) < max;
     if (!possible(head)) return true;
     for (const x of near[head]) {
       if (used[x]) continue;
@@ -76,9 +93,9 @@ export function solutions(size, dots, max = 2, cap = Infinity) {
  * the join that is quickest to prove or rule out by trying it, and adds the
  * number of steps that took.
  */
-export function grade(size, dots) {
-  const near = neighbours(size);
-  const total = size * size;
+export function grade(size, dots, bridges = []) {
+  const near = neighbours(size, bridges);
+  const total = near.length;
   const number = new Map(dots.map((d, i) => [d, i]));
   const need = c => (c === dots[0] || c === dots.at(-1) ? 1 : 2);
   const joins = near.flatMap((list, a) => list.filter(b => b > a).map(b => [a, b]));

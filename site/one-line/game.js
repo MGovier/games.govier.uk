@@ -2,7 +2,7 @@
 // keeps the time and shows the results. The rules live in logic.js.
 
 import {
-  SIZE, CELLS, LEVEL_NAMES, start, isDone, reached, dragOver, tap, press, hint, isRewind, place, shareText,
+  LEVEL_NAMES, start, isDone, lengthOf, alongRow, reached, dragOver, tap, press, hint, isRewind, place, shareText,
 } from './logic.js';
 import { ONE_LINE_LAUNCH } from './puzzles.js';
 import { oneLineNumber, loadDay, saveDay, loadStats, dayState, dayKey } from './state.js';
@@ -20,6 +20,8 @@ const today = ukDate(new Date());
 const day = chosenDay(location.search, ONE_LINE_LAUNCH, today); // the puzzle's day, today's unless ?day= says otherwise
 const n = oneLineNumber(day);
 const game = loadDay(store, n);
+const SIZE = game?.puzzle.size; // squares each way
+const CELLS = SIZE ** 2;
 const undos = []; // the line before each change, for Undo
 let drag = null; // { id, x, y, before } while a finger, pen or mouse is down
 let runningSince = 0; // when the clock last started, or 0 while it is stopped
@@ -40,7 +42,7 @@ function el(tag, className, text) {
 const elapsed = () => game.ms + (runningSince ? Date.now() - runningSince : 0);
 
 function startClock() {
-  if (!runningSince && !isDone(game.path) && !document.hidden) runningSince = Date.now();
+  if (!runningSince && !isDone(game.puzzle, game.path) && !document.hidden) runningSince = Date.now();
 }
 
 function stopClock() {
@@ -72,6 +74,19 @@ const middle = c => [(c % SIZE) * 100 + 50, Math.floor(c / SIZE) * 100 + 50];
 const squares = [];
 const lines = [svgEl('polyline', 'edge'), svgEl('polyline', 'line')];
 const dots = [];
+const overs = []; // for each bridge, the line's way over it, drawn on top of its deck
+
+/** A bridge's deck and rails. The line along the row goes over it, and the line down the column under. */
+function buildBridge(c) {
+  const [x, y] = middle(c);
+  const clip = svgEl('clipPath', '', { id: `bridge-${c}` });
+  clip.append(svgEl('rect', '', { x: x - 50, y: y - 50, width: 100, height: 100 }));
+  const over = svgEl('g', 'bridge-over', { 'clip-path': `url(#bridge-${c})` });
+  over.append(svgEl('polyline', 'edge'), svgEl('polyline', 'line'));
+  overs.push(over);
+  const rail = side => `M${x - 46} ${y + side * 40}Q${x - 40} ${y + side * 31} ${x - 28} ${y + side * 31}H${x + 28}Q${x + 40} ${y + side * 31} ${x + 46} ${y + side * 40}`;
+  return [clip, svgEl('rect', 'deck', { x: x - 50, y: y - 31, width: 100, height: 62 }), over, svgEl('path', 'rail', { d: rail(-1) + rail(1) })];
+}
 
 function buildBoard() {
   board.setAttribute('viewBox', `-2 -2 ${SIZE * 100 + 4} ${SIZE * 100 + 4}`);
@@ -87,20 +102,26 @@ function buildBoard() {
     g.append(svgEl('circle', '', { cx: x, cy: y, r: 29 }), number);
     dots.push(g);
   });
-  board.append(...squares, ...lines, ...dots);
+  board.append(...squares, ...lines, ...game.puzzle.bridges.flatMap(buildBridge), ...dots);
 }
 
 function draw() {
   const { path, puzzle } = game;
-  const done = isDone(path);
+  const done = isDone(puzzle, path);
   const next = reached(puzzle, path);
   const on = new Set(path);
+  // A bridge isn't filled until the line has crossed it both ways.
+  for (const c of puzzle.bridges) if (path.indexOf(c) === path.lastIndexOf(c)) on.delete(c);
   squares.forEach((s, c) => s.classList.toggle('on', on.has(c)));
   dots.forEach((d, i) => d.classList.toggle('next', i === next));
   // The end is repeated so that a line of one square still shows as a spot.
-  const points = [...path, path.at(-1)].map(c => middle(c).join()).join(' ');
-  for (const l of lines) l.setAttribute('points', points);
-  $('left').textContent = `${CELLS - path.length} left`;
+  const points = list => list.map(c => middle(c).join()).join(' ');
+  for (const l of lines) l.setAttribute('points', points([...path, path.at(-1)]));
+  puzzle.bridges.forEach((c, k) => {
+    const i = path.findIndex((p, j) => p === c && alongRow(puzzle, path, j));
+    for (const l of overs[k].children) l.setAttribute('points', i < 0 ? '' : points(path.slice(i - 1, i + 2)));
+  });
+  $('left').textContent = `${lengthOf(puzzle) - path.length} left`;
   $('undo').disabled = !undos.length;
   $('clear').disabled = path.length < 2;
   document.querySelector('.game').classList.toggle('over', done);
@@ -109,8 +130,8 @@ function draw() {
 
 function describe() {
   const { path, puzzle } = game;
-  board.setAttribute('aria-label', isDone(path) ? 'The finished puzzle'
-    : `Puzzle, ${SIZE} by ${SIZE}. ${puzzle.dots.map((d, i) => `${i + 1} is at ${place(d)}`).join('. ')}.`);
+  board.setAttribute('aria-label', isDone(puzzle, path) ? 'The finished puzzle'
+    : `Puzzle, ${SIZE} by ${SIZE}. ${puzzle.dots.map((d, i) => `${i + 1} is at ${place(game.puzzle, d)}`).join('. ')}.${puzzle.bridges.map(c => ` There is a bridge at ${place(game.puzzle, c)}.`).join('')}`);
 }
 
 function note(text) {
@@ -139,16 +160,16 @@ function settle(before) {
   if (changed) {
     undos.push(before);
     if (isRewind(before, path)) game.rewinds++;
-    if (isDone(path)) stopClock();
+    if (isDone(game.puzzle, path)) stopClock();
     save();
-    const left = CELLS - path.length;
+    const left = lengthOf(game.puzzle) - path.length;
     const number = game.puzzle.dots.indexOf(path.at(-1)) + 1;
-    announce(`${number ? `${number}, ` : ''}${place(path.at(-1))}. ${left} left. ${$('note').textContent}`);
+    announce(`${number ? `${number}, ` : ''}${game.puzzle.bridges.includes(path.at(-1)) ? 'Bridge, ' : ''}${place(game.puzzle, path.at(-1))}. ${left} left. ${$('note').textContent}`);
   } else if ($('note').textContent) {
     announce($('note').textContent);
   }
   draw();
-  if (changed && isDone(path)) win();
+  if (changed && isDone(game.puzzle, path)) win();
 }
 
 function win() {
@@ -170,13 +191,13 @@ function cellAt(x, y) {
 }
 
 board.addEventListener('pointerdown', e => {
-  if (isDone(game.path) || drag || e.button) return;
+  if (isDone(game.puzzle, game.path) || drag || e.button) return;
   const at = cellAt(e.clientX, e.clientY);
   if (!at) return;
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY, before: game.path };
   board.setPointerCapture(e.pointerId);
   follow(tap(game.puzzle, game.path, at.cell));
-  if (isDone(game.path)) settle(drag.before);
+  if (isDone(game.puzzle, game.path)) settle(drag.before);
   else draw();
 });
 
@@ -187,13 +208,13 @@ board.addEventListener('pointermove', e => {
   const { x, y, before } = drag;
   const [dx, dy] = [e.clientX - x, e.clientY - y];
   const steps = Math.ceil(Math.hypot(dx, dy) / (board.clientWidth / SIZE / 6));
-  for (let i = 1; i <= steps && !isDone(game.path); i++) {
+  for (let i = 1; i <= steps && !isDone(game.puzzle, game.path); i++) {
     const at = cellAt(x + (dx * i) / steps, y + (dy * i) / steps);
     if (at && !at.edge && at.cell !== game.path.at(-1)) follow(dragOver(game.puzzle, game.path, at.cell));
   }
   drag.x = e.clientX;
   drag.y = e.clientY;
-  if (isDone(game.path)) settle(before);
+  if (isDone(game.puzzle, game.path)) settle(before);
   else draw();
 });
 
@@ -207,7 +228,7 @@ for (const type of ['pointerup', 'pointercancel']) {
 }
 
 document.addEventListener('keydown', e => {
-  if (!game || isDone(game.path) || drag || e.altKey || document.querySelector('dialog[open]')) return;
+  if (!game || isDone(game.puzzle, game.path) || drag || e.altKey || document.querySelector('dialog[open]')) return;
   // Elsewhere on the page the arrow keys scroll.
   const focus = document.activeElement;
   if (focus !== document.body && focus !== board && !$('controls').contains(focus)) return;
@@ -224,12 +245,12 @@ document.addEventListener('keydown', e => {
 });
 
 function undo() {
-  if (!undos.length || drag || isDone(game.path)) return;
+  if (!undos.length || drag || isDone(game.puzzle, game.path)) return;
   game.path = undos.pop();
   game.rewinds++;
   note('');
   save();
-  announce(`Undone. ${place(game.path.at(-1))}.`);
+  announce(`Undone. ${place(game.puzzle, game.path.at(-1))}.`);
   draw();
   keepFocus($('undo'));
 }
@@ -250,7 +271,7 @@ $('clear').addEventListener('click', () => {
 });
 
 $('hint').addEventListener('click', () => {
-  if (drag || isDone(game.path)) return;
+  if (drag || isDone(game.puzzle, game.path)) return;
   const before = game.path;
   const { path, wrong } = hint(game.puzzle, before);
   game.hints++;
@@ -302,7 +323,7 @@ let countdownTimer;
 
 function openResults() {
   const stats = loadStats(store, ukDate(new Date()));
-  const done = isDone(game.path);
+  const done = isDone(game.puzzle, game.path);
   $('results-title').textContent = done ? `Solved in ${clock(game.ms)}` : 'Statistics';
   $('results-detail').hidden = !done;
   $('results-detail').textContent = `${LEVEL_NAMES[game.puzzle.level - 1]} puzzle, ${count(game.rewinds, 'rewind')}, ${count(game.hints, 'hint')}`;
@@ -380,6 +401,8 @@ if (!game) {
 } else {
   $('level').textContent = LEVEL_NAMES[game.puzzle.level - 1];
   $('level').classList.add(`level-${game.puzzle.level}`);
+  const bridged = game.puzzle.bridges.length > 0;
+  $('intro-bridges').hidden = $('help-bridges').hidden = !bridged;
   buildBoard();
   describe();
   draw();
@@ -398,10 +421,12 @@ if (!game) {
   });
   window.addEventListener('pagehide', leave);
 
-  if (isDone(game.path)) {
+  if (isDone(game.puzzle, game.path)) {
     setTimeout(showResults, 350);
-  } else if (!store.get('one-line:seen-help', false)) {
+  } else if (!store.get('one-line:seen-help', false) || (bridged && !store.get('one-line:seen-bridges', false))) {
+    // The help opens again for a player's first bridges.
     store.set('one-line:seen-help', true);
+    if (bridged) store.set('one-line:seen-bridges', true);
     openDialog($('help'));
   }
 }
