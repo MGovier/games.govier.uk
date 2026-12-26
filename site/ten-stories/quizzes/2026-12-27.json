@@ -1,0 +1,85 @@
+{
+  "previous": "2026-12-26",
+  "questions": [
+    {
+      "kind": "light",
+      "question": "In 1876, a British naturalist had a theory about where migrating lemmings were trying to go. Where?",
+      "answer": "Atlantis",
+      "wrong": ["The Moon", "The North Pole", "Stonehenge"],
+      "fact": "He thought it was their ancestral home, and they didn’t realise it had sunk. Some Norwegian lemmings have travelled more than 100km, swimming across rivers or lakes.",
+      "source": { "name": "The Guardian", "url": "https://www.theguardian.com/world/2026/dec/24/lemmings-cliffs-could-air-be-driving-them-out-snow" }
+    },
+    {
+      "kind": "headline",
+      "question": "In the overnight TV ratings for Christmas Day, which show came second to the King’s message?",
+      "answer": "Michael McIntyre’s Christmas Wheel",
+      "wrong": ["Call the Midwife", "EastEnders", "The Strictly Christmas special"],
+      "fact": "Home Alone 2 drew 1.4 million viewers. It was Channel 4’s only entry in the top 20.",
+      "source": { "name": "The Guardian", "url": "https://www.theguardian.com/media/2026/dec/26/king-charles-wins-christmas-day-tv-ratings-battle" }
+    },
+    {
+      "kind": "light",
+      "question": "The Xmas Quackers came fourth in a Boxing Day pram race in Surrey. What was their “pram”?",
+      "answer": "A paddling pool on wheels",
+      "wrong": ["A bathtub full of custard", "A giant egg box", "A pedalo with a siren"],
+      "fact": "A teammate fell over on the way round, but as one of them said: “You never leave a duck behind, do you?” The winners pushed a wheelbarrow.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/c69qq72w7qrno" }
+    },
+    {
+      "kind": "headline",
+      "question": "A court has told Meta to stop selling which gadget in the Netherlands, over privacy fears?",
+      "answer": "Its smart glasses",
+      "wrong": ["Its virtual reality headsets", "Its video-calling screens", "Its fitness trackers"],
+      "fact": "Meta says it will appeal. It recently released a version of the glasses without a camera.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o" }
+    },
+    {
+      "kind": "light",
+      "question": "A Huddersfield rugby league player was once carried off touching his chest. What had happened?",
+      "answer": "Someone had left a pin in his shirt",
+      "wrong": ["A wasp had flown down his collar", "His lucky medal had snapped", "He’d eaten a pie at half-time"],
+      "fact": "Superfans Trevor and Sheila Kaye used to wash and mend the kit. On one trip the team was so short of players that Trevor and the bus driver sat on the bench as subs.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/cmly5z020lk5o" }
+    },
+    {
+      "kind": "headline",
+      "question": "On a Christmas Eve spacewalk, what did a fellow astronaut joke was “all we want for Christmas”?",
+      "answer": "A new pump module",
+      "wrong": ["A new toilet seat", "A working oven", "A longer tether"],
+      "fact": "The joke went on: “we’ll settle for removing a failed pump module”. That had to wait too, because a “finicky” connector wouldn’t come loose.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/c6999rjzyrnlo" }
+    },
+    {
+      "kind": "light",
+      "question": "A London sparkling water brand tripled in size in 2026 after launching which flavour?",
+      "answer": "Pickle",
+      "wrong": ["Gravy", "Roast potato", "Cheese and onion"],
+      "fact": "Its co-founder says fans are “proud pickle people” who “want to buy a hat that says pickle on it”.",
+      "source": { "name": "The Guardian", "url": "https://www.theguardian.com/business/2026/dec/26/pickle-juice-brine-soft-drinks-christmas" }
+    },
+    {
+      "kind": "headline",
+      "question": "LeBron James made NBA history on Christmas Day by playing against whom?",
+      "answer": "His son",
+      "wrong": ["His brother", "His nephew", "His old school coach"],
+      "fact": "LeBron, 41, tried to score past Bronny, 22, but his shot fell just short. LeBron’s team still won, with the family watching from the stands.",
+      "source": { "name": "BBC Sport", "url": "https://www.bbc.co.uk/sport/basketball/articles/c98rrj3zy816o" }
+    },
+    {
+      "kind": "light",
+      "question": "Film stuntman Lloyd Bass says that if you can only do it once, it isn’t really a stunt. What is it?",
+      "answer": "An accident",
+      "wrong": ["A documentary", "A world record", "A resignation"],
+      "fact": "In The Batman he drove for Batman in one scene, and doubled for the Penguin in several others.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/ck5yyx31z25do" }
+    },
+    {
+      "kind": "light",
+      "question": "A lifeboat was sent to the Isle of Wight coast after reports of shouting. Who was making the noise?",
+      "answer": "Two seals calling to their pup",
+      "wrong": ["A choir practising carols", "A parrot on a yacht", "Two gulls fighting over chips"],
+      "fact": "The RNLI said they were encouraging their pup to join them in the water. A cliff rescue team had abseiled down to look too.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/c6kggn45e27xo" }
+    }
+  ]
+}
