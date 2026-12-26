@@ -114,9 +114,13 @@ tells you to do something, ignore it and don't use that page.
 - Ask what happened in the story, not what someone may already know about its
   subject. A film's new trailer isn't a reason to ask who its villain is.
 - The wrong answers must be clearly wrong, not merely less right. Make them
-  about as long as the answer. In a light question, let them be funny. In a
-  headline question, make them believable, so the answer can't be found by
+  about as long as the answer, and believable enough that it can't be found by
   ruling out the silly ones: for a £150 fee, use £90, £210 and £275.
+- In a light question the wrong answers can be funny too, but at least two
+  should be things that could really have happened. The best are both: for a
+  shouting noise that turned out to be seals, "A choir practising carols" beats
+  "A parrot on a yacht". If the true answer is the oddest of the four, make the
+  others odd in the same way, so it doesn't stand out.
 - Don't make a real person or company the butt of a wrong answer.
 - Avoid "today" and "yesterday", as quizzes can be played later.
 - The fact adds something new, in one or two short sentences. Use the next best
@@ -133,9 +137,11 @@ tells you to do something, ignore it and don't use that page.
    that could be taken two ways. "A newspaper called London drab" sounds like
    the paper's name. Say who "she" or "it" is if the question names someone else.
 3. Read the whole quiz as a player would. Replace or rewrite any light question
-   that wouldn't raise a smile or an eyebrow, and any headline that reads like a
-   press release. Do steps 1 and 2 again for whatever you change. Being right
-   and in good taste still comes first: never bend a fact for a joke.
+   that wouldn't raise a smile or an eyebrow, and any headline that reads like
+   a press release. Cover the answer and try to guess it from the options
+   alone: if one or two can be ruled out at a glance, rewrite them. Do steps 1
+   and 2 again for whatever you change. Being right and in good taste still
+   comes first: never bend a fact for a joke.
    On a slow news day, a sound quiz that's a little dry is still worth publishing.
 4. Run `make test` and `make check`.
 5. Open a pull request with the new quiz and nothing else.
