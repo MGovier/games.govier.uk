@@ -33,17 +33,17 @@
     },
     {
       "kind": "light",
-      "question": "A Hertfordshire hair salon was made over for the new Harry Potter series. What did people think it was turning into?",
-      "answer": "A cake shop",
+      "question": "At Witley Court’s lavish Victorian parties, what are guests said to have woken up to find outside?",
+      "answer": "The flowerbeds had all been replanted",
       "wrong": [
-        "A wand shop",
-        "An owl sanctuary",
-        "A haunted house"
+        "The lake had been filled with champagne",
+        "The lawn had been painted gold",
+        "A second mansion had been built"
       ],
-      "fact": "It was playing a bakery. The cakes all disappeared after filming, and the husband of the salon’s Clare Oakman was “quite gutted”.",
+      "fact": "Its garden team is said to have done it overnight. The Worcestershire mansion had 47 gardeners. It has five now, helped by volunteers.",
       "source": {
         "name": "BBC News",
-        "url": "https://www.bbc.co.uk/news/articles/crwy4kdd317qo"
+        "url": "https://www.bbc.co.uk/news/articles/ck20v0e7qvy4o"
       }
     },
     {
