@@ -21,9 +21,9 @@ export const hasBridges = n => n >= HARDER_FROM && (n - HARDER_FROM) % 7 === 0;
 /**
  * The effort, from grade(), that each level covers: Easy, Medium, Hard. The
  * gaps between them keep the levels clearly apart. Hard puzzles are also on a
- * bigger grid.
+ * bigger grid, and stop at 300 because beyond that they are a slog.
  */
-export const BANDS = [[20, 50], [75, 150], [180, Infinity]];
+export const BANDS = [[20, 50], [75, 150], [180, 300]];
 const SIZES = [6, 6, 7];
 const FIRST_BANDS = [[0, 8], [20, 50], [75, 200]]; // before HARDER_FROM
 
