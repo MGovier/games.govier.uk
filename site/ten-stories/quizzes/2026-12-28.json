@@ -1,0 +1,85 @@
+{
+  "previous": "2026-12-27",
+  "questions": [
+    {
+      "kind": "light",
+      "question": "A 1960s radio transmitter, still working, has an odd metal plate inside. What’s it said to be a stand-in for?",
+      "answer": "A colleague’s huge belly",
+      "wrong": ["A colleague’s sandwich tin", "A colleague’s bicycle wheel", "A colleague’s frying pan"],
+      "fact": "The story goes that it struggled on one frequency until a man called Ron leaned in. An engineer there calls the plate “Ron’s belly”.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/cm4gngpl03ezo" }
+    },
+    {
+      "kind": "headline",
+      "question": "Andy Burnham hopes to bring his dog Axel to Downing Street. What’s his plan for Axel and Larry the cat?",
+      "answer": "They should never meet",
+      "wrong": ["They’ll meet once a week, with treats", "They’ll have a trial weekend together", "They’ll be introduced through a window"],
+      "fact": "Burnham has said Axel has “an angry little man thing going on”. Insiders say Larry sometimes sleeps on a pile of Daily Telegraphs.",
+      "source": { "name": "The Guardian", "url": "https://www.theguardian.com/lifeandstyle/2026/dec/27/larry-cat-andy-burnham-no-10" }
+    },
+    {
+      "kind": "light",
+      "question": "A Scottish community bought an empty primary school for £1. What’s now in the old P6 and P7 classrooms?",
+      "answer": "A gin distillery",
+      "wrong": ["A cheese dairy", "A crazy golf course", "A dog grooming salon"],
+      "fact": "There’s a planetarium too. The blackboard in the pottery still says “Tuesday 9 February 2010, final day”.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/cqy7rremp6lmo" }
+    },
+    {
+      "kind": "headline",
+      "question": "Ruth Jones says Gavin and Stacey is over. Who’d want to watch Smithy and Nessa squabbling over what, she asked?",
+      "answer": "Who takes the bins out",
+      "wrong": ["Who ate the last bhaji", "Who’s got the TV remote", "Who left the heating on"],
+      "fact": "Jones and James Corden first meant to marry the pair off in the 2019 special, but it was “too much of a story to tell”.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/cwd00jjkvlgpo" }
+    },
+    {
+      "kind": "light",
+      "question": "A boy who saw treasure being dug up in the 1960s got a Blue Peter badge. When did his mum let him have it?",
+      "answer": "When he was about 60",
+      "wrong": ["On his 18th birthday", "On his wedding day", "When he had his first child"],
+      "fact": "She was afraid he’d lose it. What he mainly remembers from his moment of fame is two ice creams and sitting in the Tardis.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/cmy49qxjpd0ko" }
+    },
+    {
+      "kind": "light",
+      "question": "Five men drove Sinclair C5s across northern England. One said the motor was “not a massive step above” what?",
+      "answer": "A washing machine",
+      "wrong": ["A hairdryer", "A food mixer", "An electric toothbrush"],
+      "fact": "They decided the trip would have been easier by bike. One of the five owns 84 C5s.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/c6wyy9dp90vjo" }
+    },
+    {
+      "kind": "headline",
+      "question": "Upset at getting out, South Africa cricketer Aiden Markram threw his bat. It bounced over a fence and hit what?",
+      "answer": "An England fan",
+      "wrong": ["An ice cream van", "The team bus", "A TV camera"],
+      "fact": "The fan was unhurt, and South Africa apologised. In 2011, England’s Matt Prior got a warning after his bat broke a window at Lord’s.",
+      "source": { "name": "BBC Sport", "url": "https://www.bbc.co.uk/sport/cricket/articles/cq233ngvy10go" }
+    },
+    {
+      "kind": "light",
+      "question": "A beaver family in Lincolnshire had to move house in the summer drought. How did the dad move the baby?",
+      "answer": "He carried it in his mouth",
+      "wrong": ["He gave it a ride on his tail", "He pushed it along on a log", "He rolled it along the bank"],
+      "fact": "He led the family north to find deeper water. They have since begun storing branches in the river, as food for the winter.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/c8n5056d7nkzo" }
+    },
+    {
+      "kind": "light",
+      "question": "Eurostar’s London maintenance shed is 435 metres long. How do staff save time getting around it?",
+      "answer": "On pink bikes",
+      "wrong": ["On yellow scooters", "On a miniature train", "On old golf buggies"],
+      "fact": "Its lifting gear can raise a 200-metre train in one go. Eurostar has been told to make room at the depot for Virgin.",
+      "source": { "name": "The Guardian", "url": "https://www.theguardian.com/business/2026/dec/27/eurostar-virgin-share-london-depot" }
+    },
+    {
+      "kind": "light",
+      "question": "Hoylake’s lifeboat crew won a teapot in a Boxing Day tug of war. Where had the trophy once been thrown away?",
+      "answer": "In a sprout box",
+      "wrong": ["In a coal bunker", "In a ship’s bilge", "In a pub skip"],
+      "fact": "It came from a shipbuilder’s boardroom. The crew beat the local sailing club, and one of them called it “a lung buster”.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/c6rrrw1rjxevo" }
+    }
+  ]
+}
