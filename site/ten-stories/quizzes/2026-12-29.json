@@ -1,0 +1,85 @@
+{
+  "previous": "2026-12-28",
+  "questions": [
+    {
+      "kind": "light",
+      "question": "Bill Gates had a Scottish bridge champion to dinner three nights running at a tournament. What did they eat?",
+      "answer": "Hamburgers and chips",
+      "wrong": ["Lobster and champagne", "Cheese toasties and soup", "Takeaway pepperoni pizza"],
+      "fact": "They ate in Gates’s room. On a trip to a carpet convention, Barnet Shenkin also found the film star Omar Sharif sitting at the hotel bar.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/cmgee7701wnqo" }
+    },
+    {
+      "kind": "headline",
+      "question": "Beau Greaves is the first woman to reach the last 16 of the PDC World Darts Championship. What’s the snag?",
+      "answer": "She’s ranked too high for a women’s tour",
+      "wrong": ["She has to hand back her tour card", "She has to pick a new walk-on song", "She’s double-booked for the final"],
+      "fact": "She started on the board in her brother’s bedroom. In 2024 she said of a woman winning the title: “If you think that, you’re being silly.”",
+      "source": { "name": "BBC Sport", "url": "https://www.bbc.co.uk/sport/darts/articles/c8lyywrkxzz3o" }
+    },
+    {
+      "kind": "light",
+      "question": "A 1,600-year-old Roman goblet looks green, but glows red when lit through. What did a scientist burn to copy it?",
+      "answer": "Sugar",
+      "wrong": ["Seaweed", "Oak leaves", "Beeswax"],
+      "fact": "Burning it used up oxygen in the kiln. The colours come from specks of gold and silver about a thousandth of the size of a grain of sand.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/c6wy43dvdg1ro" }
+    },
+    {
+      "kind": "light",
+      "question": "PlayStation UK told fans it’s OK to throw away the box their PS5 came in. What did they find that disagreed?",
+      "answer": "Its own returns policy",
+      "wrong": ["Its own recycling guide", "Its own Christmas advert", "Its own customer helpline"],
+      "fact": "PlayStation Germany had just been mocked for asking which games people remembered unwrapping, as Sony plans to stop making discs.",
+      "source": { "name": "Eurogamer", "url": "https://www.eurogamer.net/playstation-uk-ps5-box-throw-away-returns-policy" }
+    },
+    {
+      "kind": "headline",
+      "question": "Which move from her 1976 Morecambe and Wise dance did Angela Rippon, 82, do on Strictly’s Christmas special?",
+      "answer": "A high kick",
+      "wrong": ["A cartwheel", "A headstand", "A forward roll"],
+      "fact": "She scored 38 out of 40. Another former contestant, La Voix, sang the show’s last song dressed as a Christmas tree.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/cqn4ekpk9kk1o" }
+    },
+    {
+      "kind": "light",
+      "question": "Rhesus macaque monkeys have been known to rob tourists. How do the victims get their things back?",
+      "answer": "By trading snacks for them",
+      "wrong": ["By singing to the monkeys", "By lying down and playing dead", "By offering something shinier"],
+      "fact": "City macaques also time their scavenging for when the bins are emptied. One expert’s advice if a macaque looks at you: “don’t stare back”.",
+      "source": { "name": "The Guardian", "url": "https://www.theguardian.com/environment/2026/dec/28/rhesus-macaques-monkeys-survival-success-cheeky-clever-aoe" }
+    },
+    {
+      "kind": "light",
+      "question": "MP Darren Jones used AI to make an “apocalypse app” that helps people stockpile. What did he say it cost him?",
+      "answer": "Less than a tenner",
+      "wrong": ["About fifty quid", "Just over a grand", "A month’s wages"],
+      "fact": "He made it mostly on his iPhone, in a few hours. It suggests how much drinking water and tinned food a household needs.",
+      "source": { "name": "The Guardian", "url": "https://www.theguardian.com/society/2026/dec/28/labour-darren-jones-apocalypse-app-stockpile-be-ready" }
+    },
+    {
+      "kind": "headline",
+      "question": "Sir Tony Robinson, Blackadder’s Baldrick, is joining EastEnders for two episodes. What will he get mixed up in?",
+      "answer": "One of Alfie Moon’s schemes",
+      "wrong": ["A dig under the Queen Vic", "A Mitchell family wedding", "A feud over a market stall"],
+      "fact": "He plays a man called Kenneth Churchill. Sir Tony was born in the East End, and says he felt “completely at home” on the set.",
+      "source": { "name": "BBC News", "url": "https://www.bbc.co.uk/news/articles/c65yyv74y2vqo" }
+    },
+    {
+      "kind": "light",
+      "question": "Para-discus world record holder Mike Jenkins hopes to reach the Olympics. What has he been training with?",
+      "answer": "Bowling pins",
+      "wrong": ["Frying pans", "Dustbin lids", "Car hubcaps"],
+      "fact": "The weight at the bottom of the pin pulls his arm out wide, as a good throw needs. He says it helps “while also looking very funny”.",
+      "source": { "name": "BBC Sport", "url": "https://www.bbc.co.uk/sport/olympics/articles/crx23vp2q0zgo" }
+    },
+    {
+      "kind": "light",
+      "question": "A customer wanted a cake that glowed from within, like one in an AI image. What did they suggest to the baker?",
+      "answer": "Making a hole and adding a candle",
+      "wrong": ["Baking fairy lights into the sponge", "Hiding a phone torch in the icing", "Filling it with glow sticks"],
+      "fact": "A baker in Ohio was asked for a Nutcracker music box cake with lights and, it seemed, a dancing ballerina. The budget was $75.",
+      "source": { "name": "The Guardian", "url": "https://www.theguardian.com/food/2026/dec/28/bakers-bemoan-impossible-cake-designs-inspired-by-ai" }
+    }
+  ]
+}
