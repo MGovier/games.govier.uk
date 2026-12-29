@@ -1,0 +1,155 @@
+{
+  "previous": "2026-12-29",
+  "questions": [
+    {
+      "kind": "light",
+      "question": "Rave reviews drew tourists from as far as Cambodia to Levenshulme Waterfall in Manchester. What did they find?",
+      "answer": "A puddle",
+      "wrong": [
+        "A car wash",
+        "A swimming pool slide",
+        "A pub with the same name"
+      ],
+      "fact": "Pranksters had left the reviews on Google Maps. One told visitors to bring tissues, because “it made me cry”.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/uk-news/2026/dec/29/google-pranksters-trick-tourists-levenshulme-waterfall-puddle-manchester"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "The Pope’s household has a new chow chow puppy called Max. What is he named after?",
+      "answer": "The Pope’s Latin title",
+      "wrong": [
+        "The Pope’s childhood dog",
+        "The first Swiss Guard",
+        "A Formula 1 champion"
+      ],
+      "fact": "It’s Pontifex Maximus. The Vatican says Max is “not the pope’s personal pet”, and that the whole household shares the job of looking after him.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/world/2026/dec/29/vatican-photos-papal-puppy-max-pope-leo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Ed Isaacs drew a Wolverhampton council estate. What did he add to the scene, for extra interest?",
+      "answer": "A cow",
+      "wrong": [
+        "A pyramid",
+        "A flying saucer",
+        "A palm tree"
+      ],
+      "fact": "He rarely picked up a pencil before his 60s. Now 76, he’s president of the Royal Birmingham Society of Artists.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cwp9gk218ezjo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Grace Darby danced on stage with Zara Larsson at a festival. What did a Starbucks worker do on seeing her later?",
+      "answer": "The same dance, behind the till",
+      "wrong": [
+        "Asked her to sign a muffin",
+        "Spelt her name right on the cup",
+        "Named a hot chocolate after her"
+      ],
+      "fact": "The dance goes with Lush Life, a 2015 song that took off again online. Fans who’ve danced on stage have a group chat, and Darby thinks the singer’s in it.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cm3wg23glz7do"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "Mongolia’s new spiritual leader is 11. What does he have that adds to the mystery of who he is?",
+      "answer": "A twin brother",
+      "wrong": [
+        "A body double",
+        "A ceremonial mask",
+        "A voice disguiser"
+      ],
+      "fact": "His family and Buddhist leaders haven’t said which of the twins he is. One woman of 80 travelled more than 400km to see him enthroned.",
+      "source": {
+        "name": "The Independent",
+        "url": "https://www.independent.co.uk/news/world/asia/mongolia-spiritual-leader-china-dalai-lama-b3109446.html"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Jee Choong had two weeks to write the music for a Minecraft and Shrek trailer. Where did he make it?",
+      "answer": "In his bedroom",
+      "wrong": [
+        "In a campervan",
+        "In a church hall",
+        "In a friend’s garage"
+      ],
+      "fact": "He once worked in a call centre, and studied biotechnology because a music course was too expensive. He’s also written jingles for Taco Bell UK.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cwm2jjzd2yyjo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Shahla the bearded collie was struggling with the jumps in agility contests. What helped her qualify for Crufts?",
+      "answer": "A contact lens",
+      "wrong": [
+        "A shorter fringe",
+        "A set of grippy boots",
+        "A course of hypnosis"
+      ],
+      "fact": "She’s short-sighted in one eye. Her owner says she lies on her side, ready to have the lens put in.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/ck0jxxxdny65o"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "A boy of 13 hit a 170 checkout in a £10,000 darts contest, but was told he was too young. What did he get instead?",
+      "answer": "A cardboard fish and a beanie hat",
+      "wrong": [
+        "A tin of paint and a brush",
+        "A foam dartboard and a mug",
+        "A giant cheque for £1.70"
+      ],
+      "fact": "The finish is known as the Big Fish. After Luke Littler and others took up his case, the organisers apologised and agreed to pay him his share.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cwddd7vq50l4o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Samantha Morton plays the sorceress Circe in The Odyssey. What did she once help a friend with?",
+      "answer": "His magic act",
+      "wrong": [
+        "His pig farm",
+        "His ghost tours",
+        "His joke shop"
+      ],
+      "fact": "She learnt the Pendragon trick. When she was young, she says, she was kept out of costume dramas because “she doesn’t have a period face”.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cm3ww8xqgqjlo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "A retired GP has treated players of two ancient town ball games. What does he say he’d do if he joined in?",
+      "answer": "Shatter like a cartoon character",
+      "wrong": [
+        "Get lost and miss the end",
+        "Run off home with the ball",
+        "Hide until it was over"
+      ],
+      "fact": "The games are in Ashbourne, Derbyshire, and Kirkwall, Orkney. He says the start of the Orkney one is “a little bit like West Side Story”.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cmz9dz2z81zdo"
+      }
+    }
+  ]
+}
