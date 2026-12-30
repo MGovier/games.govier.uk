@@ -1,0 +1,155 @@
+{
+  "previous": "2026-12-30",
+  "questions": [
+    {
+      "kind": "light",
+      "question": "A van driver got to Birmingham from Devon and found an unknown cat had come along for the ride. What did she do next?",
+      "answer": "Gave birth to six kittens",
+      "wrong": [
+        "Ate his Christmas turkey",
+        "Hid in the engine for a week",
+        "Got straight into another van"
+      ],
+      "fact": "The RSPCA took the family in, and named the mum Joy. It says another stowaway cat once climbed into a box and was sent through the post.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c5pvvm4v9kl7o"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "The boss of Gucci’s owner has said sorry for a leaked video. What did he say it does to its top customers?",
+      "answer": "Milks them like cows",
+      "wrong": [
+        "Shears them like sheep",
+        "Plucks them like geese",
+        "Walks them like poodles"
+      ],
+      "fact": "He was talking about people who spend up to €100,000 a year. In his apology, Luca de Meo said: “I went too far.”",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Darts legend Bobby George’s amputated toe has been auctioned for £5,000. Where had he kept it for 27 years?",
+      "answer": "In vodka, behind his bar at home",
+      "wrong": [
+        "In a frame, above his dartboard",
+        "In a trophy, on his mantelpiece",
+        "In a locket, on his gold chain"
+      ],
+      "fact": "The money is for Macmillan Cancer Support. George said his wife told him: “you’ve had some mileage out of it, haven’t you?”",
+      "source": {
+        "name": "BBC Sport",
+        "url": "https://www.bbc.co.uk/sport/darts/articles/crp33yqqpx5yo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Researchers have found something “remarkably complete” buried under a field in Gillingham, Kent. What is it?",
+      "answer": "A 1970s skatepark",
+      "wrong": [
+        "A Roman bowling alley",
+        "A Victorian roller coaster",
+        "A 1960s crazy golf course"
+      ],
+      "fact": "It was covered over in 1988, after complaints about noise. The field is now an overspill car park for a sports centre.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cw0kkjmevgpjo"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "Bodhana Sivanandan, 11, came second in the women’s World Blitz Chess Championship. What does she still use at the board?",
+      "answer": "A booster seat",
+      "wrong": [
+        "A giant chess clock",
+        "A minute’s head start",
+        "A set of lighter pieces"
+      ],
+      "fact": "She beat four grandmasters on her way to the final in Istanbul. She only learned to play during lockdown in 2020.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/sport/2026/dec/30/bodhana-sivanandan-british-chess-prodigy-world-blitz-final"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "In 1926, two men landed a plane on top of Helvellyn in the Lake District. How did they take off again?",
+      "answer": "They flew straight off the edge",
+      "wrong": [
+        "They were launched by catapult",
+        "They were towed by a racing car",
+        "They rolled it down on a sledge"
+      ],
+      "fact": "The plane plummeted for a few seconds before it began to climb. The idea came up at a London dinner party, as a publicity stunt.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cm9wwjerwq9qo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "A choir in Southport is for people who’ve been told they can’t sing. What’s its only rule?",
+      "answer": "Nobody sings on their own",
+      "wrong": [
+        "Nobody looks at the audience",
+        "Nobody sings above a whisper",
+        "Nobody brings their family"
+      ],
+      "fact": "Its founder put out 15 chairs for the first rehearsal, and 55 people came. One member said: “In my head, I sound like Whitney Houston.”",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/crlyygqey511o"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "Which singer has a US number one album again after nearly 69 years, the longest gap on record?",
+      "answer": "Bing Crosby",
+      "wrong": [
+        "Frank Sinatra",
+        "Dean Martin",
+        "Elvis Presley"
+      ],
+      "fact": "It’s a compilation called Ultimate Christmas. Nat King Cole was at number two, his highest place since 1957.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/music/2026/dec/28/bing-crosby-us-no-1-album-ultimate-christmas-chart-record"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "A man who owns over 400 military vehicles spent two weeks filming a Bond film. How much of him is on screen?",
+      "answer": "His arm, for a split second",
+      "wrong": [
+        "His boots, for one explosion",
+        "His elbow, behind Halle Berry",
+        "His shadow, on a hangar wall"
+      ],
+      "fact": "Nick Mead also drove Top Gear’s presenters through London in a tank. He says Jeremy Clarkson asked for a U-turn just before Tower Bridge.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cr930wj9nxweo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "A ringmaster aged 90 remembers the late Queen bringing Charles to the circus. Why did she shout at him to come back?",
+      "answer": "He’d run off to see the elephants",
+      "wrong": [
+        "He’d climbed into the clowns’ car",
+        "He’d joined in with the acrobats",
+        "He’d walked off in a top hat"
+      ],
+      "fact": "Norman Barrett is well known for his budgerigar act. In 2010 he became the first circus ringmaster to be given an honour.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/ckedd07qj1xzo"
+      }
+    }
+  ]
+}
