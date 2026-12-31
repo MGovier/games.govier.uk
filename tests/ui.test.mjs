@@ -280,6 +280,10 @@ test('tracing a word never scrolls the page or selects anything', () => {
   }
 });
 
+test('Squiggle cancels the touches of a drag, or Chrome ignores the next tap', () => {
+  assert.match(read('squiggle/game.js'), /addEventListener\('touchmove', e => \{ if \(drag\?\.moved\) e\.preventDefault\(\); \}, \{ passive: false \}\);/);
+});
+
 test('Squiggle reloads when out of date, without saving over the other tab', () => {
   const js = read('squiggle/game.js');
   const stale = js.indexOf('watchForChanges(dayKey(n), () => { stale = true; location.reload(); });');
