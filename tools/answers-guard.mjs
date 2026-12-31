@@ -8,7 +8,7 @@
 //   node tools/answers-guard.mjs --sorted <old site/sorted> <new site/sorted>
 //   node tools/answers-guard.mjs --sorted-first <new site/sorted>   (no old version yet)
 //
-// and the same with --one-line, --crossword and their -first forms.
+// and the same with --one-line, --crossword, --squiggle and their -first forms.
 //
 // The launch date is read from the old version (day.js, or the launch
 // date in the old folder), so moving it cannot reopen the list. Before launch the
@@ -25,6 +25,7 @@ const PROTECTED_AHEAD = 1; // also protect tomorrow's puzzle
 export const SORTED = { flag: '--sorted', name: 'Sorted', launch: 'SORTED_LAUNCH' };
 export const ONE_LINE = { flag: '--one-line', name: 'One Line', launch: 'ONE_LINE_LAUNCH' };
 export const CROSSWORD = { flag: '--crossword', name: 'Mini Crossword', launch: 'CROSSWORD_LAUNCH' };
+export const SQUIGGLE = { flag: '--squiggle', name: 'Squiggle', launch: 'SQUIGGLE_LAUNCH' };
 
 /** Problems with replacing `oldList` by `newList` on `today`; empty if none. */
 export function checkAnswers(oldList, newList, launch, today) {
@@ -87,7 +88,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     console.error(`Usage: node tools/answers-guard.mjs ${text}`);
     process.exit(2);
   };
-  const game = [SORTED, ONE_LINE, CROSSWORD].find(g => [g.flag, `${g.flag}-first`].includes(args[0]));
+  const game = [SORTED, ONE_LINE, CROSSWORD, SQUIGGLE].find(g => [g.flag, `${g.flag}-first`].includes(args[0]));
   let problems;
   if (game && args[0] !== game.flag) {
     if (!args[1]) usage(`${args[0]} <new game folder>`);

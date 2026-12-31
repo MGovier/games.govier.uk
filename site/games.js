@@ -11,6 +11,8 @@ import { schedule as sortedSchedule } from './sorted/schedule.js';
 import { homeStatus as oneLineStatus } from './one-line/state.js';
 import { homeStatus as crosswordStatus } from './mini-crossword/state.js';
 import { schedule as crosswordSchedule } from './mini-crossword/schedule.js';
+import { homeStatus as squiggleStatus } from './squiggle/state.js';
+import { schedule as squiggleSchedule } from './squiggle/schedule.js';
 import { homeStatus as tenStoriesStatus } from './ten-stories/state.js';
 import { loadQuiz } from './ten-stories/quizzes.js';
 
@@ -48,6 +50,15 @@ export const GAMES = [
     sample: ['black', '', '', '', 'black'],
     status: crosswordStatus,
     schedule: crosswordSchedule,
+  },
+  {
+    id: 'squiggle',
+    name: 'Squiggle',
+    blurb: 'Trace the words that fit the theme',
+    path: '/squiggle/',
+    sample: ['heat-1', 'heat-1', 'heat-2', 'heat-2', 'heat-2'],
+    status: squiggleStatus,
+    schedule: squiggleSchedule,
   },
   {
     id: 'ten-stories',

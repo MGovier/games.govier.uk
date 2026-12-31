@@ -46,6 +46,7 @@ const site = game => fileURLToPath(new URL(`../../site/${game}`, import.meta.url
 
 export const sortedPuzzles = async () => (await readPuzzles(site('sorted'), 'SORTED_LAUNCH')).puzzles;
 export const crosswords = async () => (await readPuzzles(site('mini-crossword'), 'CROSSWORD_LAUNCH')).puzzles;
+export const squiggles = async () => (await readPuzzles(site('squiggle'), 'SQUIGGLE_LAUNCH')).puzzles;
 
 /** Load every month of `schedule`, so all its puzzles can be played. */
 export async function loadAll(schedule) {

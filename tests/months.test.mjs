@@ -172,11 +172,11 @@ test("the head start is on the puzzle's month, by the UK date", () => {
 
 test('each page that needs a month has the head start, and the cache rule covers it', () => {
   const headers = read('_headers');
-  for (const game of ['sorted', 'mini-crossword']) {
+  for (const game of ['sorted', 'mini-crossword', 'squiggle']) {
     assert.match(read(`${game}/index.html`), new RegExp(`<script async src="/shared/preload-month.js" data-games="${game}"></script>`));
     assert.match(headers, new RegExp(`^/${game}/puzzles/\\*\\n  Cache-Control: public, max-age=3600$`, 'm'));
   }
-  assert.match(read('index.html'), /data-games="sorted mini-crossword"/);
+  assert.match(read('index.html'), /data-games="sorted mini-crossword squiggle"/);
 });
 
 test("the homepage doesn't load Five Letters' list of guesses", () => {

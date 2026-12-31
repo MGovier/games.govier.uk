@@ -11,3 +11,5 @@
   Cache-Control: public, max-age=3600
 /mini-crossword/puzzles/*
   Cache-Control: public, max-age=3600
+/squiggle/puzzles/*
+  Cache-Control: public, max-age=3600

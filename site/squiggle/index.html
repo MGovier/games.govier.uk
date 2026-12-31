@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Squiggle · Daily Puzzles</title>
+  <meta name="description" content="Trace the hidden words that fit the day’s theme, round every bend. A new puzzle every day.">
+  <meta property="og:title" content="Squiggle">
+  <meta property="og:description" content="Trace the hidden words that fit the day’s theme, round every bend. A new puzzle every day.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://games.govier.uk/squiggle/">
+  <meta property="og:image" content="https://games.govier.uk/og.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/shared/theme-init.js"></script>
+  <script src="/shared/season-init.js"></script>
+  <script async src="/shared/preload-month.js" data-games="squiggle"></script>
+  <link rel="preload" href="/shared/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/shared/theme.css">
+  <link rel="stylesheet" href="/shared/season.css">
+  <link rel="stylesheet" href="/shared/calendar.css">
+  <link rel="stylesheet" href="/squiggle/game.css">
+  <!-- Everything the script imports; tests/preload.test.mjs checks the list. -->
+  <link rel="modulepreload" href="/squiggle/logic.js">
+  <link rel="modulepreload" href="/squiggle/schedule.js">
+  <link rel="modulepreload" href="/shared/schedule.js">
+  <link rel="modulepreload" href="/shared/day.js">
+  <link rel="modulepreload" href="/squiggle/state.js">
+  <link rel="modulepreload" href="/shared/clock.js">
+  <link rel="modulepreload" href="/shared/game-stats.js">
+  <link rel="modulepreload" href="/shared/streak.js">
+  <link rel="modulepreload" href="/shared/tally.js">
+  <link rel="modulepreload" href="/shared/storage.js">
+  <link rel="modulepreload" href="/shared/changes.js">
+  <link rel="modulepreload" href="/shared/new-day.js">
+  <link rel="modulepreload" href="/shared/calendar.js">
+  <link rel="modulepreload" href="/shared/theme.js">
+  <link rel="modulepreload" href="/shared/effects.js">
+  <link rel="modulepreload" href="/shared/season.js">
+  <script type="module" src="/squiggle/game.js"></script>
+</head>
+<body class="game-page">
+  <div class="status-bar" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true"></div>
+  <main class="page game loading">
+    <div class="topbar">
+      <a class="back" href="/">← Daily Puzzles</a>
+      <div class="actions">
+        <button class="icon-button" id="help-open" type="button" aria-label="How to play">?</button>
+        <button class="icon-button" id="stats-open" type="button" aria-label="Statistics">
+          <svg class="stats-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20V15"/></svg>
+        </button>
+        <button class="icon-button" id="calendar-open" type="button" aria-label="Calendar">
+          <svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8.5 3v5M15.5 3v5"/></svg>
+        </button>
+        <button class="icon-button toggle" type="button" aria-label="Switch theme">
+          <span class="toggle-icons" aria-hidden="true">
+            <svg class="icon-moon" viewBox="0 0 32 32"><path d="M21 4a12 12 0 1 0 7 17A10 10 0 0 1 21 4z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><line x1="16" y1="25.5" x2="16" y2="29.5"/><line x1="2.5" y1="16" x2="6.5" y2="16"/><line x1="25.5" y1="16" x2="29.5" y2="16"/><line x1="6.5" y1="6.5" x2="9.3" y2="9.3"/><line x1="22.7" y1="22.7" x2="25.5" y2="25.5"/><line x1="6.5" y1="25.5" x2="9.3" y2="22.7"/><line x1="22.7" y1="9.3" x2="25.5" y2="6.5"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <header class="game-head">
+      <h1><span class="title-squiggle">Squiggle</span></h1>
+      <p class="meta" id="meta"></p>
+    </header>
+    <p class="past" id="past" hidden>This is an earlier puzzle. <a id="today-link" href="/squiggle/">Play today&rsquo;s</a></p>
+
+    <div class="clue" id="clue">
+      <p class="clue-label" id="clue-label">Today&rsquo;s theme</p>
+      <p class="clue-text" id="clue-text"></p>
+      <p class="clue-theme" id="clue-theme" hidden></p>
+    </div>
+
+    <div class="status" id="status">
+      <p class="count" id="count"></p>
+      <button class="button quiet" id="hint" type="button">Hint</button>
+    </div>
+    <p class="tracing" id="tracing"></p>
+
+    <div class="board" id="board">
+      <svg class="lines" id="lines" aria-hidden="true"></svg>
+      <div class="grid" id="grid" role="group" aria-label="Letters"></div>
+    </div>
+
+    <ul class="words" id="words" aria-label="Words"></ul>
+
+    <div class="no-puzzle" id="no-puzzle" hidden>
+      <h2 id="no-puzzle-title">No puzzle today</h2>
+      <p id="no-puzzle-text">New ones are on the way. Check back soon.</p>
+      <button class="button" id="retry" type="button" hidden>Try again</button>
+      <a class="button" href="/">Back to Daily Puzzles</a>
+    </div>
+    <noscript><p>Squiggle needs JavaScript to run.</p></noscript>
+  </main>
+
+  <p class="visually-hidden" id="announce" aria-live="polite"></p>
+  <div class="fx" aria-hidden="true"></div>
+
+  <dialog class="panel" id="help" aria-labelledby="help-title">
+    <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
+    <h2 id="help-title" tabindex="-1" autofocus>How to play</h2>
+    <svg class="example" viewBox="0 0 300 200" role="img" aria-label="Example: the word PIXEL traced along a line that bends">
+      <polyline class="edge" points="50,50 50,150 150,150 250,50 250,150"/><circle class="spot-edge" cx="50" cy="50" r="36"/><circle class="spot-edge" cx="50" cy="150" r="36"/><circle class="spot-edge" cx="150" cy="150" r="36"/><circle class="spot-edge" cx="250" cy="50" r="36"/><circle class="spot-edge" cx="250" cy="150" r="36"/>
+      <polyline class="line ink-1" points="50,50 50,150 150,150 250,50 250,150"/><circle class="spot ink-1" cx="50" cy="50" r="36"/><circle class="spot ink-1" cx="50" cy="150" r="36"/><circle class="spot ink-1" cx="150" cy="150" r="36"/><circle class="spot ink-1" cx="250" cy="50" r="36"/><circle class="spot ink-1" cx="250" cy="150" r="36"/>
+      <g class="ink-1"><text x="50" y="52">P</text><text x="50" y="152">I</text><text x="150" y="152">X</text><text x="250" y="52">E</text><text x="250" y="152">L</text></g>
+      <text class="spare" x="150" y="52">O</text>
+    </svg>
+    <p>Find the words that fit the theme. Drag through the letters, or tap them one by one. Lines can bend any way, diagonals included, and you can trace a word from either end.</p>
+    <p>Every letter belongs to exactly one word. The numbers under the grid are the lengths of the words still to find: <strong>2, 6</strong> means two words, like MR BLOBBY.</p>
+    <p>There&rsquo;s no clock and wrong guesses are free. If you&rsquo;re stuck, <strong>Hint</strong> shows where a word starts, and a second hint shows all its letters.</p>
+    <p class="keys-help">On a keyboard, move with the arrow keys and press Enter to pick a letter. Press it again on the last letter to finish, or Escape to start again.</p>
+    <p class="small">There&rsquo;s a new puzzle at midnight, UK time. Missed a day? Open the calendar to play it. Progress is saved only in this browser.</p>
+    <button class="button" type="button" data-close>Let&rsquo;s play</button>
+  </dialog>
+
+  <dialog class="panel" id="results" aria-labelledby="results-title">
+    <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
+    <h2 id="results-title">Statistics</h2>
+    <p id="results-detail" hidden></p>
+    <dl class="stats">
+      <div><dt>Finished</dt><dd id="stat-played">0</dd></div>
+      <div><dt>Streak</dt><dd id="stat-current">0</dd></div>
+      <div><dt>Best</dt><dd id="stat-best">0</dd></div>
+    </dl>
+    <h3>Hints taken</h3>
+    <ol class="dist" id="dist"></ol>
+    <div class="results-foot" id="results-foot" hidden>
+      <p class="next" id="next">Next puzzle in <strong id="countdown">--:--:--</strong></p>
+      <button class="button" id="copy" type="button">Copy result</button>
+      <button class="button quiet" id="results-calendar" type="button" hidden>Open calendar</button>
+      <p class="copied" id="copied" role="status"></p>
+      <div class="copy-fallback" id="copy-fallback" hidden>
+        <label for="copy-text">Copy this text</label>
+        <textarea id="copy-text" rows="5" readonly></textarea>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="panel" id="calendar" aria-labelledby="calendar-heading">
+    <button class="icon-button panel-close" type="button" aria-label="Close">×</button>
+    <h2 id="calendar-heading">Calendar</h2>
+  </dialog>
+</body>
+</html>

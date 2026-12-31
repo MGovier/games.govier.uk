@@ -1,4 +1,4 @@
-.PHONY: node test check serve words guard guard-sorted guard-sorted-first guard-one-line guard-one-line-first guard-crossword guard-crossword-first guard-ten-stories puzzles crosswords crossword-grids one-line
+.PHONY: node test check serve words guard guard-sorted guard-sorted-first guard-one-line guard-one-line-first guard-crossword guard-crossword-first guard-squiggle guard-squiggle-first guard-ten-stories puzzles crosswords crossword-grids one-line squiggle
 
 node:
 	tools/install-node.sh
@@ -37,6 +37,12 @@ guard-crossword:
 guard-crossword-first:
 	.bin/node tools/answers-guard.mjs --crossword-first site/mini-crossword
 
+guard-squiggle:
+	.bin/node tools/answers-guard.mjs --squiggle "$(OLD_SITE)/squiggle" site/squiggle
+
+guard-squiggle-first:
+	.bin/node tools/answers-guard.mjs --squiggle-first site/squiggle
+
 guard-ten-stories:
 	.bin/node tools/quizzes/check.mjs "$(OLD_SITE)/ten-stories" site/ten-stories "$(CHANGES)"
 
@@ -51,3 +57,6 @@ crossword-grids:
 
 one-line:
 	.bin/node tools/one-line/generate.mjs $(COUNT)
+
+squiggle:
+	.bin/node tools/squiggle/generate.mjs $(FROM)
