@@ -218,6 +218,10 @@ board.addEventListener('pointermove', e => {
   else draw();
 });
 
+// Chrome takes a drag for a scroll, even here where nothing scrolls, and then
+// ignores the next tap, such as one on Hint.
+board.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, { passive: false });
+
 for (const type of ['pointerup', 'pointercancel']) {
   board.addEventListener(type, e => {
     if (e.pointerId !== drag?.id) return;
