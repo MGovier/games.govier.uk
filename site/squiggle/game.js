@@ -50,12 +50,13 @@ function svgEl(tag, className, attributes = {}) {
   return e;
 }
 
-const middle = c => [(c % COLUMNS) * 100 + 50, Math.floor(c / COLUMNS) * 100 + 50];
+// Lines are drawn with columns 100 wide and rows to match the shape of the grid.
+let rowHeight = 100;
+const middle = c => [(c % COLUMNS) * 100 + 50, (Math.floor(c / COLUMNS) + 0.5) * rowHeight];
 const ink = word => `ink-${(word % COLOURS) + 1}`;
 const letters = []; // a button for each square
 
 function buildBoard() {
-  $('lines').setAttribute('viewBox', `0 0 ${COLUMNS * 100} ${ROWS * 100}`);
   [...game.puzzle.grid.join('')].forEach((letter, c) => {
     const b = el('button', 'letter', letter);
     b.type = 'button';
@@ -64,7 +65,17 @@ function buildBoard() {
     letters.push(b);
   });
   grid.append(...letters);
+  // The grid has no size until the styles arrive, which can be after this runs.
+  new ResizeObserver(() => { fitLines(); draw(); }).observe(grid);
 }
+
+function fitLines() {
+  if (!grid.clientWidth || !grid.clientHeight) return;
+  rowHeight = (100 * COLUMNS * grid.clientHeight) / (ROWS * grid.clientWidth);
+  $('lines').setAttribute('viewBox', `0 0 ${COLUMNS * 100} ${ROWS * rowHeight}`);
+}
+
+const progress = () => `${game.found.length} of ${game.puzzle.words.length} words found`;
 
 /** A line along `cells` with a spot on each, so its way through them is clear. The outline goes under it all. */
 function lineEls(cells, className) {
@@ -104,7 +115,6 @@ function draw() {
     b.setAttribute('aria-pressed', String(on));
     b.setAttribute('aria-disabled', String(isFound));
   });
-  $('count').textContent = `${found.length} of ${words.length} words found`;
   $('words').replaceChildren(...words.map(([text], i) => {
     if (found.includes(i)) return el('li', ink(i), text);
     const li = el('li', '', lengths(text));
@@ -116,10 +126,14 @@ function draw() {
   document.querySelector('.game').classList.toggle('over', done);
 }
 
-/** Show the letters traced so far, or a `message` in their place. */
+let messageTimer;
+
+/** Show a `message` for a moment, or else the letters traced so far, or how many words are found. */
 function tell(message = '') {
-  $('tracing').textContent = message || spell(game.puzzle, path);
-  $('tracing').classList.toggle('message', message !== '');
+  clearTimeout(messageTimer);
+  if (message) messageTimer = setTimeout(tell, 2500);
+  $('tracing').textContent = message || spell(game.puzzle, path) || progress();
+  $('tracing').classList.toggle('message', message !== '' || !path.length);
 }
 
 function announce(text) {
@@ -155,7 +169,7 @@ function finish() {
   const [text, order] = game.puzzle.words[word];
   draw();
   tell(text);
-  announce(`Found ${text}. ${$('count').textContent}.`);
+  announce(`Found ${text}. ${progress()}.`);
   order.forEach((c, i) => play(letters[c], currentTheme(), 'win', i / 2));
   if (event === 'won') win();
 }
@@ -217,6 +231,10 @@ window.addEventListener('pointermove', e => {
     tell();
   }
 });
+
+// Chrome takes a drag for a scroll, even here where nothing scrolls, and then
+// ignores the next tap, such as one on Hint. A tap that wobbles is left alone.
+grid.addEventListener('touchmove', e => { if (drag?.moved) e.preventDefault(); }, { passive: false });
 
 window.addEventListener('pointerup', e => {
   if (e.pointerId !== drag?.id) return;
@@ -408,7 +426,7 @@ $('meta').textContent = `${game ? `#${n} · ` : ''}${shortDate(day)}`;
 $('past').hidden = day === today;
 
 if (!game) {
-  for (const id of ['clue', 'status', 'tracing', 'board', 'words']) $(id).hidden = true;
+  for (const id of ['clue', 'tracing', 'board', 'words']) $(id).hidden = true;
   $('no-puzzle').hidden = false;
   if (n < 1) {
     $('no-puzzle-title').textContent = 'Coming soon';
@@ -425,6 +443,7 @@ if (!game) {
   $('clue-text').textContent = game.puzzle.clue;
   buildBoard();
   draw();
+  tell();
   if (isDone(game)) {
     setTimeout(showResults, 350);
   } else if (!store.get('squiggle:seen-help', false)) {
