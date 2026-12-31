@@ -210,6 +210,10 @@ test('drawing a line never scrolls the page or selects anything', () => {
   assert.match(block, /-webkit-touch-callout: none/);
 });
 
+test('One Line cancels the touches of a drag, or Chrome ignores the next tap', () => {
+  assert.match(read('one-line/game.js'), /addEventListener\('touchmove', e => \{ if \(drag\) e\.preventDefault\(\); \}, \{ passive: false \}\);/);
+});
+
 test('One Line reloads when out of date, without saving over the other tab', () => {
   const js = read('one-line/game.js');
   const stale = js.indexOf('watchForChanges(dayKey(n), () => { stale = true; location.reload(); });');
