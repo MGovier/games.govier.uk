@@ -21,7 +21,6 @@
 
 .clue { margin: 4px 2px 0; }
 .clue p { margin: 0; }
-.clue-label { font-size: 13px; color: var(--muted); }
 .clue-text { font-family: "Bricolage", system-ui, sans-serif; font-size: 20px; font-weight: 800; line-height: 1.2; }
 .clue-theme { color: var(--muted); }
 

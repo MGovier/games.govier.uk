@@ -422,7 +422,6 @@ if (!game) {
   }
   $('stats-open').hidden = true;
 } else {
-  $('clue-label').textContent = day === today ? 'Today’s theme' : 'The theme';
   $('clue-text').textContent = game.puzzle.clue;
   buildBoard();
   draw();
