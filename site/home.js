@@ -91,12 +91,6 @@ async function render() {
     if (b && !popped.has(id)) popBadge(b, currentTheme());
     if (b) popped.add(id);
   }
-  const soon = el('div', 'card soon');
-  soon.setAttribute('aria-hidden', 'true');
-  const mini = el('div', 'mini');
-  for (let i = 0; i < 5; i++) mini.append(el('i'));
-  soon.append(mini, el('h2', '', 'More soon'), el('p', 'blurb', 'Another brain game is on its way'));
-  list.append(soon);
   if (focused >= 0) list.children[focused].focus({ preventScroll: true });
 }
 

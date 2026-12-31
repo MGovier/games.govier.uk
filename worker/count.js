@@ -14,6 +14,7 @@ export const GAMES = {
   sorted: 'Sorted',
   'one-line': 'One Line',
   'mini-crossword': 'Mini Crossword',
+  squiggle: 'Squiggle',
   'ten-stories': 'Ten Stories',
 };
 const EVENTS = ['started', 'completed'];

@@ -39,8 +39,6 @@
 .card .blurb { margin: 0; font-size: 14px; color: var(--muted); }
 .card .status { margin: 12px 0 0; font-weight: 700; font-size: 14px; }
 
-.card.soon { opacity: 0.55; }
-
 /* One Line's preview squares, filled as the line grows. */
 .mini .track { background: var(--accent) !important; }
 

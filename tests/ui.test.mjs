@@ -60,7 +60,7 @@ test('Five Letters tiles stay readable on very short screens', () => {
 
 test('quick taps anywhere in a game do not zoom the page, but pinching still can', () => {
   assert.match(read('shared/base.css'), /\n\.game-page \{ touch-action: manipulation; \}/);
-  for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword', 'ten-stories']) {
+  for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword', 'squiggle', 'ten-stories']) {
     const html = read(`${game}/index.html`);
     assert.match(html, /<body class="game-page">/, game);
     assert.doesNotMatch(html, /user-scalable|maximum-scale/, game);
@@ -150,7 +150,7 @@ test('Sorted shows a puzzle number only when there is a puzzle', () => {
 
 // ---- calendar and past puzzles ----
 
-for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword', 'ten-stories']) {
+for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword', 'squiggle', 'ten-stories']) {
   test(`${game}: the page has the calendar and the parts for past puzzles`, () => {
     const html = read(`${game}/index.html`);
     assert.match(html, /<link rel="stylesheet" href="\/shared\/calendar\.css">/);
@@ -181,7 +181,7 @@ test("the calendar marks the puzzle being shown as this page, not as today's dat
   assert.match(read('shared/calendar.js'), /setAttribute\('aria-current', 'page'\)/);
 });
 
-for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword', 'ten-stories']) {
+for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword', 'squiggle', 'ten-stories']) {
   test(`${game}: the results never open by themselves over another panel`, () => {
     const js = read(`${game}/game.js`);
     assert.match(js, /function showResults\(\) \{\n  if \(!document\.querySelector\('dialog\[open\]'\)\) openResults\(\);/);
@@ -189,7 +189,7 @@ for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword', 'ten
   });
 }
 
-for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword', 'ten-stories']) {
+for (const game of ['five-letters', 'sorted', 'one-line', 'mini-crossword', 'squiggle', 'ten-stories']) {
   test(`${game}: the help opens at the top, not at the button below it`, () => {
     const help = /<dialog class="panel" id="help"[\s\S]*?<\/dialog>/.exec(read(`${game}/index.html`))[0];
     assert.match(help, /<h2 id="help-title" tabindex="-1" autofocus>/);
@@ -266,4 +266,30 @@ test('Ten Stories reloads when out of date, without saving over the other tab', 
 
 test('Ten Stories only ever shows a quiz as text', () => {
   assert.doesNotMatch(read('ten-stories/game.js'), /innerHTML|insertAdjacentHTML|outerHTML/);
+});
+
+// ---- Squiggle ----
+
+test('tracing a word never scrolls the page or selects anything', () => {
+  const css = read('squiggle/game.css');
+  for (const sel of ['.grid', '.letter']) {
+    const block = new RegExp(`\\n\\${sel} \\{([^}]*)\\}`).exec(css)[1];
+    assert.match(block, /touch-action: none/, sel);
+    assert.match(block, /-webkit-user-select: none/, sel);
+    assert.match(block, /-webkit-touch-callout: none/, sel);
+  }
+});
+
+test('Squiggle reloads when out of date, without saving over the other tab', () => {
+  const js = read('squiggle/game.js');
+  const stale = js.indexOf('watchForChanges(dayKey(n), () => { stale = true; location.reload(); });');
+  assert.ok(stale > 0);
+  assert.ok(stale < js.indexOf('if (day === today) watchForNewDay('));
+  assert.match(js, /if \(!stale\) saveDay\(/);
+});
+
+test('Squiggle borrows no other game\'s name', () => {
+  for (const f of ['squiggle/game.js', 'squiggle/index.html', 'squiggle/game.css']) {
+    assert.doesNotMatch(read(f), /\bStrands\b|spangram|Boggle/i, f);
+  }
 });

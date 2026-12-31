@@ -66,7 +66,7 @@ test('the totals are added up by day, game, device and country', async () => {
     range: 30,
     today: TODAY,
     days: [row(TODAY, 1234, 800), row(yesterday, 6)],
-    games: [row('Sorted', 1206, 800), row('One Line', 34), row('Five Letters', 0), row('Mini Crossword', 0), row('Ten Stories', 0)],
+    games: [row('Sorted', 1206, 800), row('One Line', 34), row('Five Letters', 0), row('Mini Crossword', 0), row('Squiggle', 0), row('Ten Stories', 0)],
     devices: [row('mobile', 1200, 800), row('desktop', 40)],
     countries: [row('GB', 1200, 800), row('FR', 34), row('XX', 6)],
   });

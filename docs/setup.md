@@ -145,6 +145,22 @@ batch before then.
 The rules for [Sorted puzzles](#sorted-puzzles) apply here too: the list is
 append-only, clues included, and `CROSSWORD_LAUNCH` never changes.
 
+## Squiggle puzzles
+
+Squiggle's puzzles are in `site/squiggle/puzzles/`, in a file for each month
+like Sorted's. Puzzle *n* is counted from `SQUIGGLE_LAUNCH` (2026-12-14, the
+same first day as the other games) in `site/squiggle/schedule.js`, which also
+has `SQUIGGLE_LAST`. The themes are written by hand in
+`tools/squiggle/themes.txt`, and `make squiggle` fits them into grids;
+[Writing Squiggle puzzles](squiggle-puzzle-guide.md) says how.
+
+The first batch holds 97 puzzles, and the last is played on 2027-03-20, the
+same day as Sorted's. After that the game says "Back soon", so add the next
+batch before then.
+
+The rules for [Sorted puzzles](#sorted-puzzles) apply here too: the list is
+append-only, and `SQUIGGLE_LAUNCH` never changes.
+
 ## The news quiz
 
 Ten Stories has a quiz for each day in `site/ten-stories/quizzes/`, written the

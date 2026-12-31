@@ -69,6 +69,12 @@ jobs:
             echo "No crosswords in $PREVIOUS yet, so checking the launch date."
             make guard-crossword-first
           fi
+          if [ -d "$OLD_SITE/squiggle" ]; then
+            make guard-squiggle OLD_SITE="$OLD_SITE"
+          else
+            echo "No Squiggle puzzles in $PREVIOUS yet, so checking the launch date."
+            make guard-squiggle-first
+          fi
           # A quiz is written each night from other sites' news and merged
           # without being read, so it must change nothing but itself.
           if [ -d "$OLD_SITE/ten-stories" ]; then
