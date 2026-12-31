@@ -1,0 +1,155 @@
+{
+  "previous": "2026-12-31",
+  "questions": [
+    {
+      "kind": "light",
+      "question": "What did Claudia Winkleman ask if she could wear in every shot of the new series of The Traitors?",
+      "answer": "A pair of waders",
+      "wrong": [
+        "A suit of armour",
+        "A velvet cape",
+        "Fluffy slippers"
+      ],
+      "fact": "The answer was “not really”. She says this year’s outfits are inspired by Bob Mortimer and Paul Whitehouse’s fishing show, with big jumpers and huge wellies.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/credqd1jz2lxo"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "BT is changing how all 10,000 of its phone boxes work by early 2027. What’s new?",
+      "answer": "UK calls will be free",
+      "wrong": [
+        "They’ll only take cards",
+        "They’ll make video calls",
+        "Calls will be cut off after a minute"
+      ],
+      "fact": "Nearly 8,000 phone boxes have been taken over by communities since 2008. Some are now mini-libraries, art galleries or plant displays.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/business/2026/dec/31/bt-to-scrap-charges-at-all-its-uk-phone-boxes"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "If there’s enough snow, keepers at a Staffordshire park build the polar bears a big snowman. What do the bears do?",
+      "answer": "Destroy it in about two seconds",
+      "wrong": [
+        "Steal its carrot and run away",
+        "Curl up behind it for a nap",
+        "Roll it into their pool"
+      ],
+      "fact": "The keepers also hide vegetables for animals to find. Red pandas like the snow too, but some of the newer animals are “not too sure what’s going on”.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cq2330rm4p90o"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "Wallace & Gromit creator Nick Park has been knighted. How did he describe the CBE he got in 1997?",
+      "answer": "A Blue Peter badge for grown-ups",
+      "wrong": [
+        "A gold star from the headteacher",
+        "A medal for playing with clay",
+        "A very posh fridge magnet"
+      ],
+      "fact": "He found out about the knighthood while watching Question Time with his wife. He said they looked at each other “gobsmacked, thinking ‘Is this a joke?’”",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cqx22g7npx1go"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Valve has cancelled February’s Steam Next Fest, which features demos of games. Why?",
+      "answer": "Too many games were submitted",
+      "wrong": [
+        "Too few games were finished",
+        "Hackers leaked all the demos",
+        "It clashed with a GTA 6 update"
+      ],
+      "fact": "Players mostly stuck to older games. Just 10% of the time spent playing on Steam in 2026 went on games released that year.",
+      "source": {
+        "name": "Eurogamer",
+        "url": "https://www.eurogamer.net/steam-best-of-2026-most-played-top-sellers"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "The Slosh is a line dance loved in the west of Scotland. What did a 1972 magazine say its moves were better for?",
+      "answer": "Wiping your shoes on a doormat",
+      "wrong": [
+        "Stamping out a small fire",
+        "Shaking a wasp out of your trousers",
+        "Squashing grapes to make wine"
+      ],
+      "fact": "One dancer suggested to the magazine, Melody Maker, that drinking “several pints of strong ale” just beforehand would improve the experience.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cqm251em2zlko"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "Wildcats have bred in the wild in England for the first time in over a century. Which animal is it hoped they’ll see off?",
+      "answer": "Grey squirrels",
+      "wrong": [
+        "Urban foxes",
+        "Feral pigeons",
+        "Muntjac deer"
+      ],
+      "fact": "The group behind them hopes that could let red squirrels return. In the 1600s, wildcats were hunted to stop them killing rabbits, which were valued for their fur and meat.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cmx22y85enewo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "A young South African scored the winner against George Best’s team in the 1970s. What did Best say as they walked off?",
+      "answer": "“That wasn’t in the script”",
+      "wrong": [
+        "“You owe me a drink for that”",
+        "“I let you have that one”",
+        "“Enjoy it, it won’t last”"
+      ],
+      "fact": "The scorer, Colin Gie, also trained with England’s Gordon Banks at Stoke. Banks stopped nearly everything, but was disappointed to have let two shots in.",
+      "source": {
+        "name": "BBC Sport",
+        "url": "https://www.bbc.co.uk/sport/football/articles/crz66p11d6j8o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Susan Boyle has a jacket from Timothée Chalamet that fits her “like a glove”. What does she plan to do with it?",
+      "answer": "Put it up on her wall",
+      "wrong": [
+        "Wear it on her next tour",
+        "Auction it for charity",
+        "Swap it for one of Elvis’s"
+      ],
+      "fact": "She’d also like to sing a Bond theme. Asked about it, she said: “My name is Boyle. Susan Boyle. Shaken, but not stirred...”",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c8933pzyr930o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "If we picked up a signal from aliens, an Oxford astrophysicist thinks everybody would shrug and say what?",
+      "answer": "“Well, I told you so”",
+      "wrong": [
+        "“They took their time”",
+        "“Is that all they said?”",
+        "“Tell them we’re out”"
+      ],
+      "fact": "Andrew Siemion says about half the people on Earth already believe aliens are visiting. Other scientists plan to look for asteroids that may be spaceships.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/science/2026/dec/31/scientists-taking-ingenious-steps-in-search-for-aliens"
+      }
+    }
+  ]
+}
