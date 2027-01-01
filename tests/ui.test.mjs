@@ -262,7 +262,7 @@ test('Mini Crossword stays the same size as a phone\'s toolbar comes and goes', 
 
 test('Ten Stories reloads when out of date, without saving over the other tab', () => {
   const js = read('ten-stories/game.js');
-  const stale = js.indexOf('watchForChanges(dayKey(n), () => { stale = true; location.reload(); });');
+  const stale = js.indexOf('watchForChanges(dayKey(n, edition), () => { stale = true; location.reload(); });');
   assert.ok(stale > 0);
   assert.ok(stale < js.indexOf('if (day === today) watchForNewDay('));
   assert.match(js, /if \(!stale\) saveDay\(/);

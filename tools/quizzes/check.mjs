@@ -24,6 +24,9 @@ export const HOSTS = [
   'independent.co.uk', 'standard.co.uk', 'metoffice.gov.uk', 'gov.uk', 'nasa.gov', 'esa.int', 'nhm.ac.uk', 'guinnessworldrecords.com',
   'eurogamer.net',
 ];
+// Where the source of a background question may link to as well, if it also has
+// the news story it starts from.
+export const REFERENCES = ['en.wikipedia.org', 'officialcharts.com'];
 export const LIMITS = { question: 130, option: 40, fact: 190 };
 const HEADLINES = [2, 5]; // the fewest and most questions on the day's major news
 const FRESH = 14; // quizzes that mustn't share a story
@@ -33,12 +36,13 @@ const isText = (x, most) => typeof x === 'string' && x.length > 0 && x.length <=
 const keys = x => (x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().join() : '');
 const plain = s => String(s).toLowerCase().replace(/[^\p{L}\p{N}£$%]+/gu, ' ').trim();
 
-function checkSource(source, anywhere) {
-  if (keys(source) !== 'name,url' || !isText(source.name, 40)) return 'needs a source with a name and a url';
+/** What's wrong with a link, which may be to `hosts`, or to any site if that is null. */
+function checkSource(source, hosts, what = 'source') {
+  if (keys(source) !== 'name,url' || !isText(source.name, 40)) return `needs a ${what} with a name and a url`;
   let url;
   try { url = new URL(source.url); } catch { return `"${source.url}" is not a web address`; }
   if (url.protocol !== 'https:' || url.username || url.port) return `${source.url} must be a plain https address`;
-  if (!anywhere && !HOSTS.some(h => url.hostname === h || url.hostname.endsWith(`.${h}`))) return `${url.hostname} is not one of the allowed sources`;
+  if (hosts && !hosts.some(h => url.hostname === h || url.hostname.endsWith(`.${h}`))) return `${url.hostname} is not one of the allowed sources`;
   return null;
 }
 
@@ -54,8 +58,10 @@ function checkQuestions(questions, wanted, anywhere) {
     const options = [q.answer, ...(Array.isArray(q.wrong) ? q.wrong : [])];
     if (options.length !== 4 || !options.every(o => isText(o, LIMITS.option))) bad(`needs an answer and three wrong ones of up to ${LIMITS.option} characters`);
     else if (new Set(options.map(plain)).size !== 4) bad('has the same option twice');
-    const source = checkSource(q.source, anywhere);
+    const source = checkSource(q.source, anywhere ? null : q.story ? [...HOSTS, ...REFERENCES] : HOSTS);
     if (source) bad(source);
+    const story = q.story && checkSource(q.story, HOSTS, 'story');
+    if (story) bad(story);
   });
   return problems;
 }
@@ -64,10 +70,11 @@ const PARTS = ['question', 'answer', 'wrong', 'fact', 'source'];
 
 /** Problems with one news `quiz`; empty if none. */
 export function checkQuiz(quiz) {
-  if (keys(quiz) !== 'previous,questions' || !Array.isArray(quiz.questions)) return ['It should have "previous" and "questions", and nothing else.'];
-  const problems = checkQuestions(quiz.questions, () => ['kind', ...PARTS], false);
+  const wanted = quiz?.edition === 2 ? 'edition,previous,questions' : 'previous,questions';
+  if (keys(quiz) !== wanted || !Array.isArray(quiz.questions)) return ['It should have "previous" and "questions", and nothing else, unless it is "edition" 2.'];
+  const problems = checkQuestions(quiz.questions, q => ['kind', ...PARTS, ...(q?.kind === 'background' && q.story ? ['story'] : [])], false);
   quiz.questions.forEach((q, i) => {
-    if (!['light', 'headline'].includes(q?.kind)) problems.push(`Question ${i + 1} should be "light" or "headline".`);
+    if (!['light', 'headline', 'background'].includes(q?.kind)) problems.push(`Question ${i + 1} should be "light", "headline" or "background".`);
   });
   const headlines = quiz.questions.filter(q => q?.kind === 'headline').length;
   if (headlines < HEADLINES[0] || headlines > HEADLINES[1]) problems.push(`It has ${headlines} headline questions, not ${HEADLINES.join(' to ')}.`);
@@ -104,14 +111,16 @@ export function checkQuizzes(quizzes, launch) {
     if (own.length) return;
     const previous = quizzes[i - 1]?.day ?? null;
     if (quiz.previous !== previous) problems.push(`${day}: "previous" should be ${JSON.stringify(previous)}, not ${JSON.stringify(quiz.previous)}.`);
-    for (const { question, source } of quiz.questions) {
+    for (const { question, source, story: news } of quiz.questions) {
       const text = plain(question);
       if (asked.has(text)) problems.push(`${day}: "${question}" was also asked on ${asked.get(text)}.`);
       asked.set(text, day);
-      const { hostname, pathname } = new URL(source.url);
-      const story = hostname + pathname;
-      if (used.has(story) && i - used.get(story) < FRESH) problems.push(`${day}: ${source.url} was used on ${quizzes[used.get(story)].day}.`);
-      used.set(story, i);
+      for (const { url } of news ? [source, news] : [source]) {
+        const { hostname, pathname } = new URL(url);
+        const story = hostname + pathname;
+        if (used.has(story) && i - used.get(story) < FRESH) problems.push(`${day}: ${url} was used on ${quizzes[used.get(story)].day}.`);
+        used.set(story, i);
+      }
     }
   });
   return problems;

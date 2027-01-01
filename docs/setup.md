@@ -181,6 +181,10 @@ Quiz *n* is counted from `TEN_STORIES_LAUNCH` (2026-12-22) in
   streaks pass over the day. Don't fill the gap in later.
 - **A mistake can be corrected**, even in a quiz that has been played: saved
   games keep the score they were given. A quiz can't be removed.
+- **A quiz can be replaced once**, by changing its questions and adding
+  `"edition": 2` beside `"previous"`. People who played the first one can play
+  again. Their first score and streak stay until they finish the new one, whose
+  score then replaces it. Leave `edition` out when only correcting a mistake.
 
 ### Special quizzes
 
