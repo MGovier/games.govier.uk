@@ -197,11 +197,18 @@ function showReview() {
     about.append(el('p', '', q.answer));
     if (!right) about.append(el('p', 'yours', game.answers[i] === null ? 'You ran out of time' : `You said: ${game.answers[i]}`));
     about.append(el('p', 'small', q.fact));
-    const link = el('a', '', `Read more at ${q.source.name}`);
-    link.href = q.source.url;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    about.append(link);
+    // A background question also has the news story it starts from.
+    const links = [[`Read more at ${q.source.name}`, q.source]];
+    if (q.story) links.push([`In the news at ${q.story.name}`, q.story]);
+    for (const [text, { url }] of links) {
+      const link = el('a', '', text);
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      const line = el('p');
+      line.append(link);
+      about.append(line);
+    }
     li.append(mark, about);
     return li;
   }));

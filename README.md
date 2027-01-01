@@ -5,7 +5,7 @@ with a new puzzle every day: Five Letters, a five-letter word game,
 Sorted, where you sort sixteen tiles into four hidden groups, One Line,
 where you fill a grid with a single line, and Mini Crossword, a six-by-six
 crossword, Squiggle, where you trace words that fit a theme along bending
-lines, and Ten Stories, a quick quiz on the news. A calendar in each game shows the days you've finished and opens any you missed. Progress is
+lines, and Ten Stories, a quick quiz inspired by the news. A calendar in each game shows the days you've finished and opens any you missed. Progress is
 saved only in the visitor's browser. The site counts how many times each game
 is started and finished each day, by country and by phone or computer, and
 keeps nothing about who played.

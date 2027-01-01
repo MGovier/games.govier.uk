@@ -182,6 +182,25 @@ test('a badly made quiz is refused', () => {
   assert.deepEqual(checkQuiz(changed(2, { wrong: ['£1', '1%', '1'] })), []);
 });
 
+test('a background question can cite a reference page, with its news story', () => {
+  const wiki = { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/James_Blunt' };
+  const news = { name: 'BBC News', url: 'https://www.bbc.co.uk/news/articles/example' };
+  const i = QUIZ.questions.findIndex(q => q.kind === 'light');
+  const check = more => checkQuiz(changed(i, more)).join();
+  assert.equal(check({ kind: 'background' }), '', 'the story can be the source');
+  assert.equal(check({ kind: 'background', source: wiki, story: news }), '');
+  assert.match(check({ kind: 'background', source: wiki }), /not one of the allowed/);
+  assert.match(check({ kind: 'background', story: wiki }), /not one of the allowed/);
+  assert.match(check({ kind: 'background', story: { name: 'BBC News' } }), /needs a story/);
+  assert.match(check({ source: wiki, story: news }), /nothing else/);
+  assert.match(check({ source: wiki }), /not one of the allowed/);
+
+  const first = { day: LAUNCH, quiz: { ...changed(i, { kind: 'background', source: wiki, story: news }), previous: null } };
+  const again = { day: dayOf(2), quiz: { ...first.quiz, previous: LAUNCH } };
+  const problems = checkQuizzes([first, again], LAUNCH).join('\n');
+  assert.ok([wiki, news].every(({ url }) => problems.includes(`${url} was used on ${LAUNCH}`)));
+});
+
 test('a badly made special quiz is refused', () => {
   const { quiz, pictures } = QUIZZES.find(q => q.pictures);
   const i = quiz.questions.findIndex(q => q.image);
