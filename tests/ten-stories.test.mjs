@@ -136,6 +136,41 @@ test('the streak passes over a day with no quiz, but not one that was missed', (
   assert.deepEqual(streak(7, null), [1, 3], 'the latest could not be loaded');
 });
 
+test('a second edition can be played by those who finished the first, without losing it', () => {
+  const s = store();
+  const today = dayOf(60); // no other test loads this quiz
+  const at = (right, count, edition, on = today) => saveDay(s, 60, play(right, count), dayOf(59), on, edition);
+  const latest = { day: today, quiz: { previous: dayOf(59) } };
+  const now = () => { const { played, average, current } = loadStats(s, today, latest); return [played, average, current]; };
+  at(3, 10, 1);
+  at(9, 4, 2);
+  assert.equal(dayState(s, 60), 'won');
+  assert.deepEqual(now(), [1, 3, 1], 'the first counts until the second is finished');
+  at(9, 10, 2, dayOf(61));
+  assert.deepEqual(now(), [1, 9, 1], 'it counts once, and keeps the streak even if finished later');
+  at(1, 10, 2);
+  assert.equal(L.score(loadDay(s, 60)), 9);
+
+  const fresh = store();
+  saveDay(fresh, 60, play(1, 2), dayOf(59), today, 2);
+  assert.equal(dayState(fresh, 60), 'playing');
+  saveDay(fresh, 60, play(6), dayOf(59), today, 2);
+  assert.equal(L.score(loadDay(fresh, 60)), 6);
+});
+
+test('the homepage offers a second edition', async () => {
+  const day = dayOf(90);
+  const s = store();
+  await loadQuiz(day, async () => ({ ok: true, status: 200, json: async () => ({ ...QUIZ, edition: 2 }) }));
+  assert.equal(homeStatus(s, day).label, 'Play today →');
+  saveDay(s, 90, play(4), null, day);
+  assert.deepEqual(homeStatus(s, day), { state: 'unplayed', label: 'Try the new questions →', marks: [] });
+  saveDay(s, 90, play(8), null, day, 2);
+  assert.equal(homeStatus(s, day).label, '8 out of 10');
+  assert.deepEqual(checkQuiz({ ...QUIZ, edition: 2 }), []);
+  assert.match(checkQuiz({ ...QUIZ, edition: 3 }).join(), /nothing else/);
+});
+
 test('the average and the chart of scores', () => {
   const s = store();
   assert.equal(loadStats(s, LAUNCH, null).average, null);

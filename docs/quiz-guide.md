@@ -38,6 +38,7 @@ UK time:
 
 - `previous` is the day of the latest quiz already there, which may not be the
   day before. Special quizzes count: on 26 December 2026 it's `2026-12-25`.
+- Never add `edition`. It is only for replacing a quiz by hand.
 - There are ten questions, of three kinds. Mix them up, and start and end on a
   light one:
   - Four or five are `background`: a current story leads into a question about

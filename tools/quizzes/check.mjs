@@ -70,7 +70,8 @@ const PARTS = ['question', 'answer', 'wrong', 'fact', 'source'];
 
 /** Problems with one news `quiz`; empty if none. */
 export function checkQuiz(quiz) {
-  if (keys(quiz) !== 'previous,questions' || !Array.isArray(quiz.questions)) return ['It should have "previous" and "questions", and nothing else.'];
+  const wanted = quiz?.edition === 2 ? 'edition,previous,questions' : 'previous,questions';
+  if (keys(quiz) !== wanted || !Array.isArray(quiz.questions)) return ['It should have "previous" and "questions", and nothing else, unless it is "edition" 2.'];
   const problems = checkQuestions(quiz.questions, q => ['kind', ...PARTS, ...(q?.kind === 'background' && q.story ? ['story'] : [])], false);
   quiz.questions.forEach((q, i) => {
     if (!['light', 'headline', 'background'].includes(q?.kind)) problems.push(`Question ${i + 1} should be "light", "headline" or "background".`);

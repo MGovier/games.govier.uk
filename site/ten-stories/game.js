@@ -5,7 +5,7 @@ import {
   answer, ask, isDone, optionsFor, score, shareText, timeLeft, verdict, EXTRA_SECONDS, QUESTIONS, SECONDS,
 } from './logic.js';
 import { TEN_STORIES_LAUNCH, latestQuiz, loadQuiz, tenStoriesNumber } from './quizzes.js';
-import { barFor, dayKey, dayState, loadDay, loadStats, saveDay, BARS } from './state.js';
+import { barFor, dayKey, dayState, editionOf, loadEdition, loadStats, saveDay, BARS } from './state.js';
 import { createStore } from '../shared/storage.js';
 import { chosenDay, ukDate, longDate, shortDate, msUntilNextUkMidnight } from '../shared/day.js';
 import { watchForChanges } from '../shared/changes.js';
@@ -23,7 +23,8 @@ const n = tenStoriesNumber(day);
 let failed = false;
 const quiz = await loadQuiz(day).catch(() => { failed = true; return null; });
 document.querySelector('.game').classList.remove('loading');
-let game = loadDay(store, n);
+const edition = editionOf(quiz);
+let game = loadEdition(store, n, edition);
 let stale = false; // another tab has moved on, so this page must not save
 
 const $ = id => document.getElementById(id);
@@ -59,7 +60,7 @@ const HURRY = 5; // seconds left when the clock changes colour
 let ticking;
 
 function save() {
-  if (!stale) saveDay(store, n, game, quiz.previous, ukDate(new Date()));
+  if (!stale) saveDay(store, n, game, quiz.previous, ukDate(new Date()), edition);
 }
 
 function show(id) {
@@ -71,6 +72,8 @@ function showStart() {
   if (done) {
     $('lead').textContent = `You’ve answered ${done} of ${QUESTIONS}. Ready for the next one?`;
     $('begin').textContent = 'Carry on';
+  } else if (edition === 2 && isDone(loadEdition(store, n, 1))) {
+    $('lead').textContent = 'This quiz has ten new questions. Have another go, and your new score will replace your first one.';
   }
   show('start');
 }
@@ -348,7 +351,7 @@ $('copy').addEventListener('click', async () => {
 // Set before the new-day watcher, whose move to the new quiz must win when the
 // Back button brings back yesterday's page. Reloading can take a moment, so
 // mark the page stale first or it could undo what the other tab did.
-watchForChanges(dayKey(n), () => { stale = true; location.reload(); });
+watchForChanges(dayKey(n, edition), () => { stale = true; location.reload(); });
 
 // A past quiz stays open; today's page moves on to the new day's quiz.
 if (day === today) watchForNewDay(day, () => location.replace(location.pathname));
