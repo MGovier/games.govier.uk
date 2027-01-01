@@ -1,0 +1,167 @@
+{
+  "previous": "2027-01-01",
+  "questions": [
+    {
+      "kind": "light",
+      "question": "Hundreds of people gathered in Birmingham for the New Year’s Eve fireworks. What was the problem?",
+      "answer": "There weren’t any",
+      "wrong": [
+        "They’d gone off a day early",
+        "Thick fog hid them all",
+        "They were in Birmingham, Alabama"
+      ],
+      "fact": "It was the third year running that false posts had drawn a crowd. The council says it hasn’t held a New Year’s Eve display since 2017.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/uk-news/2027/jan/01/hundreds-of-people-in-birmingham-attend-fake-nye-fireworks-for-third-year"
+      }
+    },
+    {
+      "kind": "background",
+      "question": "Hot Fuzz is 20 years old in 2027. Which escaped creature do its police officers struggle to catch?",
+      "answer": "A swan",
+      "wrong": [
+        "A llama",
+        "A goat",
+        "A peacock"
+      ],
+      "fact": "It was filmed in Wells, where director Edgar Wright grew up. One of the extras had taught him to drive.",
+      "source": {
+        "name": "The Guardian",
+        "url": "https://www.theguardian.com/uk-news/2027/jan/01/how-hot-fuzz-reinvented-englands-smallest-city-wells"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "Which animals have bred in the wild in England for the first time in over a century?",
+      "answer": "Wildcats",
+      "wrong": [
+        "Wolves",
+        "Lynx",
+        "Brown bears"
+      ],
+      "fact": "About 30 were released around Selwood Forest in the South West. It’s hoped they might help to keep grey squirrels down.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cmx22y85enewo"
+      }
+    },
+    {
+      "kind": "background",
+      "question": "The Who are planning a new album. In their rock opera Tommy, what is the hero brilliant at?",
+      "answer": "Pinball",
+      "wrong": [
+        "Darts",
+        "Snooker",
+        "Table football"
+      ],
+      "fact": "Pete Townshend suggested pinball after playing the unfinished album to a critic, who wasn’t keen on it but loved the game.",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pinball_Wizard"
+      },
+      "story": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cmqll2v049xvo"
+      }
+    },
+    {
+      "kind": "background",
+      "question": "England are getting ready for a Rugby World Cup. Who did they beat in the final when they won it in 2003?",
+      "answer": "Australia",
+      "wrong": [
+        "New Zealand",
+        "South Africa",
+        "France"
+      ],
+      "fact": "It was 17–17 in the last minute of extra time, until Jonny Wilkinson kicked the winning drop goal.",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/2003_Rugby_World_Cup_final"
+      },
+      "story": {
+        "name": "BBC Sport",
+        "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cmdxxkl1kkwlo"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Gwen the dog got lost in the Peak District, and a thermal drone couldn’t find her. What gave her away?",
+      "answer": "Paw prints in fresh snow",
+      "wrong": [
+        "Barking at a flock of sheep",
+        "A trail of stolen sandwiches",
+        "Photobombing a hiker’s selfie"
+      ],
+      "fact": "She was unharmed. Her rescuers joked that she was soon “tucking into her third breakfast”.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c6m22ke3d13lo"
+      }
+    },
+    {
+      "kind": "background",
+      "question": "The Teletubbies joined London’s New Year’s Day parade. What is their vacuum cleaner called?",
+      "answer": "Noo-Noo",
+      "wrong": [
+        "Tubby-Vac",
+        "Sucky-Woo",
+        "Dusty"
+      ],
+      "fact": "He lives with them in the Tubbytronic Superdome, and sometimes sucks up their tubby toast.",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Teletubbies"
+      },
+      "story": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c3dxxkr5780ro"
+      }
+    },
+    {
+      "kind": "headline",
+      "question": "By how much did the energy price cap go up in England, Scotland and Wales on New Year’s Day 2027?",
+      "answer": "26%",
+      "wrong": [
+        "3%",
+        "11%",
+        "75%"
+      ],
+      "fact": "Over 20 million households are due a one-off £100 payment to help with their bills.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo"
+      }
+    },
+    {
+      "kind": "background",
+      "question": "Chumbawamba’s Tubthumping came out in 1997. Who inspired the song?",
+      "answer": "A neighbour who came home singing at 2am",
+      "wrong": [
+        "A boxer who had lost every fight",
+        "A goalkeeper who kept falling over",
+        "A barmaid who never called last orders"
+      ],
+      "fact": "In the mid-90s, before their big hit, the band turned down an offer to represent the UK at Eurovision.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cmly7dg41yl5o"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "Swansea City’s new boss finally got his first home win. How did he say he’d celebrate?",
+      "answer": "With maybe one beer",
+      "wrong": [
+        "With a dip in the sea",
+        "With a Swansea tattoo",
+        "With karaoke for the whole squad"
+      ],
+      "fact": "Freyr Alexandersson had been due to spend Christmas on holiday in Thailand, until he got the job.",
+      "source": {
+        "name": "BBC Sport",
+        "url": "https://www.bbc.co.uk/sport/football/articles/cx244977l9e4o"
+      }
+    }
+  ]
+}
