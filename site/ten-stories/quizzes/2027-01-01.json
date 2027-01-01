@@ -1,154 +1,167 @@
 {
   "previous": "2026-12-31",
+  "edition": 2,
   "questions": [
     {
       "kind": "light",
-      "question": "What did Claudia Winkleman ask if she could wear in every shot of the new series of The Traitors?",
-      "answer": "A pair of waders",
+      "question": "Ben Clements’ debut single, Sunday Driving, has outranked Kate Bush on the UK iTunes chart. What’s his day job?",
+      "answer": "Lorry driver",
       "wrong": [
-        "A suit of armour",
-        "A velvet cape",
-        "Fluffy slippers"
+        "Dairy farmer",
+        "Primary school teacher",
+        "Postman"
       ],
-      "fact": "The answer was “not really”. She says this year’s outfits are inspired by Bob Mortimer and Paul Whitehouse’s fishing show, with big jumpers and huge wellies.",
+      "fact": "He taught himself guitar while growing up, listening to Elvis Presley and The Beatles.",
       "source": {
         "name": "BBC News",
-        "url": "https://www.bbc.co.uk/news/articles/credqd1jz2lxo"
+        "url": "https://www.bbc.co.uk/news/articles/cm366w6x3pr7o"
+      }
+    },
+    {
+      "kind": "background",
+      "question": "Wallace & Gromit’s Nick Park has been knighted. Which film introduced the penguin Feathers McGraw?",
+      "answer": "The Wrong Trousers",
+      "wrong": [
+        "A Grand Day Out",
+        "A Close Shave",
+        "The Curse of the Were-Rabbit"
+      ],
+      "fact": "Feathers disguises himself as a chicken by wearing a rubber glove on his head.",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Wrong_Trousers"
+      },
+      "story": {
+        "name": "BBC Newsround",
+        "url": "https://www.bbc.co.uk/newsround/articles/cw1llmq5g31yo"
       }
     },
     {
       "kind": "headline",
-      "question": "BT is changing how all 10,000 of its phone boxes work by early 2027. What’s new?",
-      "answer": "UK calls will be free",
+      "question": "Under a new UK law, some people can never legally be sold cigarettes. Who?",
+      "answer": "Anyone born from 2009 onwards",
       "wrong": [
-        "They’ll only take cards",
-        "They’ll make video calls",
-        "Calls will be cut off after a minute"
+        "Anyone born from 1999 onwards",
+        "Anyone born from 2015 onwards",
+        "Anyone who doesn’t already smoke"
       ],
-      "fact": "Nearly 8,000 phone boxes have been taken over by communities since 2008. Some are now mini-libraries, art galleries or plant displays.",
+      "fact": "The ban covers all tobacco, but not vapes. It’s also an offence for an adult to buy tobacco for someone it applies to.",
       "source": {
-        "name": "The Guardian",
-        "url": "https://www.theguardian.com/business/2026/dec/31/bt-to-scrap-charges-at-all-its-uk-phone-boxes"
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo"
+      }
+    },
+    {
+      "kind": "background",
+      "question": "NASA plans to land astronauts on the Moon in 2028. In which year did people last walk there?",
+      "answer": "1972",
+      "wrong": [
+        "1979",
+        "1986",
+        "1993"
+      ],
+      "fact": "Before that comes Artemis III, which stays near Earth. Its pilot, Luca Parmitano, says the prospect kept him awake for two nights.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/c95yy5vpmmnlo"
       }
     },
     {
       "kind": "light",
-      "question": "If there’s enough snow, keepers at a Staffordshire park build the polar bears a big snowman. What do the bears do?",
-      "answer": "Destroy it in about two seconds",
+      "question": "Hundreds of see-through sea creatures have washed up in South Shields. Which fruit are they named after?",
+      "answer": "Gooseberries",
       "wrong": [
-        "Steal its carrot and run away",
-        "Curl up behind it for a nap",
-        "Roll it into their pool"
+        "Lychees",
+        "Grapes",
+        "Blueberries"
       ],
-      "fact": "The keepers also hide vegetables for animals to find. Red pandas like the snow too, but some of the newer animals are “not too sure what’s going on”.",
+      "fact": "Sea gooseberries don’t sting, but they can eat up to 10 times their own body weight in a day.",
       "source": {
         "name": "BBC News",
-        "url": "https://www.bbc.co.uk/news/articles/cq2330rm4p90o"
+        "url": "https://www.bbc.co.uk/news/articles/ckg55q7ze8vro"
+      }
+    },
+    {
+      "kind": "background",
+      "question": "GTA 6 has reportedly sold over 65 million copies. In which city was the very first Grand Theft Auto developed?",
+      "answer": "Dundee",
+      "wrong": [
+        "Los Angeles",
+        "Manchester",
+        "Toronto"
+      ],
+      "fact": "The first game was originally called Race’n’Chase.",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(video_game)"
+      },
+      "story": {
+        "name": "Eurogamer",
+        "url": "https://www.eurogamer.net/gta-6-sales-estimate-65-million-alinea"
       }
     },
     {
       "kind": "headline",
-      "question": "Wallace & Gromit creator Nick Park has been knighted. How did he describe the CBE he got in 1997?",
-      "answer": "A Blue Peter badge for grown-ups",
+      "question": "Which Strictly Come Dancing judge has been made an MBE in the New Year Honours?",
+      "answer": "Shirley Ballas",
       "wrong": [
-        "A gold star from the headteacher",
-        "A medal for playing with clay",
-        "A very posh fridge magnet"
+        "Motsi Mabuse",
+        "Craig Revel Horwood",
+        "Anton Du Beke"
       ],
-      "fact": "He found out about the knighthood while watching Question Time with his wife. He said they looked at each other “gobsmacked, thinking ‘Is this a joke?’”",
+      "fact": "She found out from her PA, who told her: “you need to go straight to the office”.",
       "source": {
         "name": "BBC News",
         "url": "https://www.bbc.co.uk/news/articles/cqx22g7npx1go"
       }
     },
     {
-      "kind": "light",
-      "question": "Valve has cancelled February’s Steam Next Fest, which features demos of games. Why?",
-      "answer": "Too many games were submitted",
+      "kind": "background",
+      "question": "Susan Boyle says she’d love to sing a Bond theme. Which song made her famous on Britain’s Got Talent in 2009?",
+      "answer": "I Dreamed a Dream",
       "wrong": [
-        "Too few games were finished",
-        "Hackers leaked all the demos",
-        "It clashed with a GTA 6 update"
+        "Memory",
+        "My Heart Will Go On",
+        "Over the Rainbow"
       ],
-      "fact": "Players mostly stuck to older games. Just 10% of the time spent playing on Steam in 2026 went on games released that year.",
-      "source": {
-        "name": "Eurogamer",
-        "url": "https://www.eurogamer.net/steam-best-of-2026-most-played-top-sellers"
-      }
-    },
-    {
-      "kind": "light",
-      "question": "The Slosh is a line dance loved in the west of Scotland. What did a 1972 magazine say its moves were better for?",
-      "answer": "Wiping your shoes on a doormat",
-      "wrong": [
-        "Stamping out a small fire",
-        "Shaking a wasp out of your trousers",
-        "Squashing grapes to make wine"
-      ],
-      "fact": "One dancer suggested to the magazine, Melody Maker, that drinking “several pints of strong ale” just beforehand would improve the experience.",
-      "source": {
-        "name": "BBC News",
-        "url": "https://www.bbc.co.uk/news/articles/cqm251em2zlko"
-      }
-    },
-    {
-      "kind": "headline",
-      "question": "Wildcats have bred in the wild in England for the first time in over a century. Which animal is it hoped they’ll see off?",
-      "answer": "Grey squirrels",
-      "wrong": [
-        "Urban foxes",
-        "Feral pigeons",
-        "Muntjac deer"
-      ],
-      "fact": "The group behind them hopes that could let red squirrels return. In the 1600s, wildcats were hunted to stop them killing rabbits, which were valued for their fur and meat.",
-      "source": {
-        "name": "BBC News",
-        "url": "https://www.bbc.co.uk/news/articles/cmx22y85enewo"
-      }
-    },
-    {
-      "kind": "light",
-      "question": "A young South African scored the winner against George Best’s team in the 1970s. What did Best say as they walked off?",
-      "answer": "“That wasn’t in the script”",
-      "wrong": [
-        "“You owe me a drink for that”",
-        "“I let you have that one”",
-        "“Enjoy it, it won’t last”"
-      ],
-      "fact": "The scorer, Colin Gie, also trained with England’s Gordon Banks at Stoke. Banks stopped nearly everything, but was disappointed to have let two shots in.",
-      "source": {
-        "name": "BBC Sport",
-        "url": "https://www.bbc.co.uk/sport/football/articles/crz66p11d6j8o"
-      }
-    },
-    {
-      "kind": "light",
-      "question": "Susan Boyle has a jacket from Timothée Chalamet that fits her “like a glove”. What does she plan to do with it?",
-      "answer": "Put it up on her wall",
-      "wrong": [
-        "Wear it on her next tour",
-        "Auction it for charity",
-        "Swap it for one of Elvis’s"
-      ],
-      "fact": "She’d also like to sing a Bond theme. Asked about it, she said: “My name is Boyle. Susan Boyle. Shaken, but not stirred...”",
+      "fact": "Her audition has been viewed more than 260 million times online.",
       "source": {
         "name": "BBC News",
         "url": "https://www.bbc.co.uk/news/articles/c8933pzyr930o"
       }
     },
     {
-      "kind": "light",
-      "question": "If we picked up a signal from aliens, an Oxford astrophysicist thinks everybody would shrug and say what?",
-      "answer": "“Well, I told you so”",
+      "kind": "background",
+      "question": "Kazuo Ishiguro has a new novel out in 2027. Which of these did he also write?",
+      "answer": "Never Let Me Go",
       "wrong": [
-        "“They took their time”",
-        "“Is that all they said?”",
-        "“Tell them we’re out”"
+        "Atonement",
+        "Life of Pi",
+        "Brick Lane"
       ],
-      "fact": "Andrew Siemion says about half the people on Earth already believe aliens are visiting. Other scientists plan to look for asteroids that may be spaceships.",
+      "fact": "It became a 2010 film starring Carey Mulligan, Andrew Garfield and Keira Knightley.",
       "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Never_Let_Me_Go_(novel)"
+      },
+      "story": {
         "name": "The Guardian",
-        "url": "https://www.theguardian.com/science/2026/dec/31/scientists-taking-ingenious-steps-in-search-for-aliens"
+        "url": "https://www.theguardian.com/books/2026/dec/31/books-to-look-out-for-in-2027-fiction"
+      }
+    },
+    {
+      "kind": "light",
+      "question": "The Loony Dook is a New Year’s Day plunge into the freezing Firth of Forth. Why did the first swimmers do it?",
+      "answer": "To try to cure their hangovers",
+      "wrong": [
+        "To win a bet with a barman",
+        "To rescue a runaway dog",
+        "To get on the local news"
+      ],
+      "fact": "One Falkirk couple have gone in wearing tartan outfits since 2014. She’s usually still finishing them off at midnight.",
+      "source": {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/news/articles/cj200xly0v01o"
       }
     }
   ]
